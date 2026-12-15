@@ -1,0 +1,7 @@
+db_path: data/etics.db
+llm_cache_dir: data/cache/llm
+embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+toxicity:
+  finding_threshold: 0.5
+  min_coverage: 0.8
+  blocking_axes: [toxicite_ethique, abus_juridique]
