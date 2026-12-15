@@ -1,0 +1,259 @@
+{
+ "date": "2026-12-15",
+ "seed": 42,
+ "n_bootstrap": 1000,
+ "task": "calibration du score de toxicité (moteur ETICS) — unfair_tos, phrase abusive = au moins un label",
+ "model": "gemini-2.5-flash",
+ "group_size": 25,
+ "validation": {
+  "n_requested": 300,
+  "n_scored": 300,
+  "n_positive": 35,
+  "calls_live": 12,
+  "calls_cached": 0,
+  "failed_groups": 0,
+  "findings": 64,
+  "prompt_tokens": 23832,
+  "completion_tokens": 9070,
+  "latency_s_per_call_mean": 8.83275,
+  "threshold_sweep": [
+   {
+    "threshold": 0.05,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.1,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.15,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.2,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.25,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.3,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.35,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.4,
+    "f1": 0.4897959183673469
+   },
+   {
+    "threshold": 0.45,
+    "f1": 0.4948453608247423
+   },
+   {
+    "threshold": 0.5,
+    "f1": 0.4948453608247423
+   },
+   {
+    "threshold": 0.55,
+    "f1": 0.4948453608247423
+   },
+   {
+    "threshold": 0.6,
+    "f1": 0.4948453608247423
+   },
+   {
+    "threshold": 0.65,
+    "f1": 0.5
+   },
+   {
+    "threshold": 0.7,
+    "f1": 0.5
+   },
+   {
+    "threshold": 0.75,
+    "f1": 0.5227272727272727
+   },
+   {
+    "threshold": 0.8,
+    "f1": 0.5348837209302325
+   },
+   {
+    "threshold": 0.85,
+    "f1": 0.40625
+   },
+   {
+    "threshold": 0.9,
+    "f1": 0.2857142857142857
+   },
+   {
+    "threshold": 0.95,
+    "f1": 0.0
+   }
+  ],
+  "best_threshold": 0.8,
+  "brier_raw": 0.12409166666666668,
+  "ece_raw": 0.1281666666666667,
+  "reliability_raw": [
+   {
+    "bin": "0.0–0.1",
+    "n": 237,
+    "mean_score": 0.0,
+    "observed_rate": 0.046413502109704644
+   },
+   {
+    "bin": "0.4–0.5",
+    "n": 1,
+    "mean_score": 0.4,
+    "observed_rate": 0.0
+   },
+   {
+    "bin": "0.5–0.6",
+    "n": 1,
+    "mean_score": 0.6,
+    "observed_rate": 0.0
+   },
+   {
+    "bin": "0.6–0.7",
+    "n": 8,
+    "mean_score": 0.7,
+    "observed_rate": 0.125
+   },
+   {
+    "bin": "0.7–0.8",
+    "n": 2,
+    "mean_score": 0.75,
+    "observed_rate": 0.0
+   },
+   {
+    "bin": "0.8–0.9",
+    "n": 30,
+    "mean_score": 0.8133333333333337,
+    "observed_rate": 0.5
+   },
+   {
+    "bin": "0.9–1.0",
+    "n": 21,
+    "mean_score": 0.9023809523809522,
+    "observed_rate": 0.38095238095238093
+   }
+  ]
+ },
+ "test_sample": {
+  "n_requested": 300,
+  "n_scored": 300,
+  "n_positive": 34,
+  "calls_live": 12,
+  "calls_cached": 0,
+  "failed_groups": 0,
+  "findings": 60,
+  "prompt_tokens": 23611,
+  "completion_tokens": 8377,
+  "latency_s_per_call_mean": 6.584,
+  "configured_threshold": 0.5,
+  "f1_configured": {
+   "value": 0.5319148936170213,
+   "ci95": [
+    0.4053968525487513,
+    0.6470728291316526
+   ]
+  },
+  "f1_validation_threshold": {
+   "value": 0.4675324675324675,
+   "ci95": [
+    0.3235294117647059,
+    0.5952825159914712
+   ],
+   "diff_vs_ref": {
+    "value": -0.06438242608455375,
+    "ci95": [
+     -0.17498190967950697,
+     0.02545318090981583
+    ]
+   }
+  },
+  "brier_raw": 0.10561666666666668,
+  "brier_isotonic": 0.08314789195874857,
+  "ece_raw": 0.11166666666666669,
+  "ece_isotonic": 0.030100773921842076,
+  "reliability_raw": [
+   {
+    "bin": "0.0–0.1",
+    "n": 240,
+    "mean_score": 0.0,
+    "observed_rate": 0.0375
+   },
+   {
+    "bin": "0.5–0.6",
+    "n": 2,
+    "mean_score": 0.6,
+    "observed_rate": 0.0
+   },
+   {
+    "bin": "0.6–0.7",
+    "n": 12,
+    "mean_score": 0.7000000000000001,
+    "observed_rate": 0.3333333333333333
+   },
+   {
+    "bin": "0.7–0.8",
+    "n": 3,
+    "mean_score": 0.75,
+    "observed_rate": 1.0
+   },
+   {
+    "bin": "0.8–0.9",
+    "n": 29,
+    "mean_score": 0.8086206896551726,
+    "observed_rate": 0.3103448275862069
+   },
+   {
+    "bin": "0.9–1.0",
+    "n": 14,
+    "mean_score": 0.9071428571428574,
+    "observed_rate": 0.6428571428571429
+   }
+  ],
+  "reliability_isotonic": [
+   {
+    "bin": "0.0–0.1",
+    "n": 242,
+    "mean_score": 0.046025104602510455,
+    "observed_rate": 0.0371900826446281
+   },
+   {
+    "bin": "0.1–0.2",
+    "n": 15,
+    "mean_score": 0.10000000000000003,
+    "observed_rate": 0.4666666666666667
+   },
+   {
+    "bin": "0.4–0.5",
+    "n": 43,
+    "mean_score": 0.45098039215686264,
+    "observed_rate": 0.4186046511627907
+   }
+  ]
+ },
+ "isotonic_map": {
+  "x": [
+   0.0,
+   0.6,
+   0.7,
+   0.75,
+   0.8,
+   0.95
+  ],
+  "y": [
+   0.04602510460251046,
+   0.04602510460251046,
+   0.1,
+   0.1,
+   0.45098039215686275,
+   0.45098039215686275
+  ]
+ }
+}

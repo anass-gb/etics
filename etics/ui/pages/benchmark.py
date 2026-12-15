@@ -22,7 +22,8 @@ def page() -> None:
     core.header("Benchmark scientifique", "Modèles M1 à M7 · splits officiels · seuils choisis sur validation · IC 95 % bootstrap apparié")
     tasks = {"unfair_tos": ("Clauses abusives (LexGLUE unfair_tos)", load("unfair_tos")),
              "civil_comments": ("Toxicité langagière (Civil Comments)", load("civil_comments")),
-             "cuad": ("Contrats — RAG et extraction (CUAD)", load("cuad"))}
+             "cuad": ("Contrats — RAG et extraction (CUAD)", load("cuad")),
+             "calibration": ("Calibration du score ETICS", load("calibration"))}
     available = {k: v for k, v in tasks.items() if v[1]}
     if not available:
         st.info("Aucun résultat d'évaluation disponible. Lancez les scripts `python -m eval.*` (voir README).")
@@ -33,7 +34,7 @@ def page() -> None:
     tabs = st.tabs([v[0] for v in available.values()])
     for tab, (key, (_, res)) in zip(tabs, available.items()):
         with tab:
-            cuad(res) if key == "cuad" else classification(key, res)
+            {"cuad": cuad, "calibration": calibration}.get(key, lambda r: classification(key, r))(res)
 
 
 def binary_of(key: str, block: dict | None) -> dict | None:
@@ -176,3 +177,38 @@ def cuad(res: dict) -> None:
         t = pd.DataFrame(rows)
         st.dataframe(t.style.format({c: "{:.2f}" for c in t.select_dtypes("number").columns if c not in ("Questions", "Jetons entrée")},
                                     na_rep="—"), hide_index=True, width="stretch")
+
+
+def calibration(res: dict) -> None:
+    v, t = res["validation"], res["test_sample"]
+    st.markdown(f"<div class='e-muted'>Moteur réel de l'application ({res['model']}) appliqué phrase par phrase à "
+                f"unfair_tos. Ajustement sur <b>{v['n_scored']}</b> phrases du split validation ({v['n_positive']} abusives) ; "
+                f"mesure sur l'échantillon commun du test (<b>{t['n_scored']}</b> phrases, {t['n_positive']} abusives), "
+                f"seuil et calibrateur figés. Évalué le {res['date']}.</div>", unsafe_allow_html=True)
+    c = st.columns(4)
+    f_cfg, f_val = t["f1_configured"], t["f1_validation_threshold"]
+    core.kpi(c[0], f"F1 test · seuil {t['configured_threshold']}", f"{f_cfg['value']:.3f}",
+             f"IC95 [{f_cfg['ci95'][0]:.3f} ; {f_cfg['ci95'][1]:.3f}]")
+    d = f_val["diff_vs_ref"]
+    core.kpi(c[1], f"F1 test · seuil validation {v['best_threshold']}", f"{f_val['value']:.3f}",
+             f"Δ {d['value']:+.3f} IC95 [{d['ci95'][0]:+.3f} ; {d['ci95'][1]:+.3f}]")
+    core.kpi(c[2], "ECE brut → isotone", f"{t['ece_raw']:.3f} → {t['ece_isotonic']:.3f}", "erreur de calibration (test)")
+    core.kpi(c[3], "Brier brut → isotone", f"{t['brier_raw']:.3f} → {t['brier_isotonic']:.3f}", "plus bas = mieux")
+    a, b = st.columns(2)
+    sw = pd.DataFrame(v["threshold_sweep"])
+    fig = px.line(sw, x="threshold", y="f1", markers=True, labels={"threshold": "Seuil de gravité", "f1": "F1 (validation)"},
+                  color_discrete_sequence=[core.PALETTE["navy"]])
+    fig.add_vline(x=t["configured_threshold"], line_dash="dot", line_color="#8a96a3")
+    a.plotly_chart(core.plotly_layout(fig.update_layout(title="Choix du seuil sur la validation", yaxis_range=[0, 1]), 320),
+                   width="stretch")
+    fig = go.Figure(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(dash="dot", color="#c4cad1"), name="Parfait"))
+    for name, rel, color in [("Score brut", t["reliability_raw"], core.PALETTE["navy"]),
+                             ("Isotone", t["reliability_isotonic"], core.PALETTE["slate"])]:
+        fig.add_trace(go.Scatter(x=[r["mean_score"] for r in rel], y=[r["observed_rate"] for r in rel], mode="lines+markers",
+                                 name=name, line=dict(color=color), text=[f"n={r['n']}" for r in rel]))
+    b.plotly_chart(core.plotly_layout(fig.update_layout(title="Diagramme de fiabilité (test)", xaxis_title="Score moyen",
+                                                        yaxis_title="Taux réel de clauses abusives"), 320), width="stretch")
+    st.caption("Décision : le seuil optimal de la validation n'améliore pas significativement le F1 sur le test "
+               "(l'IC de la différence contient 0) ; le seuil configuré est conservé. Le score brut est surconfiant : "
+               "il reste présenté comme un indicateur ordinal de gravité, non comme une probabilité. Le calibrateur "
+               "isotone n'est valable que pour des clauses de CGU en anglais (domaine d'ajustement).")

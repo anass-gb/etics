@@ -170,3 +170,8 @@ def source_view(chunks: list[dict], page, quote: str, around: int = 450) -> str:
 
 def not_applicable(doc_type: str, field: str) -> bool:
     return field not in FIELDS_BY_TYPE.get(doc_type, FIELD_MODELS)
+
+
+def annotator() -> str:
+    """Nom saisi dans la barre latérale : toute annotation est attribuée à une personne identifiée."""
+    return (st.session_state.get("annotator") or "").strip()
