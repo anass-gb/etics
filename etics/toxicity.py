@@ -66,8 +66,10 @@ def readability(text: str, lang: str) -> float | None:
 
 def complexity_findings(chunks: list[dict], lang: str, threshold: float) -> list[Finding]:
     """Axe « complexité » déterministe : score = (50 − lisibilité)/50 borné à [0, 1] ; 50 = seuil usuel « difficile ».
-    Citation = phrase la plus longue du passage."""
+    Citation = phrase la plus longue du passage. Formules validées pour FR et EN seulement : rien pour les autres langues."""
     out = []
+    if lang not in ("fr", "en"):
+        return out
     for c in chunks:
         r = readability(c["text"], lang)
         if r is None:

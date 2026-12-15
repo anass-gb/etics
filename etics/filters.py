@@ -6,6 +6,10 @@ from .ingest import Document, Page
 
 FR = {"le", "la", "les", "des", "est", "et", "du", "une", "dans", "pour", "que", "qui", "sur", "par", "au", "aux", "ne", "pas"}
 EN = {"the", "and", "of", "to", "is", "in", "that", "for", "on", "with", "by", "this", "are", "be", "or", "not", "you", "shall"}
+ES = {"el", "los", "las", "del", "y", "es", "una", "en", "para", "que", "por", "con", "su", "al", "como", "se", "lo", "este"}
+DE = {"der", "die", "das", "und", "ist", "nicht", "ein", "eine", "zu", "mit", "von", "den", "dem", "für", "auf", "im", "sie", "wird"}
+IT = {"il", "di", "che", "è", "per", "una", "con", "non", "sono", "della", "gli", "dei", "nel", "alla", "questo", "le", "da", "si"}
+STOPWORDS = {"fr": FR, "en": EN, "es": ES, "de": DE, "it": IT}
 
 DOC_TYPES = {
     "contrat": ["contrat", "conditions générales", "clause", "résiliation", "souscripteur", "locataire", "bailleur",
@@ -32,12 +36,11 @@ def clean(doc: Document) -> Document:
 
 
 def language(text: str) -> str:
-    """F2 : comptage de mots-outils (suffisant pour FR/EN)."""
-    words = re.findall(r"[a-zà-ÿ]+", text.lower()[:20000])
-    fr, en = sum(w in FR for w in words), sum(w in EN for w in words)
-    if fr + en < 5:
-        return "inconnue"
-    return "fr" if fr >= en else "en"
+    """F2 : comptage de mots-outils (FR, EN, ES, DE, IT) ; « inconnue » si trop peu d'indices."""
+    words = re.findall(r"[a-zà-ÿß]+", text.lower()[:20000])
+    counts = {lang: sum(w in sw for w in words) for lang, sw in STOPWORDS.items()}
+    best = max(counts, key=lambda k: (counts[k], k == "fr"))
+    return best if counts[best] >= 5 else "inconnue"
 
 
 def doc_type(text: str) -> str:

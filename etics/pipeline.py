@@ -56,6 +56,10 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
         if not force:
             log(f"{doc.name} : déjà traité (document {row['id']})")
             return row["id"]
+        n_ann = conn.execute("SELECT count(*) FROM annotation WHERE document_id=?", (row["id"],)).fetchone()[0]
+        if n_ann:
+            raise ValueError(f"{doc.name} : retraitement refusé, {n_ann} annotation(s) humaine(s) seraient perdues "
+                             "(exportez-les depuis la page Annotations, puis supprimez-les avant de retraiter)")
         oid = conn.execute("SELECT organization_id FROM document WHERE id=?", (row["id"],)).fetchone()[0]
         with conn:
             conn.execute("DELETE FROM document WHERE id=?", (row["id"],))
