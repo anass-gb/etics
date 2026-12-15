@@ -1,0 +1,2798 @@
+{
+ "M0 Dummy (stratifié)": [
+  {
+   "id": 30,
+   "text": "academia.edu reserves the right to suspend or terminate your account if any information provided during the registration process or thereafter proves to be inaccurate , not current or incomplete . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 34,
+   "text": "see academia.edu 's privacy policy at academia.edu/privacy for information and notices concerning academia.edu 's collection and use of your personal information . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 50,
+   "text": "we may offer subscriptions on a free trial basis ( `` free trial '' ) for a specified period of time . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 120,
+   "text": "academia.edu respects copyright law and expects its users to do the same . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 135,
+   "text": "no advice or information , whether oral or written , obtained from academia.edu or through the site , services or collective content , will create any warranty not expressly made herein . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 156,
+   "text": "you and academia.edu agree that any dispute , claim or controversy arising out of or relating to these terms or the breach , termination , enforcement , interpretation or validity thereof or the use of the site or services ( collectively , `` disputes '' ) will be settled by binding arbitration , except that each party retains the right : ( i ) to bring an individual action in small claims court and ( ii ) to seek injunctive or other equitable relief in a court of competent jurisdiction to prevent the actual or threatened infringement , misappropriation or violation of a party 's copyrights , trademarks , trade secrets , patents or other intellectual property rights ( the action described in the foregoing clause ( ii ) , an `` ip protection action '' ) . \n",
+   "gold": [
+    "Arbitration"
+   ],
+   "pred": []
+  },
+  {
+   "id": 196,
+   "text": "by using amazon services , you agree to these conditions . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 217,
+   "text": "you may not frame or utilize framing techniques to enclose any trademark , logo , or other proprietary information ( including images , text , page layout , or form ) of amazon without express written consent . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 223,
+   "text": "you are responsible for maintaining the confidentiality of your account and password and for restricting access to your account , and you agree to accept responsibility for all activities that occur under your account or password . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 226,
+   "text": "alcohol listings on amazon are intended for adults . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 261,
+   "text": "you must comply with all u.s. or other export and re-export restrictions that may apply to goods , software ( including amazon software ) , technology , and services . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 274,
+   "text": "any dispute or claim relating in any way to your use of any amazon service , or to any products or services sold or distributed by amazon or through amazon.com will be resolved by binding arbitration , rather than in court , except that you may assert claims in small claims court if your claims qualify . \n",
+   "gold": [
+    "Arbitration"
+   ],
+   "pred": []
+  },
+  {
+   "id": 336,
+   "text": "we reserve the right to revoke the free trial and put your account on hold in the event that we determine that you are not eligible . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 350,
+   "text": "check with your payment method service provider for details . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 435,
+   "text": "you may be able to adjust these automatic downloads through your device 's settings . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 478,
+   "text": "and if snap group limited becomes aware that one of its users has repeatedly infringed copyrights , we will take reasonable steps within our power to terminate the user 's account . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 502,
+   "text": "you will not probe , scan , or test the vulnerability of our services or any system or network . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 530,
+   "text": "we make no promise that memories will be able to accommodate your precise storage needs . \n",
+   "gold": [],
+   "pred": [
+    "Content removal"
+   ]
+  },
+  {
+   "id": 542,
+   "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 546,
+   "text": "our right to terminate these terms means that we may stop providing you with any services , or impose new or additional limits on your ability to use the services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 575,
+   "text": "these terms do not create or confer any third-party beneficiary rights . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 615,
+   "text": "we may stop ( permanently or temporarily ) providing the services or any features within the services to you or to users generally . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 638,
+   "text": "we may suspend or terminate your account or cease providing you with all or part of the services at any time for any or no reason , including , but not limited to , if we reasonably believe : ( i ) you have violated these terms or the twitter rules , ( ii ) you create risk or possible legal exposure for us ; ( iii ) your account should be removed due to prolonged inactivity ; or ( iv ) our provision of the services to you is no longer commercially viable . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 652,
+   "text": "the changes will not be retroactive , and the most current version of the terms , which will always be at twitter.com/tos , will govern our relationship with you . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 661,
+   "text": "click here to see a summary of changes . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability",
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 664,
+   "text": "view our user agreement videotable of contents : \n",
+   "gold": [],
+   "pred": [
+    "Content removal"
+   ]
+  },
+  {
+   "id": 666,
+   "text": "when you use our services you agree to all of these terms . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 679,
+   "text": "we may modify this contract , our privacy policy and our cookies policies from time to time . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 682,
+   "text": "your continued use of our services after we publish or send a notice about our changes to these terms means that you are consenting to the updated terms . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 739,
+   "text": "we may change , suspend or end any service , or change and modify prices prospectively in our discretion . \n",
+   "gold": [
+    "Unilateral termination",
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 740,
+   "text": "to the extent allowed under law , these changes may be effective upon notice provided to you . \n",
+   "gold": [],
+   "pred": [
+    "Content removal"
+   ]
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 825,
+   "text": "violate the intellectual property rights of others , including copyrights , patents , trademarks , trade secrets , or other proprietary rights . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 858,
+   "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 865,
+   "text": "if you are or become a course contributor , you may offer to translate or have translated certain existing courses into other languages and you may offer to contribute new courses to the service , as agreed between you and duolingo on a case-by-case basis . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 912,
+   "text": "in no event will duolingo be responsible for the actions or inactions of any third party payment processor , including , but not limited to , system downtime or payment service outages . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 935,
+   "text": "in no event will duolingo be liable to you or any third party claiming through you ( whether based in contract , tort , strict liability or other theory ) for indirect , incidental , special , consequential or exemplary damages arising out of or relating to the access or use of , or the inability to access or use , the service or any portion thereof , including but not limited to the loss of use of the service , inaccurate results , loss of profits , business interruption , or damages stemming from loss or corruption of data or data being rendered inaccurate , the cost of recovering any data , the cost of substitute services or claims by third parties for any damage to computers , software , modems , telephones or other property , even if duolingo has been advised of the possibility of such damages . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 940,
+   "text": "you may terminate your duolingo account at any time by following the instructions available through the service . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 965,
+   "text": "these terms and conditions , its subject matter and duolingo 's and your respective rights under these terms and conditions , as well as and any claim , cause of action or dispute ( `` claim '' ) arising out of or related to these terms and conditions , shall be governed by and construed under the laws of the commonwealth of pennsylvania , united states of america , excluding the conflict of law provisions of that or any other jurisdiction , regardless of your country of origin or where you access the service . \n",
+   "gold": [
+    "Choice of law"
+   ],
+   "pred": []
+  },
+  {
+   "id": 999,
+   "text": "uber may immediately terminate these terms or any services with respect to you , or generally cease offering or deny access to the services or any portion thereof , at any time for any reason . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1005,
+   "text": "your continued access or use of the services after such posting constitutes your consent to be bound by the terms , as amended . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1019,
+   "text": "uber does not endorse such third party services and content and in no event shall uber be responsible or liable for any products or services of such third party providers . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1064,
+   "text": "as between you and uber , uber reserves the right to establish , remove and/or revise charges for any or all services or goods obtained through the use of the services at any time in uber 's sole discretion . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1113,
+   "text": "this document describes in detail your rights and our rights relating to the provision of the service ( as defined below ) , so please review these terms carefully . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 1141,
+   "text": "if we make a significant change , we 'll notify you and , where required , seek your consent . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1191,
+   "text": "i 'm guessing evernote has some rights relating to the service ? \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1196,
+   "text": "we retain the right , in our sole discretion , to implement new elements as part of and/or ancillary to the service , including changes that may affect the previous mode of operation of the service or evernote software . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1224,
+   "text": "note that each owner of intellectual property is responsible for protecting their rights and taking any legal or other action they determine to be appropriate to do so , and evernote does not accept any obligation to take any particular action to enforce or protect any party 's intellectual property rights on their behalf . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 1290,
+   "text": "if you reside in brazil , these terms and the relationship between you and evernote ( including any dispute ) shall be governed in all respects by the laws of brazil and shall be considered to have been made and accepted in brazil , without regard to conflict of law provisions . \n",
+   "gold": [
+    "Choice of law"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1305,
+   "text": "except where our dispute is being resolved pursuant to an arbitration ( as provided below ) , if you are not a resident of the united states , canada , or brazil , you agree that any claim or dispute you may have against evernote must be resolved exclusively by the courts in zurich , switzerland . \n",
+   "gold": [
+    "Jurisdiction"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1449,
+   "text": "the permission to use catalog content is subject to modification or revocation at any time at ebay 's sole discretion . \n",
+   "gold": [
+    "Unilateral termination",
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1515,
+   "text": "in addition , to the extent permitted by applicable law , we ( including our parent , subsidiaries , and affiliates , and our and their officers , directors , agents and employees ) are not liable , and you agree not to hold us responsible , for any damages or losses ( including , but not limited to , loss of money , goodwill or reputation , profits , other intangible losses , or any special , indirect , or consequential damages ) resulting directly or indirectly from : the content you provide ( directly or indirectly ) using the services ; your use of or your inability to use our services ; pricing , shipping , format , or other guidance provided by ebay ; delays or disruptions in our services ; viruses or other malicious software obtained by accessing or linking to our services ; glitches , bugs , errors , or inaccuracies of any kind in our services ; damage to your hardware device from the use of any ebay service ; the content , actions , or inactions of third parties , including items listed using our services or the destruction of allegedly fake items ; a suspension or other action taken with respect to your account or breach of the abusing ebay section above ; the duration or manner in which your listings appear in search results as set out in the listing conditions section above ; or your need to modify practices , content , or behavior , or your loss of or inability to do business , as a result of changes to this user agreement or our policies . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1551,
+   "text": "you may send a copy to ebay at the following address : ebay , inc. c/o ct corporation system , 1108 e south union ave. , midvale , ut 84047 . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 1584,
+   "text": "headings are for reference purposes only and do not limit the scope or extent of such section . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1587,
+   "text": "we may amend this user agreement at any time by posting the amended terms on www.ebay.com . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  }
+ ],
+ "M1 TF-IDF + LogReg": [
+  {
+   "id": 274,
+   "text": "any dispute or claim relating in any way to your use of any amazon service , or to any products or services sold or distributed by amazon or through amazon.com will be resolved by binding arbitration , rather than in court , except that you may assert claims in small claims court if your claims qualify . \n",
+   "gold": [
+    "Arbitration"
+   ],
+   "pred": []
+  },
+  {
+   "id": 336,
+   "text": "we reserve the right to revoke the free trial and put your account on hold in the event that we determine that you are not eligible . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 492,
+   "text": "by using the services , you agree that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 542,
+   "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 568,
+   "text": "the courts in some countries may not apply the laws of england and wales to some disputes related to these terms . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 652,
+   "text": "the changes will not be retroactive , and the most current version of the terms , which will always be at twitter.com/tos , will govern our relationship with you . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 858,
+   "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 912,
+   "text": "in no event will duolingo be responsible for the actions or inactions of any third party payment processor , including , but not limited to , system downtime or payment service outages . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 965,
+   "text": "these terms and conditions , its subject matter and duolingo 's and your respective rights under these terms and conditions , as well as and any claim , cause of action or dispute ( `` claim '' ) arising out of or related to these terms and conditions , shall be governed by and construed under the laws of the commonwealth of pennsylvania , united states of america , excluding the conflict of law provisions of that or any other jurisdiction , regardless of your country of origin or where you access the service . \n",
+   "gold": [
+    "Choice of law"
+   ],
+   "pred": [
+    "Choice of law",
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 1064,
+   "text": "as between you and uber , uber reserves the right to establish , remove and/or revise charges for any or all services or goods obtained through the use of the services at any time in uber 's sole discretion . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 1088,
+   "text": "uber 's services may be used by you to request and schedule transportation , goods or logistics services with third party providers , but you agree that uber has no responsibility or liability to you related to any transportation , goods or logistics services provided to you by third party providers other than as expressly set forth in these terms . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1141,
+   "text": "if we make a significant change , we 'll notify you and , where required , seek your consent . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1196,
+   "text": "we retain the right , in our sole discretion , to implement new elements as part of and/or ancillary to the service , including changes that may affect the previous mode of operation of the service or evernote software . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1305,
+   "text": "except where our dispute is being resolved pursuant to an arbitration ( as provided below ) , if you are not a resident of the united states , canada , or brazil , you agree that any claim or dispute you may have against evernote must be resolved exclusively by the courts in zurich , switzerland . \n",
+   "gold": [
+    "Jurisdiction"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1318,
+   "text": "the arbitrator will decide the substance of all claims in accordance with the laws of the state of california , including recognized principles of equity , and will honor all claims of privilege recognized by law . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 1449,
+   "text": "the permission to use catalog content is subject to modification or revocation at any time at ebay 's sole discretion . \n",
+   "gold": [
+    "Unilateral termination",
+    "Unilateral change"
+   ],
+   "pred": []
+  }
+ ],
+ "M2 TF-IDF + LinearSVM": [
+  {
+   "id": 274,
+   "text": "any dispute or claim relating in any way to your use of any amazon service , or to any products or services sold or distributed by amazon or through amazon.com will be resolved by binding arbitration , rather than in court , except that you may assert claims in small claims court if your claims qualify . \n",
+   "gold": [
+    "Arbitration"
+   ],
+   "pred": []
+  },
+  {
+   "id": 281,
+   "text": "payment of all filing , administration and arbitrator fees will be governed by the aaa 's rules . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 336,
+   "text": "we reserve the right to revoke the free trial and put your account on hold in the event that we determine that you are not eligible . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 492,
+   "text": "by using the services , you agree that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 542,
+   "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 568,
+   "text": "the courts in some countries may not apply the laws of england and wales to some disputes related to these terms . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law",
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 569,
+   "text": "if you reside in one of those countries , the laws of your home country may apply to those disputes . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 652,
+   "text": "the changes will not be retroactive , and the most current version of the terms , which will always be at twitter.com/tos , will govern our relationship with you . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 858,
+   "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 912,
+   "text": "in no event will duolingo be responsible for the actions or inactions of any third party payment processor , including , but not limited to , system downtime or payment service outages . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 940,
+   "text": "you may terminate your duolingo account at any time by following the instructions available through the service . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 965,
+   "text": "these terms and conditions , its subject matter and duolingo 's and your respective rights under these terms and conditions , as well as and any claim , cause of action or dispute ( `` claim '' ) arising out of or related to these terms and conditions , shall be governed by and construed under the laws of the commonwealth of pennsylvania , united states of america , excluding the conflict of law provisions of that or any other jurisdiction , regardless of your country of origin or where you access the service . \n",
+   "gold": [
+    "Choice of law"
+   ],
+   "pred": [
+    "Choice of law",
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 1064,
+   "text": "as between you and uber , uber reserves the right to establish , remove and/or revise charges for any or all services or goods obtained through the use of the services at any time in uber 's sole discretion . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 1088,
+   "text": "uber 's services may be used by you to request and schedule transportation , goods or logistics services with third party providers , but you agree that uber has no responsibility or liability to you related to any transportation , goods or logistics services provided to you by third party providers other than as expressly set forth in these terms . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1141,
+   "text": "if we make a significant change , we 'll notify you and , where required , seek your consent . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1196,
+   "text": "we retain the right , in our sole discretion , to implement new elements as part of and/or ancillary to the service , including changes that may affect the previous mode of operation of the service or evernote software . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1239,
+   "text": "in most cases , in the event we elect to close your account , we will provide at least 30 days advance notice to you at the email address you have provided to us , so you have a chance to retrieve any content stored on the service servers ( unless we determine that we are legally prohibited from providing such notice or enabling you to do so ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1318,
+   "text": "the arbitrator will decide the substance of all claims in accordance with the laws of the state of california , including recognized principles of equity , and will honor all claims of privilege recognized by law . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 1449,
+   "text": "the permission to use catalog content is subject to modification or revocation at any time at ebay 's sole discretion . \n",
+   "gold": [
+    "Unilateral termination",
+    "Unilateral change"
+   ],
+   "pred": []
+  }
+ ],
+ "M3 Embeddings + LogReg": [
+  {
+   "id": 196,
+   "text": "by using amazon services , you agree to these conditions . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 274,
+   "text": "any dispute or claim relating in any way to your use of any amazon service , or to any products or services sold or distributed by amazon or through amazon.com will be resolved by binding arbitration , rather than in court , except that you may assert claims in small claims court if your claims qualify . \n",
+   "gold": [
+    "Arbitration"
+   ],
+   "pred": []
+  },
+  {
+   "id": 336,
+   "text": "we reserve the right to revoke the free trial and put your account on hold in the event that we determine that you are not eligible . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 478,
+   "text": "and if snap group limited becomes aware that one of its users has repeatedly infringed copyrights , we will take reasonable steps within our power to terminate the user 's account . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 492,
+   "text": "by using the services , you agree that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 542,
+   "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 543,
+   "text": "while we hope you remain a lifelong snapchatter , you can terminate these terms at any time and for any reason by deleting your account . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 568,
+   "text": "the courts in some countries may not apply the laws of england and wales to some disputes related to these terms . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law",
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 569,
+   "text": "if you reside in one of those countries , the laws of your home country may apply to those disputes . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law",
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 646,
+   "text": "the twitter entities make no warranty or representation and disclaim all responsibility and liability for : ( i ) the completeness , accuracy , availability , timeliness , security or reliability of the services or any content ; ( ii ) any harm to your computer system , loss of data , or other harm that results from your access to or use of the services or any content ; ( iii ) the deletion of , or the failure to store or to transmit , any content and other communications maintained by the services ; and ( iv ) whether the services will meet your requirements or be available on an uninterrupted , secure , or error-free basis . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 740,
+   "text": "to the extent allowed under law , these changes may be effective upon notice provided to you . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 773,
+   "text": "this limitation of liability is part of the basis of the bargain between you and linkedin and shall apply to all claims of liability ( e.g. warranty , tort , negligence , contract , law ) and even if linkedin or its affiliates has been told of the possibility of any such damage , and even if these remedies fail their essential purpose . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 857,
+   "text": "if we do this , we will post a notice that we have made changes to these terms and conditions on the websites for at least 7 days after the changes are posted and will indicate at the bottom of the terms and conditions the date these terms were last revised . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 858,
+   "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 912,
+   "text": "in no event will duolingo be responsible for the actions or inactions of any third party payment processor , including , but not limited to , system downtime or payment service outages . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1019,
+   "text": "uber does not endorse such third party services and content and in no event shall uber be responsible or liable for any products or services of such third party providers . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1064,
+   "text": "as between you and uber , uber reserves the right to establish , remove and/or revise charges for any or all services or goods obtained through the use of the services at any time in uber 's sole discretion . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1088,
+   "text": "uber 's services may be used by you to request and schedule transportation , goods or logistics services with third party providers , but you agree that uber has no responsibility or liability to you related to any transportation , goods or logistics services provided to you by third party providers other than as expressly set forth in these terms . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1141,
+   "text": "if we make a significant change , we 'll notify you and , where required , seek your consent . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1178,
+   "text": "evernote does not assume any responsibility for , or liability on account of , the actions or omissions of such third party applications or service providers . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1239,
+   "text": "in most cases , in the event we elect to close your account , we will provide at least 30 days advance notice to you at the email address you have provided to us , so you have a chance to retrieve any content stored on the service servers ( unless we determine that we are legally prohibited from providing such notice or enabling you to do so ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1305,
+   "text": "except where our dispute is being resolved pursuant to an arbitration ( as provided below ) , if you are not a resident of the united states , canada , or brazil , you agree that any claim or dispute you may have against evernote must be resolved exclusively by the courts in zurich , switzerland . \n",
+   "gold": [
+    "Jurisdiction"
+   ],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1449,
+   "text": "the permission to use catalog content is subject to modification or revocation at any time at ebay 's sole discretion . \n",
+   "gold": [
+    "Unilateral termination",
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1554,
+   "text": "the arbitration hearing shall be held in the county in which you reside or at another mutually agreed location . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 1579,
+   "text": "c. judicial forum for legal disputes \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction"
+   ]
+  }
+ ],
+ "M4 Embeddings + LinearSVM": [
+  {
+   "id": 124,
+   "text": "you acknowledge and agree that academia.edu is not responsible or liable for : ( i ) the availability or accuracy of such websites or resources ; or ( ii ) the content , products , or services on or available from such websites or resources . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 196,
+   "text": "by using amazon services , you agree to these conditions . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": []
+  },
+  {
+   "id": 336,
+   "text": "we reserve the right to revoke the free trial and put your account on hold in the event that we determine that you are not eligible . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 457,
+   "text": "whether that content is posted publicly or sent privately , the content is the sole responsibility of the person or organization that submitted it . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 492,
+   "text": "by using the services , you agree that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 543,
+   "text": "while we hope you remain a lifelong snapchatter , you can terminate these terms at any time and for any reason by deleting your account . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 568,
+   "text": "the courts in some countries may not apply the laws of england and wales to some disputes related to these terms . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law",
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 569,
+   "text": "if you reside in one of those countries , the laws of your home country may apply to those disputes . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 646,
+   "text": "the twitter entities make no warranty or representation and disclaim all responsibility and liability for : ( i ) the completeness , accuracy , availability , timeliness , security or reliability of the services or any content ; ( ii ) any harm to your computer system , loss of data , or other harm that results from your access to or use of the services or any content ; ( iii ) the deletion of , or the failure to store or to transmit , any content and other communications maintained by the services ; and ( iv ) whether the services will meet your requirements or be available on an uninterrupted , secure , or error-free basis . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 652,
+   "text": "the changes will not be retroactive , and the most current version of the terms , which will always be at twitter.com/tos , will govern our relationship with you . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 740,
+   "text": "to the extent allowed under law , these changes may be effective upon notice provided to you . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 773,
+   "text": "this limitation of liability is part of the basis of the bargain between you and linkedin and shall apply to all claims of liability ( e.g. warranty , tort , negligence , contract , law ) and even if linkedin or its affiliates has been told of the possibility of any such damage , and even if these remedies fail their essential purpose . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 857,
+   "text": "if we do this , we will post a notice that we have made changes to these terms and conditions on the websites for at least 7 days after the changes are posted and will indicate at the bottom of the terms and conditions the date these terms were last revised . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 912,
+   "text": "in no event will duolingo be responsible for the actions or inactions of any third party payment processor , including , but not limited to , system downtime or payment service outages . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1064,
+   "text": "as between you and uber , uber reserves the right to establish , remove and/or revise charges for any or all services or goods obtained through the use of the services at any time in uber 's sole discretion . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1088,
+   "text": "uber 's services may be used by you to request and schedule transportation , goods or logistics services with third party providers , but you agree that uber has no responsibility or liability to you related to any transportation , goods or logistics services provided to you by third party providers other than as expressly set forth in these terms . \n",
+   "gold": [
+    "Limitation of liability"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1097,
+   "text": "the place of both mediation and arbitration shall be amsterdam , the netherlands , without prejudice to any rights you may have under article 18 of the brussels i bis regulation ( oj eu 2012 l351/1 ) and/or article 6:236 n of the dutch civil code . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 1098,
+   "text": "the language of the mediation and/or arbitration shall be english , unless you do not speak english , in which case the mediation and/or arbitration shall be conducted in both english and your native language . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1141,
+   "text": "if we make a significant change , we 'll notify you and , where required , seek your consent . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1305,
+   "text": "except where our dispute is being resolved pursuant to an arbitration ( as provided below ) , if you are not a resident of the united states , canada , or brazil , you agree that any claim or dispute you may have against evernote must be resolved exclusively by the courts in zurich , switzerland . \n",
+   "gold": [
+    "Jurisdiction"
+   ],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1326,
+   "text": "you and evernote agree , as part of the arbitration agreement , that each of us may bring claims against the other only on an individual basis and not as part of any purported class or representative action or proceeding . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1449,
+   "text": "the permission to use catalog content is subject to modification or revocation at any time at ebay 's sole discretion . \n",
+   "gold": [
+    "Unilateral termination",
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 1554,
+   "text": "the arbitration hearing shall be held in the county in which you reside or at another mutually agreed location . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction"
+   ]
+  }
+ ],
+ "M5 LLM zero-shot": [
+  {
+   "id": 91,
+   "text": "academia.edu makes no effort to review any third party account content for any purpose , including but not limited to , for accuracy , legality or non-infringement and academia.edu is not responsible for any third party account content . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 124,
+   "text": "you acknowledge and agree that academia.edu is not responsible or liable for : ( i ) the availability or accuracy of such websites or resources ; or ( ii ) the content , products , or services on or available from such websites or resources . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 131,
+   "text": "the site , services and collective content are provided `` as is '' , without warranty of any kind , either express or implied . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 133,
+   "text": "academia.edu makes no warranty that the site , services or collective content will meet your requirements or be available on an uninterrupted , secure , or error-free basis . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 135,
+   "text": "no advice or information , whether oral or written , obtained from academia.edu or through the site , services or collective content , will create any warranty not expressly made herein . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 156,
+   "text": "you and academia.edu agree that any dispute , claim or controversy arising out of or relating to these terms or the breach , termination , enforcement , interpretation or validity thereof or the use of the site or services ( collectively , `` disputes '' ) will be settled by binding arbitration , except that each party retains the right : ( i ) to bring an individual action in small claims court and ( ii ) to seek injunctive or other equitable relief in a court of competent jurisdiction to prevent the actual or threatened infringement , misappropriation or violation of a party 's copyrights , trademarks , trade secrets , patents or other intellectual property rights ( the action described in the foregoing clause ( ii ) , an `` ip protection action '' ) . \n",
+   "gold": [
+    "Arbitration"
+   ],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 161,
+   "text": "unless you timely provide cir with an arbitration opt-out notice , you acknowledge and agree that you and academia.edu are each waiving the right to a trial by jury or to participate as a plaintiff or class member in any purported class action or representative proceeding . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 169,
+   "text": "a party who desires to initiate arbitration must provide the other party with a written demand for arbitration as specified in the aaa rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 177,
+   "text": "the arbitrator will render an award within the time frame specified in the aaa rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 179,
+   "text": "judgment on the arbitration award may be entered in any court having jurisdiction thereof . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 184,
+   "text": "your responsibility to pay any aaa filing , administrative and arbitrator fees will be solely as set forth in the aaa rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 248,
+   "text": "if a product offered by amazon itself is not as described , your sole remedy is to return it in unused condition . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 264,
+   "text": "we are not responsible for examining or evaluating , and we do not warrant , the offerings of any of these businesses or individuals ( including the content of their web sites ) . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 265,
+   "text": "amazon does not assume any responsibility or liability for the actions , product , and content of all these and any other third parties . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 267,
+   "text": "disclaimer of warranties and limitation of liability \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 271,
+   "text": "to the full extent permissible by law , amazon disclaims all warranties , express or implied , including , but not limited to , implied warranties of merchantability and fitness for a particular purpose . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 279,
+   "text": "the arbitration will be conducted by the american arbitration association ( aaa ) under its rules , including the aaa 's supplementary procedures for consumer-related disputes . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 281,
+   "text": "payment of all filing , administration and arbitrator fees will be governed by the aaa 's rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 400,
+   "text": "netflix does not accept unsolicited materials or ideas for netflix content , and is not responsible for the similarity of any of its content or programming in any media to materials or ideas transmitted to netflix . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 428,
+   "text": "you can form a binding contract with snap group limited . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 447,
+   "text": "this means , among other things , that you will not be entitled to any compensation from snap group limited , snap inc. , or our affiliates and business partners if your name , likeness , or voice is conveyed through live , local , or other crowd-sourced services , either on the snapchat application or on one of our business partner 's platforms . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 477,
+   "text": "we therefore take reasonable steps to expeditiously remove from our services any infringing material that we become aware of . \n",
+   "gold": [],
+   "pred": [
+    "Content removal"
+   ]
+  },
+  {
+   "id": 478,
+   "text": "and if snap group limited becomes aware that one of its users has repeatedly infringed copyrights , we will take reasonable steps within our power to terminate the user 's account . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 492,
+   "text": "by using the services , you agree that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 530,
+   "text": "we make no promise that memories will be able to accommodate your precise storage needs . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 542,
+   "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 546,
+   "text": "our right to terminate these terms means that we may stop providing you with any services , or impose new or additional limits on your ability to use the services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 552,
+   "text": "the services are provided `` as is '' and `` as available '' and to the extent permitted by law without warranties of any kind , either express or implied , including , but not limited to , implied warranties , conditions , or other terms relating to merchantability , satisfactory quality , fitness for a particular purpose , title , quiet enjoyment , non-infringement , or arising from a course of dealing . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 563,
+   "text": "there will be one arbitrator ( to be appointed by the lcia ) , the arbitration will take place in london , and the arbitration will be conducted in english . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 568,
+   "text": "the courts in some countries may not apply the laws of england and wales to some disputes related to these terms . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 569,
+   "text": "if you reside in one of those countries , the laws of your home country may apply to those disputes . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 592,
+   "text": "we may not monitor or control the content posted via the services and , we can not take responsibility for such content . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 646,
+   "text": "the twitter entities make no warranty or representation and disclaim all responsibility and liability for : ( i ) the completeness , accuracy , availability , timeliness , security or reliability of the services or any content ; ( ii ) any harm to your computer system , loss of data , or other harm that results from your access to or use of the services or any content ; ( iii ) the deletion of , or the failure to store or to transmit , any content and other communications maintained by the services ; and ( iv ) whether the services will meet your requirements or be available on an uninterrupted , secure , or error-free basis . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 682,
+   "text": "your continued use of our services after we publish or send a notice about our changes to these terms means that you are consenting to the updated terms . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 740,
+   "text": "to the extent allowed under law , these changes may be effective upon notice provided to you . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 747,
+   "text": "others may offer their own products and services through linkedin , and we are n't responsible for those third-party activities . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 770,
+   "text": "these are the limits of legal liability we may have to you . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 773,
+   "text": "this limitation of liability is part of the basis of the bargain between you and linkedin and shall apply to all claims of liability ( e.g. warranty , tort , negligence , contract , law ) and even if linkedin or its affiliates has been told of the possibility of any such damage , and even if these remedies fail their essential purpose . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 857,
+   "text": "if we do this , we will post a notice that we have made changes to these terms and conditions on the websites for at least 7 days after the changes are posted and will indicate at the bottom of the terms and conditions the date these terms were last revised . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 858,
+   "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 931,
+   "text": "without limiting the generality of the foregoing , duolingo does not make any representation or warranty of any kind relating to accuracy , service availability , completeness , informational content , error-free operation , results to be obtained from use , or non-infringement . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 940,
+   "text": "you may terminate your duolingo account at any time by following the instructions available through the service . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 948,
+   "text": "by using the service , you hereby assign to duolingo any and all rights , title and interest , including any intellectual property rights or proprietary rights , in the activity materials . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 968,
+   "text": "if you do not want to arbitrate disputes with duolingo and you are an individual , you may opt out of this arbitration agreement by sending an email to legal@duolingo.com within 30 days of the day you first access or use the service . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 975,
+   "text": "all issues are for the arbitrator to decide , including the scope of this arbitration clause , but the arbitrator is bound by the terms of these terms and conditions . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1005,
+   "text": "your continued access or use of the services after such posting constitutes your consent to be bound by the terms , as amended . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1038,
+   "text": "by creating an account , you agree that the services may send you informational text ( sms ) messages as part of the normal business operation of your use of the services . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1041,
+   "text": "uber may , in uber 's sole discretion , create promotional codes that may be redeemed for account credit , or other features or benefits related to the services and/or a third party provider 's services , subject to any additional terms that uber establishes on a per promotional code basis ( `` promo codes '' ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 1067,
+   "text": "uber may from time to time provide certain users with promotional offers and discounts that may result in different amounts charged for the same or similar services or goods obtained through the use of the services , and you agree that such promotional offers and discounts , unless also made available to you , shall have no bearing on your use of the services or the charges applied to you . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1077,
+   "text": "disclaimers ; limitation of liability ; indemnity . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1096,
+   "text": "the dispute shall be resolved by one ( 1 ) arbitrator to be appointed in accordance with the icc rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1097,
+   "text": "the place of both mediation and arbitration shall be amsterdam , the netherlands , without prejudice to any rights you may have under article 18 of the brussels i bis regulation ( oj eu 2012 l351/1 ) and/or article 6:236 n of the dutch civil code . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1098,
+   "text": "the language of the mediation and/or arbitration shall be english , unless you do not speak english , in which case the mediation and/or arbitration shall be conducted in both english and your native language . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1105,
+   "text": "you give your approval to uber for it to assign or transfer these terms in whole or in part , including to : ( i ) a subsidiary or affiliate ; ( ii ) an acquirer of uber 's equity , business or assets ; or ( iii ) a successor by merger . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1178,
+   "text": "evernote does not assume any responsibility for , or liability on account of , the actions or omissions of such third party applications or service providers . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1224,
+   "text": "note that each owner of intellectual property is responsible for protecting their rights and taking any legal or other action they determine to be appropriate to do so , and evernote does not accept any obligation to take any particular action to enforce or protect any party 's intellectual property rights on their behalf . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1239,
+   "text": "in most cases , in the event we elect to close your account , we will provide at least 30 days advance notice to you at the email address you have provided to us , so you have a chance to retrieve any content stored on the service servers ( unless we determine that we are legally prohibited from providing such notice or enabling you to do so ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1240,
+   "text": "after the expiration of this notice period , you will no longer be able to retrieve content contained in that account or otherwise use the service through that account . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1259,
+   "text": "in the event of such claim , we will endeavor to provide notice of the claim , suit or action to the contact information we have for the account , provided that any failure to deliver such notice to you shall not eliminate or reduce your indemnification obligation hereunder . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1286,
+   "text": "by using the service , you represent and warrant that you are not located in any such country or on any such list , and shall not use the service , or provide access to or use of the service to anyone , in any such country . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1313,
+   "text": "our arbitration proceedings would be conducted by the american arbitration association ( `` aaa '' ) under its rules and procedures applicable at that time , including the aaa 's supplementary procedures for consumer-related disputes ( to the extent applicable ) , as modified by our arbitration agreement . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1318,
+   "text": "the arbitrator will decide the substance of all claims in accordance with the laws of the state of california , including recognized principles of equity , and will honor all claims of privilege recognized by law . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1326,
+   "text": "you and evernote agree , as part of the arbitration agreement , that each of us may bring claims against the other only on an individual basis and not as part of any purported class or representative action or proceeding . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1363,
+   "text": "while we may provide pricing , shipping , listing , sourcing , and other guidance in our services , such guidance is solely informational and you may decide to follow it or not . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1423,
+   "text": "when buying an item , you agree to the rules for buyers and that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1450,
+   "text": "while we try to offer reliable data , we can not promise that the catalogs or other content provided through the services will always be available , accurate , complete , and up-to-date . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1514,
+   "text": "accordingly , to the extent permitted by applicable law , we exclude all express or implied warranties , terms and conditions including , but not limited to , implied warranties of merchantability , fitness for a particular purpose , and non-infringement . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1519,
+   "text": "in entering into this release you expressly waive any protections ( whether statutory or otherwise ) that would otherwise limit the coverage of this release to include only those claims which you may know or suspect to exist in your favor at the time of agreeing to this release . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1526,
+   "text": "alternatively , you may assert your claims in small claims court , if your claims qualify and so long as the matter remains in such court and advances only on an individual ( non-class , non-representative ) basis . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1543,
+   "text": "a party who intends to seek arbitration must first send to the other , by certified mail , a completed form notice of dispute ( `` notice '' ) . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1549,
+   "text": "a form for initiating arbitration proceedings is available on the aaa 's site at www.adr.org . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1552,
+   "text": "in the event ebay initiates an arbitration against you , it will send a copy of the completed form to the physical address we have on file associated with your ebay account . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1554,
+   "text": "the arbitration hearing shall be held in the county in which you reside or at another mutually agreed location . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1555,
+   "text": "if the value of the relief sought is $ 10,000 or less , you or ebay may elect to have the arbitration conducted by telephone or based solely on written submissions , which election shall be binding on you and ebay subject to the arbitrator 's discretion to require an in-person hearing , if the circumstances warrant . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1561,
+   "text": "if the value of the relief sought is $ 10,000 or less , at your request , ebay will pay all filing , administration , and arbitrator fees associated with the arbitration . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1567,
+   "text": "you must mail the opt-out notice to ebay inc. , attn : litigation department , re : opt-out notice , 583 west ebay way , draper , ut 84020 . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1571,
+   "text": "this procedure is the only way you can opt out of the agreement to arbitrate . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1583,
+   "text": "in our sole discretion , we may assign this user agreement , and in such event , we will post notice on www.ebay.com . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  }
+ ],
+ "M6 LLM few-shot": [
+  {
+   "id": 124,
+   "text": "you acknowledge and agree that academia.edu is not responsible or liable for : ( i ) the availability or accuracy of such websites or resources ; or ( ii ) the content , products , or services on or available from such websites or resources . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 156,
+   "text": "you and academia.edu agree that any dispute , claim or controversy arising out of or relating to these terms or the breach , termination , enforcement , interpretation or validity thereof or the use of the site or services ( collectively , `` disputes '' ) will be settled by binding arbitration , except that each party retains the right : ( i ) to bring an individual action in small claims court and ( ii ) to seek injunctive or other equitable relief in a court of competent jurisdiction to prevent the actual or threatened infringement , misappropriation or violation of a party 's copyrights , trademarks , trade secrets , patents or other intellectual property rights ( the action described in the foregoing clause ( ii ) , an `` ip protection action '' ) . \n",
+   "gold": [
+    "Arbitration"
+   ],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 161,
+   "text": "unless you timely provide cir with an arbitration opt-out notice , you acknowledge and agree that you and academia.edu are each waiving the right to a trial by jury or to participate as a plaintiff or class member in any purported class action or representative proceeding . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 169,
+   "text": "a party who desires to initiate arbitration must provide the other party with a written demand for arbitration as specified in the aaa rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 177,
+   "text": "the arbitrator will render an award within the time frame specified in the aaa rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 179,
+   "text": "judgment on the arbitration award may be entered in any court having jurisdiction thereof . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 184,
+   "text": "your responsibility to pay any aaa filing , administrative and arbitrator fees will be solely as set forth in the aaa rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 248,
+   "text": "if a product offered by amazon itself is not as described , your sole remedy is to return it in unused condition . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 264,
+   "text": "we are not responsible for examining or evaluating , and we do not warrant , the offerings of any of these businesses or individuals ( including the content of their web sites ) . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 265,
+   "text": "amazon does not assume any responsibility or liability for the actions , product , and content of all these and any other third parties . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 267,
+   "text": "disclaimer of warranties and limitation of liability \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 279,
+   "text": "the arbitration will be conducted by the american arbitration association ( aaa ) under its rules , including the aaa 's supplementary procedures for consumer-related disputes . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 281,
+   "text": "payment of all filing , administration and arbitrator fees will be governed by the aaa 's rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 336,
+   "text": "we reserve the right to revoke the free trial and put your account on hold in the event that we determine that you are not eligible . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 400,
+   "text": "netflix does not accept unsolicited materials or ideas for netflix content , and is not responsible for the similarity of any of its content or programming in any media to materials or ideas transmitted to netflix . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 428,
+   "text": "you can form a binding contract with snap group limited . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 447,
+   "text": "this means , among other things , that you will not be entitled to any compensation from snap group limited , snap inc. , or our affiliates and business partners if your name , likeness , or voice is conveyed through live , local , or other crowd-sourced services , either on the snapchat application or on one of our business partner 's platforms . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 477,
+   "text": "we therefore take reasonable steps to expeditiously remove from our services any infringing material that we become aware of . \n",
+   "gold": [],
+   "pred": [
+    "Content removal"
+   ]
+  },
+  {
+   "id": 478,
+   "text": "and if snap group limited becomes aware that one of its users has repeatedly infringed copyrights , we will take reasonable steps within our power to terminate the user 's account . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 492,
+   "text": "by using the services , you agree that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 530,
+   "text": "we make no promise that memories will be able to accommodate your precise storage needs . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 542,
+   "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 543,
+   "text": "while we hope you remain a lifelong snapchatter , you can terminate these terms at any time and for any reason by deleting your account . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 546,
+   "text": "our right to terminate these terms means that we may stop providing you with any services , or impose new or additional limits on your ability to use the services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 563,
+   "text": "there will be one arbitrator ( to be appointed by the lcia ) , the arbitration will take place in london , and the arbitration will be conducted in english . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 568,
+   "text": "the courts in some countries may not apply the laws of england and wales to some disputes related to these terms . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 569,
+   "text": "if you reside in one of those countries , the laws of your home country may apply to those disputes . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 592,
+   "text": "we may not monitor or control the content posted via the services and , we can not take responsibility for such content . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 615,
+   "text": "we may stop ( permanently or temporarily ) providing the services or any features within the services to you or to users generally . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 638,
+   "text": "we may suspend or terminate your account or cease providing you with all or part of the services at any time for any or no reason , including , but not limited to , if we reasonably believe : ( i ) you have violated these terms or the twitter rules , ( ii ) you create risk or possible legal exposure for us ; ( iii ) your account should be removed due to prolonged inactivity ; or ( iv ) our provision of the services to you is no longer commercially viable . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 646,
+   "text": "the twitter entities make no warranty or representation and disclaim all responsibility and liability for : ( i ) the completeness , accuracy , availability , timeliness , security or reliability of the services or any content ; ( ii ) any harm to your computer system , loss of data , or other harm that results from your access to or use of the services or any content ; ( iii ) the deletion of , or the failure to store or to transmit , any content and other communications maintained by the services ; and ( iv ) whether the services will meet your requirements or be available on an uninterrupted , secure , or error-free basis . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 682,
+   "text": "your continued use of our services after we publish or send a notice about our changes to these terms means that you are consenting to the updated terms . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 740,
+   "text": "to the extent allowed under law , these changes may be effective upon notice provided to you . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 770,
+   "text": "these are the limits of legal liability we may have to you . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 773,
+   "text": "this limitation of liability is part of the basis of the bargain between you and linkedin and shall apply to all claims of liability ( e.g. warranty , tort , negligence , contract , law ) and even if linkedin or its affiliates has been told of the possibility of any such damage , and even if these remedies fail their essential purpose . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 857,
+   "text": "if we do this , we will post a notice that we have made changes to these terms and conditions on the websites for at least 7 days after the changes are posted and will indicate at the bottom of the terms and conditions the date these terms were last revised . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 858,
+   "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 895,
+   "text": "if you purchase an auto-renewing periodic subscription through the service , your duolingo account will be billed continuously for the subscription until you terminate it as set forth below . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 940,
+   "text": "you may terminate your duolingo account at any time by following the instructions available through the service . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 968,
+   "text": "if you do not want to arbitrate disputes with duolingo and you are an individual , you may opt out of this arbitration agreement by sending an email to legal@duolingo.com within 30 days of the day you first access or use the service . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 975,
+   "text": "all issues are for the arbitrator to decide , including the scope of this arbitration clause , but the arbitrator is bound by the terms of these terms and conditions . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1005,
+   "text": "your continued access or use of the services after such posting constitutes your consent to be bound by the terms , as amended . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1038,
+   "text": "by creating an account , you agree that the services may send you informational text ( sms ) messages as part of the normal business operation of your use of the services . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1041,
+   "text": "uber may , in uber 's sole discretion , create promotional codes that may be redeemed for account credit , or other features or benefits related to the services and/or a third party provider 's services , subject to any additional terms that uber establishes on a per promotional code basis ( `` promo codes '' ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 1059,
+   "text": "charges paid by you are final and non-refundable , unless otherwise determined by uber . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1096,
+   "text": "the dispute shall be resolved by one ( 1 ) arbitrator to be appointed in accordance with the icc rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1097,
+   "text": "the place of both mediation and arbitration shall be amsterdam , the netherlands , without prejudice to any rights you may have under article 18 of the brussels i bis regulation ( oj eu 2012 l351/1 ) and/or article 6:236 n of the dutch civil code . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1098,
+   "text": "the language of the mediation and/or arbitration shall be english , unless you do not speak english , in which case the mediation and/or arbitration shall be conducted in both english and your native language . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1178,
+   "text": "evernote does not assume any responsibility for , or liability on account of , the actions or omissions of such third party applications or service providers . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1224,
+   "text": "note that each owner of intellectual property is responsible for protecting their rights and taking any legal or other action they determine to be appropriate to do so , and evernote does not accept any obligation to take any particular action to enforce or protect any party 's intellectual property rights on their behalf . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1239,
+   "text": "in most cases , in the event we elect to close your account , we will provide at least 30 days advance notice to you at the email address you have provided to us , so you have a chance to retrieve any content stored on the service servers ( unless we determine that we are legally prohibited from providing such notice or enabling you to do so ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1240,
+   "text": "after the expiration of this notice period , you will no longer be able to retrieve content contained in that account or otherwise use the service through that account . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 1286,
+   "text": "by using the service , you represent and warrant that you are not located in any such country or on any such list , and shall not use the service , or provide access to or use of the service to anyone , in any such country . \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1313,
+   "text": "our arbitration proceedings would be conducted by the american arbitration association ( `` aaa '' ) under its rules and procedures applicable at that time , including the aaa 's supplementary procedures for consumer-related disputes ( to the extent applicable ) , as modified by our arbitration agreement . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1318,
+   "text": "the arbitrator will decide the substance of all claims in accordance with the laws of the state of california , including recognized principles of equity , and will honor all claims of privilege recognized by law . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 1326,
+   "text": "you and evernote agree , as part of the arbitration agreement , that each of us may bring claims against the other only on an individual basis and not as part of any purported class or representative action or proceeding . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1423,
+   "text": "when buying an item , you agree to the rules for buyers and that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1514,
+   "text": "accordingly , to the extent permitted by applicable law , we exclude all express or implied warranties , terms and conditions including , but not limited to , implied warranties of merchantability , fitness for a particular purpose , and non-infringement . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1519,
+   "text": "in entering into this release you expressly waive any protections ( whether statutory or otherwise ) that would otherwise limit the coverage of this release to include only those claims which you may know or suspect to exist in your favor at the time of agreeing to this release . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1526,
+   "text": "alternatively , you may assert your claims in small claims court , if your claims qualify and so long as the matter remains in such court and advances only on an individual ( non-class , non-representative ) basis . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction"
+   ]
+  },
+  {
+   "id": 1543,
+   "text": "a party who intends to seek arbitration must first send to the other , by certified mail , a completed form notice of dispute ( `` notice '' ) . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1549,
+   "text": "a form for initiating arbitration proceedings is available on the aaa 's site at www.adr.org . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1554,
+   "text": "the arbitration hearing shall be held in the county in which you reside or at another mutually agreed location . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1555,
+   "text": "if the value of the relief sought is $ 10,000 or less , you or ebay may elect to have the arbitration conducted by telephone or based solely on written submissions , which election shall be binding on you and ebay subject to the arbitrator 's discretion to require an in-person hearing , if the circumstances warrant . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1561,
+   "text": "if the value of the relief sought is $ 10,000 or less , at your request , ebay will pay all filing , administration , and arbitrator fees associated with the arbitration . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1571,
+   "text": "this procedure is the only way you can opt out of the agreement to arbitrate . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1583,
+   "text": "in our sole discretion , we may assign this user agreement , and in such event , we will post notice on www.ebay.com . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  }
+ ],
+ "M7 LLM + RAG (kNN train)": [
+  {
+   "id": 59,
+   "text": "after the first thirty ( 30 ) day period following the start of your subscription you will not receive a refund of any portion of the subscription fee paid for the then current subscription period at the time of cancellation . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 91,
+   "text": "academia.edu makes no effort to review any third party account content for any purpose , including but not limited to , for accuracy , legality or non-infringement and academia.edu is not responsible for any third party account content . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 124,
+   "text": "you acknowledge and agree that academia.edu is not responsible or liable for : ( i ) the availability or accuracy of such websites or resources ; or ( ii ) the content , products , or services on or available from such websites or resources . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 264,
+   "text": "we are not responsible for examining or evaluating , and we do not warrant , the offerings of any of these businesses or individuals ( including the content of their web sites ) . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 265,
+   "text": "amazon does not assume any responsibility or liability for the actions , product , and content of all these and any other third parties . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 477,
+   "text": "we therefore take reasonable steps to expeditiously remove from our services any infringing material that we become aware of . \n",
+   "gold": [],
+   "pred": [
+    "Content removal"
+   ]
+  },
+  {
+   "id": 492,
+   "text": "by using the services , you agree that : \n",
+   "gold": [],
+   "pred": [
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 542,
+   "text": "we may take any of these actions at any time , and when we do , we will try to notify you beforehand , but this wo n't always be possible . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 563,
+   "text": "there will be one arbitrator ( to be appointed by the lcia ) , the arbitration will take place in london , and the arbitration will be conducted in english . \n",
+   "gold": [],
+   "pred": [
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 568,
+   "text": "the courts in some countries may not apply the laws of england and wales to some disputes related to these terms . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 569,
+   "text": "if you reside in one of those countries , the laws of your home country may apply to those disputes . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law"
+   ]
+  },
+  {
+   "id": 592,
+   "text": "we may not monitor or control the content posted via the services and , we can not take responsibility for such content . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 646,
+   "text": "the twitter entities make no warranty or representation and disclaim all responsibility and liability for : ( i ) the completeness , accuracy , availability , timeliness , security or reliability of the services or any content ; ( ii ) any harm to your computer system , loss of data , or other harm that results from your access to or use of the services or any content ; ( iii ) the deletion of , or the failure to store or to transmit , any content and other communications maintained by the services ; and ( iv ) whether the services will meet your requirements or be available on an uninterrupted , secure , or error-free basis . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 652,
+   "text": "the changes will not be retroactive , and the most current version of the terms , which will always be at twitter.com/tos , will govern our relationship with you . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 741,
+   "text": "we may change or discontinue any of our services . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": [
+    "Unilateral termination",
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 759,
+   "text": "we have the right to limit how you connect and interact on our services . \n",
+   "gold": [
+    "Unilateral change"
+   ],
+   "pred": []
+  },
+  {
+   "id": 770,
+   "text": "these are the limits of legal liability we may have to you . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 773,
+   "text": "this limitation of liability is part of the basis of the bargain between you and linkedin and shall apply to all claims of liability ( e.g. warranty , tort , negligence , contract , law ) and even if linkedin or its affiliates has been told of the possibility of any such damage , and even if these remedies fail their essential purpose . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 858,
+   "text": "any revisions to these terms and conditions will become effective the earlier of ( i ) the end of such 7-day period or ( ii ) the first time you access or use the service after such changes . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 940,
+   "text": "you may terminate your duolingo account at any time by following the instructions available through the service . \n",
+   "gold": [
+    "Unilateral termination"
+   ],
+   "pred": []
+  },
+  {
+   "id": 968,
+   "text": "if you do not want to arbitrate disputes with duolingo and you are an individual , you may opt out of this arbitration agreement by sending an email to legal@duolingo.com within 30 days of the day you first access or use the service . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 975,
+   "text": "all issues are for the arbitrator to decide , including the scope of this arbitration clause , but the arbitrator is bound by the terms of these terms and conditions . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1005,
+   "text": "your continued access or use of the services after such posting constitutes your consent to be bound by the terms , as amended . \n",
+   "gold": [
+    "Contract by using"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Contract by using"
+   ]
+  },
+  {
+   "id": 1041,
+   "text": "uber may , in uber 's sole discretion , create promotional codes that may be redeemed for account credit , or other features or benefits related to the services and/or a third party provider 's services , subject to any additional terms that uber establishes on a per promotional code basis ( `` promo codes '' ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  },
+  {
+   "id": 1096,
+   "text": "the dispute shall be resolved by one ( 1 ) arbitrator to be appointed in accordance with the icc rules . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1097,
+   "text": "the place of both mediation and arbitration shall be amsterdam , the netherlands , without prejudice to any rights you may have under article 18 of the brussels i bis regulation ( oj eu 2012 l351/1 ) and/or article 6:236 n of the dutch civil code . \n",
+   "gold": [],
+   "pred": [
+    "Choice of law",
+    "Jurisdiction",
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1098,
+   "text": "the language of the mediation and/or arbitration shall be english , unless you do not speak english , in which case the mediation and/or arbitration shall be conducted in both english and your native language . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1105,
+   "text": "you give your approval to uber for it to assign or transfer these terms in whole or in part , including to : ( i ) a subsidiary or affiliate ; ( ii ) an acquirer of uber 's equity , business or assets ; or ( iii ) a successor by merger . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1178,
+   "text": "evernote does not assume any responsibility for , or liability on account of , the actions or omissions of such third party applications or service providers . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1224,
+   "text": "note that each owner of intellectual property is responsible for protecting their rights and taking any legal or other action they determine to be appropriate to do so , and evernote does not accept any obligation to take any particular action to enforce or protect any party 's intellectual property rights on their behalf . \n",
+   "gold": [],
+   "pred": [
+    "Limitation of liability"
+   ]
+  },
+  {
+   "id": 1239,
+   "text": "in most cases , in the event we elect to close your account , we will provide at least 30 days advance notice to you at the email address you have provided to us , so you have a chance to retrieve any content stored on the service servers ( unless we determine that we are legally prohibited from providing such notice or enabling you to do so ) . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral termination"
+   ]
+  },
+  {
+   "id": 1313,
+   "text": "our arbitration proceedings would be conducted by the american arbitration association ( `` aaa '' ) under its rules and procedures applicable at that time , including the aaa 's supplementary procedures for consumer-related disputes ( to the extent applicable ) , as modified by our arbitration agreement . \n",
+   "gold": [],
+   "pred": [
+    "Arbitration"
+   ]
+  },
+  {
+   "id": 1449,
+   "text": "the permission to use catalog content is subject to modification or revocation at any time at ebay 's sole discretion . \n",
+   "gold": [
+    "Unilateral termination",
+    "Unilateral change"
+   ],
+   "pred": [
+    "Unilateral change",
+    "Content removal"
+   ]
+  },
+  {
+   "id": 1583,
+   "text": "in our sole discretion , we may assign this user agreement , and in such event , we will post notice on www.ebay.com . \n",
+   "gold": [],
+   "pred": [
+    "Unilateral change"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2690 @@
+{
+ "date": "2026-12-15",
+ "seed": 42,
+ "n_bootstrap": 1000,
+ "task": "unfair_tos",
+ "labels": [
+  "limitation_responsabilite",
+  "resiliation_unilaterale",
+  "modification_unilaterale",
+  "suppression_contenu",
+  "acceptation_par_usage",
+  "loi_applicable",
+  "juridiction",
+  "arbitrage"
+ ],
+ "n_test": 1607,
+ "n_sample": 300,
+ "sample_unfair": 34,
+ "models": {
+  "M0 Dummy (stratifié)": {
+   "family": "classique",
+   "C": null,
+   "thresholds_from": "validation",
+   "fit_s": 0.03675762400052918,
+   "latency_ms_per_item": 0.0021024057259671587,
+   "full_test": {
+    "micro_f1": 0.021333333333333333,
+    "macro_f1": 0.02053775277234181,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.034482758620689655,
+      "recall": 0.05263157894736842,
+      "f1": 0.041666666666666664,
+      "support": 38,
+      "confusion": [
+       [
+        1513,
+        56
+       ],
+       [
+        36,
+        2
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 38,
+      "confusion": [
+       [
+        1529,
+        40
+       ],
+       [
+        38,
+        0
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.02857142857142857,
+      "recall": 0.02631578947368421,
+      "f1": 0.0273972602739726,
+      "support": 38,
+      "confusion": [
+       [
+        1535,
+        34
+       ],
+       [
+        37,
+        1
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 13,
+      "confusion": [
+       [
+        1579,
+        15
+       ],
+       [
+        13,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 23,
+      "confusion": [
+       [
+        1567,
+        17
+       ],
+       [
+        23,
+        0
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.125,
+      "recall": 0.07692307692307693,
+      "f1": 0.09523809523809523,
+      "support": 13,
+      "confusion": [
+       [
+        1587,
+        7
+       ],
+       [
+        12,
+        1
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 16,
+      "confusion": [
+       [
+        1584,
+        7
+       ],
+       [
+        16,
+        0
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 7,
+      "confusion": [
+       [
+        1591,
+        9
+       ],
+       [
+        7,
+        0
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.1111111111111111,
+     "recall": 0.11627906976744186,
+     "f1": 0.11363636363636363,
+     "confusion": [
+      [
+       1275,
+       160
+      ],
+      [
+       152,
+       20
+      ]
+     ]
+    }
+   },
+   "sample": {
+    "micro_f1": 0.03076923076923077,
+    "macro_f1": 0.017857142857142856,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.1111111111111111,
+      "recall": 0.2,
+      "f1": 0.14285714285714285,
+      "support": 5,
+      "confusion": [
+       [
+        287,
+        8
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 11,
+      "confusion": [
+       [
+        284,
+        5
+       ],
+       [
+        11,
+        0
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 10,
+      "confusion": [
+       [
+        284,
+        6
+       ],
+       [
+        10,
+        0
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        296,
+        4
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 5,
+      "confusion": [
+       [
+        294,
+        1
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2,
+      "confusion": [
+       [
+        298,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1,
+      "confusion": [
+       [
+        297,
+        2
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2,
+      "confusion": [
+       [
+        296,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.11538461538461539,
+     "recall": 0.08823529411764706,
+     "f1": 0.1,
+     "confusion": [
+      [
+       243,
+       23
+      ],
+      [
+       31,
+       3
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.017857142857142856,
+     "ci95": [
+      0.0,
+      0.05
+     ],
+     "diff_vs_ref": {
+      "value": -0.5281655844155844,
+      "ci95": [
+       -0.6304231232518771,
+       -0.3207025877996273
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.03076923076923077,
+     "ci95": [
+      0.0,
+      0.1000423728813559
+     ],
+     "diff_vs_ref": {
+      "value": -0.6557979334098737,
+      "ci95": [
+       -0.7887671709267953,
+       -0.49671617811004004
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.1,
+     "ci95": [
+      0.0,
+      0.20590770791075047
+     ],
+     "diff_vs_ref": {
+      "value": -0.6666666666666667,
+      "ci95": [
+       -0.8182543382543384,
+       -0.5021592984009297
+      ]
+     }
+    }
+   }
+  },
+  "M1 TF-IDF + LogReg": {
+   "family": "classique",
+   "C": 10.0,
+   "thresholds_from": "validation",
+   "fit_s": 70.08257885499916,
+   "latency_ms_per_item": 0.1719333995028506,
+   "full_test": {
+    "micro_f1": 0.7431693989071039,
+    "macro_f1": 0.7242888179560123,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.8666666666666667,
+      "recall": 0.6842105263157895,
+      "f1": 0.7647058823529411,
+      "support": 38,
+      "confusion": [
+       [
+        1565,
+        4
+       ],
+       [
+        12,
+        26
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.6530612244897959,
+      "recall": 0.8421052631578947,
+      "f1": 0.735632183908046,
+      "support": 38,
+      "confusion": [
+       [
+        1552,
+        17
+       ],
+       [
+        6,
+        32
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.75,
+      "recall": 0.631578947368421,
+      "f1": 0.6857142857142857,
+      "support": 38,
+      "confusion": [
+       [
+        1561,
+        8
+       ],
+       [
+        14,
+        24
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.55,
+      "recall": 0.8461538461538461,
+      "f1": 0.6666666666666666,
+      "support": 13,
+      "confusion": [
+       [
+        1585,
+        9
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.9444444444444444,
+      "recall": 0.7391304347826086,
+      "f1": 0.8292682926829268,
+      "support": 23,
+      "confusion": [
+       [
+        1583,
+        1
+       ],
+       [
+        6,
+        17
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.9166666666666666,
+      "recall": 0.8461538461538461,
+      "f1": 0.88,
+      "support": 13,
+      "confusion": [
+       [
+        1593,
+        1
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.7647058823529411,
+      "recall": 0.8125,
+      "f1": 0.7878787878787878,
+      "support": 16,
+      "confusion": [
+       [
+        1587,
+        4
+       ],
+       [
+        3,
+        13
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 1.0,
+      "recall": 0.2857142857142857,
+      "f1": 0.4444444444444444,
+      "support": 7,
+      "confusion": [
+       [
+        1600,
+        0
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.8758169934640523,
+     "recall": 0.7790697674418605,
+     "f1": 0.8246153846153846,
+     "confusion": [
+      [
+       1416,
+       19
+      ],
+      [
+       38,
+       134
+      ]
+     ],
+     "roc_auc": 0.9774451016935418,
+     "average_precision": 0.869756569191916
+    }
+   },
+   "sample": {
+    "micro_f1": 0.6865671641791045,
+    "macro_f1": 0.5460227272727273,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "support": 5,
+      "confusion": [
+       [
+        295,
+        0
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.8181818181818182,
+      "recall": 0.8181818181818182,
+      "f1": 0.8181818181818182,
+      "support": 11,
+      "confusion": [
+       [
+        287,
+        2
+       ],
+       [
+        2,
+        9
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.8,
+      "recall": 0.4,
+      "f1": 0.5333333333333333,
+      "support": 10,
+      "confusion": [
+       [
+        289,
+        1
+       ],
+       [
+        6,
+        4
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        299,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "support": 5,
+      "confusion": [
+       [
+        294,
+        1
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "support": 2,
+      "confusion": [
+       [
+        297,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1,
+      "confusion": [
+       [
+        297,
+        2
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 2,
+      "confusion": [
+       [
+        298,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.8846153846153846,
+     "recall": 0.6764705882352942,
+     "f1": 0.7666666666666667,
+     "confusion": [
+      [
+       263,
+       3
+      ],
+      [
+       11,
+       23
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.5460227272727273,
+     "ci95": [
+      0.341297487745098,
+      0.6391690464141122
+     ],
+     "diff_vs_ref": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.6865671641791045,
+     "ci95": [
+      0.5405190905190905,
+      0.8001219512195121
+     ],
+     "diff_vs_ref": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.7666666666666667,
+     "ci95": [
+      0.625,
+      0.8679369414101291
+     ],
+     "diff_vs_ref": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "M2 TF-IDF + LinearSVM": {
+   "family": "classique",
+   "C": 1.0,
+   "thresholds_from": "validation",
+   "fit_s": 37.26545127300051,
+   "latency_ms_per_item": 0.16693237523364157,
+   "full_test": {
+    "micro_f1": 0.7320954907161804,
+    "macro_f1": 0.7088425236364052,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.8666666666666667,
+      "recall": 0.6842105263157895,
+      "f1": 0.7647058823529411,
+      "support": 38,
+      "confusion": [
+       [
+        1565,
+        4
+       ],
+       [
+        12,
+        26
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.62,
+      "recall": 0.8157894736842105,
+      "f1": 0.7045454545454546,
+      "support": 38,
+      "confusion": [
+       [
+        1550,
+        19
+       ],
+       [
+        7,
+        31
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.7931034482758621,
+      "recall": 0.6052631578947368,
+      "f1": 0.6865671641791045,
+      "support": 38,
+      "confusion": [
+       [
+        1563,
+        6
+       ],
+       [
+        15,
+        23
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.6111111111111112,
+      "recall": 0.8461538461538461,
+      "f1": 0.7096774193548387,
+      "support": 13,
+      "confusion": [
+       [
+        1587,
+        7
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.9444444444444444,
+      "recall": 0.7391304347826086,
+      "f1": 0.8292682926829268,
+      "support": 23,
+      "confusion": [
+       [
+        1583,
+        1
+       ],
+       [
+        6,
+        17
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.5217391304347826,
+      "recall": 0.9230769230769231,
+      "f1": 0.6666666666666666,
+      "support": 13,
+      "confusion": [
+       [
+        1583,
+        11
+       ],
+       [
+        1,
+        12
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.7619047619047619,
+      "recall": 1.0,
+      "f1": 0.8648648648648649,
+      "support": 16,
+      "confusion": [
+       [
+        1586,
+        5
+       ],
+       [
+        0,
+        16
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 1.0,
+      "recall": 0.2857142857142857,
+      "f1": 0.4444444444444444,
+      "support": 7,
+      "confusion": [
+       [
+        1600,
+        0
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.8313253012048193,
+     "recall": 0.8023255813953488,
+     "f1": 0.8165680473372781,
+     "confusion": [
+      [
+       1407,
+       28
+      ],
+      [
+       34,
+       138
+      ]
+     ],
+     "roc_auc": 0.9750182319098939,
+     "average_precision": 0.8638289432777504
+    }
+   },
+   "sample": {
+    "micro_f1": 0.6376811594202898,
+    "macro_f1": 0.5508928571428572,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "support": 5,
+      "confusion": [
+       [
+        295,
+        0
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.8,
+      "recall": 0.7272727272727273,
+      "f1": 0.7619047619047619,
+      "support": 11,
+      "confusion": [
+       [
+        287,
+        2
+       ],
+       [
+        3,
+        8
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.75,
+      "recall": 0.3,
+      "f1": 0.42857142857142855,
+      "support": 10,
+      "confusion": [
+       [
+        289,
+        1
+       ],
+       [
+        7,
+        3
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        299,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "support": 5,
+      "confusion": [
+       [
+        294,
+        1
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "support": 2,
+      "confusion": [
+       [
+        294,
+        4
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "support": 1,
+      "confusion": [
+       [
+        297,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 2,
+      "confusion": [
+       [
+        298,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.7857142857142857,
+     "recall": 0.6470588235294118,
+     "f1": 0.7096774193548387,
+     "confusion": [
+      [
+       260,
+       6
+      ],
+      [
+       12,
+       22
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.5508928571428572,
+     "ci95": [
+      0.33098584626158156,
+      0.6616399034992784
+     ],
+     "diff_vs_ref": {
+      "value": 0.004870129870129913,
+      "ci95": [
+       -0.09525696343130548,
+       0.09880514705882354
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.6376811594202898,
+     "ci95": [
+      0.4798181818181818,
+      0.7636943907156672
+     ],
+     "diff_vs_ref": {
+      "value": -0.04888600475881466,
+      "ci95": [
+       -0.12448515963995839,
+       0.027102043806314553
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.7096774193548387,
+     "ci95": [
+      0.5659218801721284,
+      0.8235294117647058
+     ],
+     "diff_vs_ref": {
+      "value": -0.05698924731182797,
+      "ci95": [
+       -0.13974917173805773,
+       0.02046477239270002
+      ]
+     }
+    }
+   }
+  },
+  "M3 Embeddings + LogReg": {
+   "family": "classique",
+   "C": 1.0,
+   "thresholds_from": "validation",
+   "fit_s": 46.574380849999216,
+   "latency_ms_per_item": 0.05659697075311689,
+   "full_test": {
+    "micro_f1": 0.638961038961039,
+    "macro_f1": 0.6385554632656656,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.5789473684210527,
+      "recall": 0.5789473684210527,
+      "f1": 0.5789473684210527,
+      "support": 38,
+      "confusion": [
+       [
+        1553,
+        16
+       ],
+       [
+        16,
+        22
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6842105263157895,
+      "f1": 0.6753246753246753,
+      "support": 38,
+      "confusion": [
+       [
+        1556,
+        13
+       ],
+       [
+        12,
+        26
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.5319148936170213,
+      "recall": 0.6578947368421053,
+      "f1": 0.5882352941176471,
+      "support": 38,
+      "confusion": [
+       [
+        1547,
+        22
+       ],
+       [
+        13,
+        25
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.5454545454545454,
+      "recall": 0.46153846153846156,
+      "f1": 0.5,
+      "support": 13,
+      "confusion": [
+       [
+        1589,
+        5
+       ],
+       [
+        7,
+        6
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.8,
+      "recall": 0.6956521739130435,
+      "f1": 0.7441860465116279,
+      "support": 23,
+      "confusion": [
+       [
+        1580,
+        4
+       ],
+       [
+        7,
+        16
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.7333333333333333,
+      "recall": 0.8461538461538461,
+      "f1": 0.7857142857142857,
+      "support": 13,
+      "confusion": [
+       [
+        1590,
+        4
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.6190476190476191,
+      "recall": 0.8125,
+      "f1": 0.7027027027027027,
+      "support": 16,
+      "confusion": [
+       [
+        1583,
+        8
+       ],
+       [
+        3,
+        13
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.5,
+      "recall": 0.5714285714285714,
+      "f1": 0.5333333333333333,
+      "support": 7,
+      "confusion": [
+       [
+        1596,
+        4
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.6871508379888268,
+     "recall": 0.7151162790697675,
+     "f1": 0.7008547008547008,
+     "confusion": [
+      [
+       1379,
+       56
+      ],
+      [
+       49,
+       123
+      ]
+     ],
+     "roc_auc": 0.9516489749615104,
+     "average_precision": 0.7563902523976616
+    }
+   },
+   "sample": {
+    "micro_f1": 0.5974025974025974,
+    "macro_f1": 0.4888955342902711,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4,
+      "support": 5,
+      "confusion": [
+       [
+        292,
+        3
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.8181818181818182,
+      "recall": 0.8181818181818182,
+      "f1": 0.8181818181818182,
+      "support": 11,
+      "confusion": [
+       [
+        287,
+        2
+       ],
+       [
+        2,
+        9
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.5555555555555556,
+      "recall": 0.5,
+      "f1": 0.5263157894736842,
+      "support": 10,
+      "confusion": [
+       [
+        286,
+        4
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        299,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666666,
+      "support": 5,
+      "confusion": [
+       [
+        294,
+        1
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "support": 2,
+      "confusion": [
+       [
+        296,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.3333333333333333,
+      "support": 1,
+      "confusion": [
+       [
+        295,
+        4
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 2,
+      "confusion": [
+       [
+        297,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.6571428571428571,
+     "recall": 0.6764705882352942,
+     "f1": 0.6666666666666666,
+     "confusion": [
+      [
+       254,
+       12
+      ],
+      [
+       11,
+       23
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.4888955342902711,
+     "ci95": [
+      0.29331101190476194,
+      0.592345297778202
+     ],
+     "diff_vs_ref": {
+      "value": -0.057127192982456165,
+      "ci95": [
+       -0.15953227124183017,
+       0.06045432406645634
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.5974025974025974,
+     "ci95": [
+      0.45161290322580644,
+      0.731724493301271
+     ],
+     "diff_vs_ref": {
+      "value": -0.08916456677650708,
+      "ci95": [
+       -0.20344719491971036,
+       0.027563797948729245
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.6666666666666666,
+     "ci95": [
+      0.5245706479313037,
+      0.7902233115468408
+     ],
+     "diff_vs_ref": {
+      "value": -0.10000000000000009,
+      "ci95": [
+       -0.2220278887368629,
+       0.023527907656341298
+      ]
+     }
+    }
+   }
+  },
+  "M4 Embeddings + LinearSVM": {
+   "family": "classique",
+   "C": 1.0,
+   "thresholds_from": "validation",
+   "fit_s": 67.83858917100042,
+   "latency_ms_per_item": 0.023437588674300416,
+   "full_test": {
+    "micro_f1": 0.6770833333333334,
+    "macro_f1": 0.6762612832895247,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.5681818181818182,
+      "recall": 0.6578947368421053,
+      "f1": 0.6097560975609756,
+      "support": 38,
+      "confusion": [
+       [
+        1550,
+        19
+       ],
+       [
+        13,
+        25
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.7368421052631579,
+      "recall": 0.7368421052631579,
+      "f1": 0.7368421052631579,
+      "support": 38,
+      "confusion": [
+       [
+        1559,
+        10
+       ],
+       [
+        10,
+        28
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.6470588235294118,
+      "recall": 0.5789473684210527,
+      "f1": 0.6111111111111112,
+      "support": 38,
+      "confusion": [
+       [
+        1557,
+        12
+       ],
+       [
+        16,
+        22
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.6363636363636364,
+      "recall": 0.5384615384615384,
+      "f1": 0.5833333333333334,
+      "support": 13,
+      "confusion": [
+       [
+        1590,
+        4
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.72,
+      "recall": 0.782608695652174,
+      "f1": 0.75,
+      "support": 23,
+      "confusion": [
+       [
+        1577,
+        7
+       ],
+       [
+        5,
+        18
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.7333333333333333,
+      "recall": 0.8461538461538461,
+      "f1": 0.7857142857142857,
+      "support": 13,
+      "confusion": [
+       [
+        1590,
+        4
+       ],
+       [
+        2,
+        11
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.7,
+      "recall": 0.875,
+      "f1": 0.7777777777777778,
+      "support": 16,
+      "confusion": [
+       [
+        1585,
+        6
+       ],
+       [
+        2,
+        14
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.45454545454545453,
+      "recall": 0.7142857142857143,
+      "f1": 0.5555555555555556,
+      "support": 7,
+      "confusion": [
+       [
+        1594,
+        6
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.7049180327868853,
+     "recall": 0.75,
+     "f1": 0.7267605633802817,
+     "confusion": [
+      [
+       1381,
+       54
+      ],
+      [
+       43,
+       129
+      ]
+     ],
+     "roc_auc": 0.9532169192123815,
+     "average_precision": 0.7526747564034147
+    }
+   },
+   "sample": {
+    "micro_f1": 0.6582278481012658,
+    "macro_f1": 0.5438492063492064,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.42857142857142855,
+      "recall": 0.6,
+      "f1": 0.5,
+      "support": 5,
+      "confusion": [
+       [
+        291,
+        4
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.9,
+      "recall": 0.8181818181818182,
+      "f1": 0.8571428571428571,
+      "support": 11,
+      "confusion": [
+       [
+        288,
+        1
+       ],
+       [
+        2,
+        9
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.625,
+      "recall": 0.5,
+      "f1": 0.5555555555555556,
+      "support": 10,
+      "confusion": [
+       [
+        287,
+        3
+       ],
+       [
+        5,
+        5
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        300,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "support": 5,
+      "confusion": [
+       [
+        294,
+        1
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "support": 2,
+      "confusion": [
+       [
+        296,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "support": 1,
+      "confusion": [
+       [
+        296,
+        3
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285714,
+      "support": 2,
+      "confusion": [
+       [
+        295,
+        3
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.6410256410256411,
+     "recall": 0.7352941176470589,
+     "f1": 0.684931506849315,
+     "confusion": [
+      [
+       252,
+       14
+      ],
+      [
+       9,
+       25
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.5438492063492064,
+     "ci95": [
+      0.3647396514383786,
+      0.636439704086763
+     ],
+     "diff_vs_ref": {
+      "value": -0.0021735209235208552,
+      "ci95": [
+       -0.13687364718614722,
+       0.16099702175819625
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.6582278481012658,
+     "ci95": [
+      0.5168113721484509,
+      0.7733749999999999
+     ],
+     "diff_vs_ref": {
+      "value": -0.028339316077838683,
+      "ci95": [
+       -0.1498573862051921,
+       0.09070500324886281
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.684931506849315,
+     "ci95": [
+      0.547945205479452,
+      0.8
+     ],
+     "diff_vs_ref": {
+      "value": -0.08173515981735169,
+      "ci95": [
+       -0.20652502828054303,
+       0.03334134615384614
+      ]
+     }
+    }
+   }
+  },
+  "M5 LLM zero-shot": {
+   "family": "llm",
+   "model": "gemini-2.5-flash",
+   "batch": 25,
+   "calls_live": 0,
+   "calls_cached": 12,
+   "prompt_tokens": 13237,
+   "completion_tokens": 5954,
+   "failed_batches": 0,
+   "errors": [],
+   "invalid_outputs": 0,
+   "missing_ids": 0,
+   "out_of_schema": 0,
+   "latency_s_per_call_mean": 7.62375,
+   "n_items_predicted": 300,
+   "coverage": 1.0,
+   "sample": {
+    "micro_f1": 0.4444444444444444,
+    "macro_f1": 0.425176516928145,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.15151515151515152,
+      "recall": 1.0,
+      "f1": 0.2631578947368421,
+      "support": 5,
+      "confusion": [
+       [
+        267,
+        28
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.6666666666666666,
+      "recall": 0.9090909090909091,
+      "f1": 0.7692307692307693,
+      "support": 11,
+      "confusion": [
+       [
+        284,
+        5
+       ],
+       [
+        1,
+        10
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.5,
+      "recall": 0.9,
+      "f1": 0.6428571428571429,
+      "support": 10,
+      "confusion": [
+       [
+        281,
+        9
+       ],
+       [
+        1,
+        9
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        297,
+        3
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.4166666666666667,
+      "recall": 1.0,
+      "f1": 0.5882352941176471,
+      "support": 5,
+      "confusion": [
+       [
+        288,
+        7
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "support": 2,
+      "confusion": [
+       [
+        296,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.3333333333333333,
+      "support": 1,
+      "confusion": [
+       [
+        295,
+        4
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.07407407407407407,
+      "recall": 1.0,
+      "f1": 0.13793103448275862,
+      "support": 2,
+      "confusion": [
+       [
+        273,
+        25
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.3137254901960784,
+     "recall": 0.9411764705882353,
+     "f1": 0.47058823529411764,
+     "confusion": [
+      [
+       196,
+       70
+      ],
+      [
+       2,
+       32
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.425176516928145,
+     "ci95": [
+      0.2939521765945867,
+      0.5168974355072578
+     ],
+     "diff_vs_ref": {
+      "value": -0.12084621034458226,
+      "ci95": [
+       -0.25252407612561173,
+       0.056419144828377156
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.4444444444444444,
+     "ci95": [
+      0.34542745334136066,
+      0.537944297082228
+     ],
+     "diff_vs_ref": {
+      "value": -0.24212271973466004,
+      "ci95": [
+       -0.3972758707900087,
+       -0.08062562998391284
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.47058823529411764,
+     "ci95": [
+      0.3635971786833856,
+      0.5658179651885619
+     ],
+     "diff_vs_ref": {
+      "value": -0.2960784313725491,
+      "ci95": [
+       -0.44134873731155433,
+       -0.14306519719947328
+      ]
+     }
+    }
+   }
+  },
+  "M6 LLM few-shot": {
+   "family": "llm",
+   "model": "gemini-2.5-flash",
+   "batch": 25,
+   "calls_live": 1,
+   "calls_cached": 11,
+   "prompt_tokens": 30313,
+   "completion_tokens": 5892,
+   "failed_batches": 0,
+   "errors": [],
+   "invalid_outputs": 0,
+   "missing_ids": 0,
+   "out_of_schema": 0,
+   "latency_s_per_call_mean": 11.289416666666668,
+   "n_items_predicted": 300,
+   "coverage": 1.0,
+   "sample": {
+    "micro_f1": 0.4788732394366197,
+    "macro_f1": 0.4243650793650794,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.22727272727272727,
+      "recall": 1.0,
+      "f1": 0.37037037037037035,
+      "support": 5,
+      "confusion": [
+       [
+        278,
+        17
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.625,
+      "recall": 0.9090909090909091,
+      "f1": 0.7407407407407407,
+      "support": 11,
+      "confusion": [
+       [
+        283,
+        6
+       ],
+       [
+        1,
+        10
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.45,
+      "recall": 0.9,
+      "f1": 0.6,
+      "support": 10,
+      "confusion": [
+       [
+        279,
+        11
+       ],
+       [
+        1,
+        9
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        296,
+        4
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "support": 5,
+      "confusion": [
+       [
+        290,
+        5
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285714,
+      "support": 2,
+      "confusion": [
+       [
+        295,
+        3
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.16666666666666666,
+      "recall": 1.0,
+      "f1": 0.2857142857142857,
+      "support": 1,
+      "confusion": [
+       [
+        294,
+        5
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.08695652173913043,
+      "recall": 1.0,
+      "f1": 0.16,
+      "support": 2,
+      "confusion": [
+       [
+        277,
+        21
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.36363636363636365,
+     "recall": 0.9411764705882353,
+     "f1": 0.5245901639344263,
+     "confusion": [
+      [
+       210,
+       56
+      ],
+      [
+       2,
+       32
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.4243650793650794,
+     "ci95": [
+      0.3002461729060994,
+      0.5125891352233709
+     ],
+     "diff_vs_ref": {
+      "value": -0.12165764790764788,
+      "ci95": [
+       -0.24350461185035918,
+       0.05278175143701204
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.4788732394366197,
+     "ci95": [
+      0.3787384716732543,
+      0.5785557596163656
+     ],
+     "diff_vs_ref": {
+      "value": -0.20769392474248477,
+      "ci95": [
+       -0.3566376000698035,
+       -0.0425418600418601
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.5245901639344263,
+     "ci95": [
+      0.41662735849056604,
+      0.6250212585034013
+     ],
+     "diff_vs_ref": {
+      "value": -0.24207650273224046,
+      "ci95": [
+       -0.38446536796536795,
+       -0.09224033231968135
+      ]
+     }
+    }
+   }
+  },
+  "M7 LLM + RAG (kNN train)": {
+   "family": "llm",
+   "model": "gemini-2.5-flash",
+   "batch": 25,
+   "calls_live": 0,
+   "calls_cached": 12,
+   "prompt_tokens": 63507,
+   "completion_tokens": 5465,
+   "failed_batches": 0,
+   "errors": [],
+   "invalid_outputs": 0,
+   "missing_ids": 0,
+   "out_of_schema": 0,
+   "latency_s_per_call_mean": 10.177833333333332,
+   "n_items_predicted": 300,
+   "coverage": 1.0,
+   "sample": {
+    "micro_f1": 0.6138613861386139,
+    "macro_f1": 0.5299148315452663,
+    "per_label": {
+     "limitation_responsabilite": {
+      "precision": 0.3125,
+      "recall": 1.0,
+      "f1": 0.47619047619047616,
+      "support": 5,
+      "confusion": [
+       [
+        284,
+        11
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "resiliation_unilaterale": {
+      "precision": 0.75,
+      "recall": 0.8181818181818182,
+      "f1": 0.782608695652174,
+      "support": 11,
+      "confusion": [
+       [
+        286,
+        3
+       ],
+       [
+        2,
+        9
+       ]
+      ]
+     },
+     "modification_unilaterale": {
+      "precision": 0.5833333333333334,
+      "recall": 0.7,
+      "f1": 0.6363636363636364,
+      "support": 10,
+      "confusion": [
+       [
+        285,
+        5
+       ],
+       [
+        3,
+        7
+       ]
+      ]
+     },
+     "suppression_contenu": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "confusion": [
+       [
+        298,
+        2
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "acceptation_par_usage": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "support": 5,
+      "confusion": [
+       [
+        294,
+        1
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "loi_applicable": {
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285714,
+      "support": 2,
+      "confusion": [
+       [
+        295,
+        3
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "juridiction": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "support": 1,
+      "confusion": [
+       [
+        297,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "arbitrage": {
+      "precision": 0.2222222222222222,
+      "recall": 1.0,
+      "f1": 0.36363636363636365,
+      "support": 2,
+      "confusion": [
+       [
+        291,
+        7
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    "binary": {
+     "precision": 0.543859649122807,
+     "recall": 0.9117647058823529,
+     "f1": 0.6813186813186813,
+     "confusion": [
+      [
+       240,
+       26
+      ],
+      [
+       3,
+       31
+      ]
+     ]
+    },
+    "macro_f1_boot": {
+     "value": 0.5299148315452663,
+     "ci95": [
+      0.36768574624745964,
+      0.6438901485742518
+     ],
+     "diff_vs_ref": {
+      "value": -0.016107895727460964,
+      "ci95": [
+       -0.16051499941084887,
+       0.1616919039474873
+      ]
+     }
+    },
+    "micro_f1_boot": {
+     "value": 0.6138613861386139,
+     "ci95": [
+      0.4945029624753127,
+      0.7222389558232931
+     ],
+     "diff_vs_ref": {
+      "value": -0.07270577804049061,
+      "ci95": [
+       -0.22706713803924633,
+       0.07313568290528757
+      ]
+     }
+    },
+    "binary_f1_boot": {
+     "value": 0.6813186813186813,
+     "ci95": [
+      0.5617977528089888,
+      0.7800121951219512
+     ],
+     "diff_vs_ref": {
+      "value": -0.08534798534798538,
+      "ci95": [
+       -0.2363019641495042,
+       0.05877395902181092
+      ]
+     }
+    }
+   }
+  }
+ },
+ "sample_ids": [
+  10,
+  30,
+  33,
+  34,
+  36,
+  44,
+  50,
+  53,
+  59,
+  64,
+  84,
+  85,
+  91,
+  103,
+  105,
+  112,
+  113,
+  116,
+  120,
+  123,
+  124,
+  130,
+  131,
+  133,
+  135,
+  146,
+  156,
+  161,
+  163,
+  169,
+  177,
+  179,
+  184,
+  194,
+  196,
+  199,
+  210,
+  217,
+  222,
+  223,
+  225,
+  226,
+  239,
+  242,
+  246,
+  248,
+  256,
+  261,
+  264,
+  265,
+  267,
+  271,
+  274,
+  279,
+  281,
+  293,
+  304,
+  309,
+  310,
+  314,
+  336,
+  340,
+  350,
+  357,
+  372,
+  392,
+  396,
+  399,
+  400,
+  402,
+  404,
+  410,
+  414,
+  426,
+  428,
+  435,
+  438,
+  447,
+  451,
+  456,
+  457,
+  465,
+  469,
+  470,
+  473,
+  477,
+  478,
+  492,
+  493,
+  494,
+  502,
+  509,
+  510,
+  514,
+  515,
+  530,
+  536,
+  542,
+  543,
+  546,
+  552,
+  563,
+  568,
+  569,
+  575,
+  592,
+  597,
+  601,
+  602,
+  603,
+  607,
+  608,
+  615,
+  627,
+  631,
+  634,
+  635,
+  638,
+  646,
+  652,
+  657,
+  661,
+  664,
+  666,
+  667,
+  674,
+  677,
+  679,
+  682,
+  683,
+  684,
+  691,
+  693,
+  696,
+  702,
+  703,
+  704,
+  712,
+  718,
+  728,
+  739,
+  740,
+  741,
+  743,
+  745,
+  747,
+  756,
+  759,
+  763,
+  770,
+  773,
+  780,
+  782,
+  789,
+  796,
+  805,
+  809,
+  813,
+  816,
+  825,
+  834,
+  840,
+  850,
+  857,
+  858,
+  865,
+  870,
+  873,
+  876,
+  889,
+  895,
+  904,
+  910,
+  911,
+  912,
+  914,
+  917,
+  919,
+  920,
+  929,
+  931,
+  933,
+  935,
+  940,
+  944,
+  945,
+  948,
+  955,
+  958,
+  965,
+  968,
+  970,
+  971,
+  975,
+  999,
+  1005,
+  1007,
+  1013,
+  1015,
+  1019,
+  1022,
+  1024,
+  1031,
+  1032,
+  1038,
+  1039,
+  1041,
+  1056,
+  1057,
+  1059,
+  1064,
+  1067,
+  1069,
+  1071,
+  1077,
+  1088,
+  1096,
+  1097,
+  1098,
+  1103,
+  1105,
+  1107,
+  1110,
+  1111,
+  1113,
+  1121,
+  1125,
+  1127,
+  1134,
+  1141,
+  1146,
+  1149,
+  1153,
+  1157,
+  1158,
+  1162,
+  1168,
+  1172,
+  1177,
+  1178,
+  1181,
+  1191,
+  1196,
+  1199,
+  1210,
+  1224,
+  1233,
+  1239,
+  1240,
+  1244,
+  1247,
+  1259,
+  1262,
+  1286,
+  1290,
+  1305,
+  1313,
+  1318,
+  1326,
+  1338,
+  1339,
+  1344,
+  1363,
+  1371,
+  1378,
+  1381,
+  1395,
+  1411,
+  1423,
+  1432,
+  1441,
+  1445,
+  1449,
+  1450,
+  1453,
+  1462,
+  1468,
+  1470,
+  1486,
+  1493,
+  1501,
+  1514,
+  1515,
+  1519,
+  1526,
+  1543,
+  1544,
+  1549,
+  1551,
+  1552,
+  1554,
+  1555,
+  1561,
+  1567,
+  1571,
+  1579,
+  1583,
+  1584,
+  1586,
+  1587
+ ]
+}

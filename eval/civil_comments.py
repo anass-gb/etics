@@ -1,7 +1,7 @@
 """Évaluation Civil Comments (toxicité langagière, EN, binaire : toxicity ≥ 0,5).
 
-Échantillons bornés (disque / CPU) : train = 30 000 (eval.data), validation et test = 10 000 tirés des splits
-officiels (seed 42). Seuils et C choisis sur validation. LLM : n exemples tirés du sous-échantillon de test,
+Échantillons bornés (disque / CPU : embeddings ≈ 20 textes/s sur ce poste) : train = 10 000 tirés des 30 000
+préparés par eval.data, validation et test = 5 000 chacun tirés des splits officiels (seed 42). Seuils et C choisis sur validation. LLM : n exemples tirés du sous-échantillon de test,
 communs à tous les modèles. M7 = few-shot avec plus proches voisins du TRAIN.
 
 Usage : python -m eval.civil_comments --n-llm 300
@@ -18,7 +18,8 @@ from etics.llm import LLM
 
 from . import common
 
-N_EVAL = 10000
+N_EVAL = 5000
+N_TRAIN = 10000
 MAX_CHARS = 1000
 BATCH = 25
 SYSTEM = (
@@ -51,12 +52,12 @@ def parse(raw: dict, chunk: list[dict], stats: dict) -> dict:
 
 
 def main(n_llm: int) -> None:
-    X_tr, y_tr = load("train", None)
+    X_tr, y_tr = load("train", N_TRAIN)
     X_va, y_va = load("validation", N_EVAL)
     X_te, y_te = load("test", N_EVAL)
     rng = np.random.default_rng(common.SEED)
     sample = np.sort(rng.choice(len(X_te), size=min(n_llm, len(X_te)), replace=False))
-    E = {s: common.embed_cached(f"civil_{s}", X) for s, X in [("train", X_tr), ("validation", X_va), ("test", X_te)]}
+    E = {s: common.embed_cached(f"civil_{s}", [clip(t) for t in X]) for s, X in [("train", X_tr), ("validation", X_va), ("test", X_te)]}
     feats = {"tfidf": (X_tr, X_va, X_te), "emb": (E["train"], E["validation"], E["test"]),
              "dummy": (E["train"], E["validation"], E["test"])}
     results = {"task": "civil_comments", "n_train": len(X_tr), "n_validation": len(X_va), "n_test": len(X_te),

@@ -1,0 +1,651 @@
+{
+ "date": "2026-12-15",
+ "seed": 42,
+ "n_bootstrap": 1000,
+ "task": "cuad",
+ "n_contracts_test": 102,
+ "retrieval": {
+  "M0 aléatoire": {
+   "recall@1": 0.1342443729903537,
+   "recall@3": 0.2315112540192926,
+   "recall@5": 0.29983922829581994,
+   "recall@10": 0.4702572347266881,
+   "mrr@10": 0.21311916245597914,
+   "n_questions": 1244
+  },
+  "TF-IDF (≈M1/M2)": {
+   "recall@1": 0.38102893890675243,
+   "recall@3": 0.5844051446945338,
+   "recall@5": 0.6680064308681672,
+   "recall@10": 0.7757234726688103,
+   "mrr@10": 0.5043331802174246,
+   "n_questions": 1244
+  },
+  "Embeddings multilingues (≈M3/M4)": {
+   "recall@1": 0.2090032154340836,
+   "recall@3": 0.36977491961414793,
+   "recall@5": 0.4694533762057878,
+   "recall@10": 0.617363344051447,
+   "mrr@10": 0.3208387561884346,
+   "n_questions": 1244
+  }
+ },
+ "extraction": {
+  "M5 LLM contrat entier": {
+   "n_questions": 32,
+   "n_answerable": 16,
+   "n_unanswerable": 16,
+   "answer_found_rate": 0.5625,
+   "mean_token_f1_answerable": 0.5883774395953294,
+   "correct_abstention_rate": 0.9375,
+   "hallucinated_quote_rate": 0.0625,
+   "aligned_quote_rate": 0.0,
+   "calls_live": 8,
+   "calls_cached": 0,
+   "failed_calls": 0,
+   "latency_s_per_call_mean": 6.36575,
+   "prompt_tokens": 41066,
+   "completion_tokens": 2707,
+   "rows": [
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Affiliate License-Licensee",
+     "category": "Affiliate License-Licensee",
+     "answerable": true,
+     "pred": "XINHUA FINANCIAL NETWORK LIMITED",
+     "verified": "exact",
+     "f1": 0.0
+    },
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__License Grant",
+     "category": "License Grant",
+     "answerable": true,
+     "pred": "CEIS hereby grants XFN and its Affiliates an exclusive license (free of all third-party liens, claims and encumbrances) to, and to permit others to, during the Term in the Territory",
+     "verified": "exact",
+     "f1": 0.9666666666666667
+    },
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Covenant Not To Sue",
+     "category": "Covenant Not To Sue",
+     "answerable": false,
+     "pred": "CEIS shall not be entitled to, nor make any action, claim or demand in relation thereto.",
+     "verified": "exact",
+     "f1": 0.0
+    },
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Non-Transferable License",
+     "category": "Non-Transferable License",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Anti-Assignment",
+     "category": "Anti-Assignment",
+     "answerable": true,
+     "pred": "This Agreement is personal to the Consultant and the Consultant shall not have the right to assign any of Consultant's rights or delegate any of Consultant's duties without the express written consent of the Company.",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Ip Ownership Assignment",
+     "category": "Ip Ownership Assignment",
+     "answerable": true,
+     "pred": "The Consultant hereby assigns to the Company all Inventions and any and all related patents, copyrights, trademarks, trade names, and other industrial and intellectual property rights and applications therefor, in the United States and elsewhere and appoints any officer of the Company as Consultant's duly authorized attorney to execute, file, prosecute and protect the same before any government agency, court or authority.",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Change Of Control",
+     "category": "Change Of Control",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Non-Transferable License",
+     "category": "Non-Transferable License",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "Cisco Systems, Inc. (\"Cisco\"), a California corporation having Its principal place of business at 170 West Tasman Drive, San Jose, CA, 95134, and ScanSource, Inc. (\"Distributor\"), a South Carolina corporation with a place of business at 6 Logue Court, Greenville, South Carolina, 29615",
+     "verified": "exact",
+     "f1": 0.13043478260869565
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Expiration Date",
+     "category": "Expiration Date",
+     "answerable": true,
+     "pred": "The Term of the Agreement is hereby extended to January 20, 2012 unless sooner terminated as provided for in the Agreement.",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Minimum Commitment",
+     "category": "Minimum Commitment",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Change Of Control",
+     "category": "Change Of Control",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Document Name",
+     "category": "Document Name",
+     "answerable": true,
+     "pred": "Oceanic Time Warner Cable and Watchit Media Content and License Agreement",
+     "verified": "exact",
+     "f1": 0.625
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "Oceanic Time Warner Cable and Watchit Media",
+     "verified": "exact",
+     "f1": 0.7272727272727273
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Source Code Escrow",
+     "category": "Source Code Escrow",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Anti-Assignment",
+     "category": "Anti-Assignment",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Document Name",
+     "category": "Document Name",
+     "answerable": true,
+     "pred": "SPONSORSHIP AND SERVICES AGREEMENT",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "HOF Village, LLC, a Delaware limited liability company (\"HOFV\"), National Football Museum, Inc., d/b/a Pro Football Hall of Fame, an Ohio corporation (\"PFHOF\" and, together with HOFV, the \"HOF Entities\") and Constellation NewEnergy, Inc., a Delaware corporation",
+     "verified": "exact",
+     "f1": 0.3829787234042553
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Rofr/Rofo/Rofn",
+     "category": "Rofr/Rofo/Rofn",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Unlimited/All-You-Can-Eat-License",
+     "category": "Unlimited/All-You-Can-Eat-License",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "R-Tech Ueno, Ltd., a corporation organized under Japanese law (the \"Company\"), Sucampo Pharma, LLC., a corporation organized under Japanese law (\"Acquiror\"), and Sucampo Pharmaceuticals, Inc., a corporation organized under Delaware law (\"SPI,\" and, together with the Company and Acquiror, collectively, the \"Parties\").",
+     "verified": "exact",
+     "f1": 0.33962264150943394
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Audit Rights",
+     "category": "Audit Rights",
+     "answerable": true,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Insurance",
+     "category": "Insurance",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Price Restrictions",
+     "category": "Price Restrictions",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "Morgan Stanley & Co. Incorporated, a Delaware corporation (\"MS\") and MSCI Inc., a Delaware corporation (\"MSCI\")",
+     "verified": "exact",
+     "f1": 0.38095238095238093
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__License Grant",
+     "category": "License Grant",
+     "answerable": true,
+     "pred": "MS hereby grants (subject to any existing third party contractual obligations) to MSCI a non-exclusive, perpetual, irrevocable, world- wide, royalty-free license for MSCI to use, modify, copy, create derivative works of and sublicense, for any business purpose, the MS Licensed Materials.",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__Covenant Not To Sue",
+     "category": "Covenant Not To Sue",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__Price Restrictions",
+     "category": "Price Restrictions",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Document Name",
+     "category": "Document Name",
+     "answerable": true,
+     "pred": "EXHIBIT D JOINT FILING AGREEMENT",
+     "verified": "exact",
+     "f1": 0.7499999999999999
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "ATHENE ANNUITY AND LIFE COMPANY ... ATHENE ANNUITY & LIFE ASSURANCE COMPANY ... ATHENE USA CORPORATION ... ATHENE LIFE RE LTD. ... ATHENE HOLDING LTD. ... APOLLO INSURANCE SOLUTIONS GROUP LP ... AISG GP LTD. ... APOLLO LIFE ASSET, L.P. ... APOLLO LIFE ASSET GP, LLC ... APOLLO CAPITAL MANAGEMENT, L.P. ... APOLLO CAPITAL MANAGEMENT GP, LLC ... APOLLO MANAGEMENT HOLDINGS, L.P. ... APOLLO MANAGEMENT HOLDINGS GP, LLC ... OMAHA EQUITY AGGREGATOR, L.P. ... AP OMAHA ADVISORS, LLC ... APOLLO HYBRID VALUE ADVISORS, L.P. ... APOLLO HYBRID VALUE CAPITAL MANAGEMENT, LLC ... APH HOLDINGS, L.P. ... APOLLO PRINCIPAL HOLDINGS III GP, LTD.",
+     "verified": "introuvable",
+     "f1": 0.1111111111111111
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Liquidated Damages",
+     "category": "Liquidated Damages",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Covenant Not To Sue",
+     "category": "Covenant Not To Sue",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    }
+   ]
+  },
+  "M7 LLM + RAG": {
+   "n_questions": 32,
+   "n_answerable": 16,
+   "n_unanswerable": 16,
+   "answer_found_rate": 0.5,
+   "mean_token_f1_answerable": 0.48081773570476116,
+   "correct_abstention_rate": 0.9375,
+   "hallucinated_quote_rate": 0.0,
+   "aligned_quote_rate": 0.0,
+   "calls_live": 8,
+   "calls_cached": 0,
+   "failed_calls": 0,
+   "latency_s_per_call_mean": 6.9662500000000005,
+   "prompt_tokens": 14853,
+   "completion_tokens": 2458,
+   "rows": [
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Affiliate License-Licensee",
+     "category": "Affiliate License-Licensee",
+     "answerable": true,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__License Grant",
+     "category": "License Grant",
+     "answerable": true,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Covenant Not To Sue",
+     "category": "Covenant Not To Sue",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+     "id": "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement__Non-Transferable License",
+     "category": "Non-Transferable License",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Anti-Assignment",
+     "category": "Anti-Assignment",
+     "answerable": true,
+     "pred": "provided, however, that the obligations of the Consultant are personal and shall not be assigned by Consultant.",
+     "verified": "exact",
+     "f1": 0.4473684210526315
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Ip Ownership Assignment",
+     "category": "Ip Ownership Assignment",
+     "answerable": true,
+     "pred": "The Consultant hereby assigns to the Company all Inventions and any and all related patents, copyrights, trademarks, trade names, and other industrial and intellectual property rights and applications therefor, in the United States and elsewhere and appoints any officer of the Company as Consultant's duly authorized attorney to execute, file, prosecute and protect the same before any government agency, court or authority.",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Change Of Control",
+     "category": "Change Of Control",
+     "answerable": false,
+     "pred": "This Agreement shall be binding upon, and inure to the benefit of, both parties and their respective successors and assigns, including any corporation with which, or into which, the Company may be merged or which may succeed to its assets or business",
+     "verified": "exact",
+     "f1": 0.0
+    },
+    {
+     "contract": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+     "id": "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT__Non-Transferable License",
+     "category": "Non-Transferable License",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "Cisco Systems, Inc. ScanSource, Inc.",
+     "verified": "exact",
+     "f1": 0.7499999999999999
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Expiration Date",
+     "category": "Expiration Date",
+     "answerable": true,
+     "pred": "The Term of the Agreement is hereby extended to January 20, 2012 unless sooner terminated as provided for in the Agreement.",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Minimum Commitment",
+     "category": "Minimum Commitment",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement",
+     "id": "ScansourceInc_20190822_10-K_EX-10.39_11793959_EX-10.39_Distributor Agreement__Change Of Control",
+     "category": "Change Of Control",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Document Name",
+     "category": "Document Name",
+     "answerable": true,
+     "pred": "Oceanic Time Warner Cable and Watchit Media Content and License Agreement",
+     "verified": "exact",
+     "f1": 0.625
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "Oceanic Time Warner Cable and Watchit Media",
+     "verified": "exact",
+     "f1": 0.7272727272727273
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Source Code Escrow",
+     "category": "Source Code Escrow",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement",
+     "id": "WatchitMediaInc_20061201_8-K_EX-10.1_4148672_EX-10.1_Content License Agreement__Anti-Assignment",
+     "category": "Anti-Assignment",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Document Name",
+     "category": "Document Name",
+     "answerable": true,
+     "pred": "SPONSORSHIP AND SERVICES AGREEMENT",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "HOF Village, LLC, a Delaware limited liability company (\"HOFV\"), National Football Museum, Inc., d/b/a Pro Football Hall of Fame, an Ohio corporation (\"PFHOF\" and, together with HOFV, the \"HOF Entities\") and Constellation NewEnergy, Inc., a Delaware corporation, on behalf of itself and its retail affiliates and subsidiaries (collectively, \"Constellation\")",
+     "verified": "exact",
+     "f1": 0.39344262295081966
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Rofr/Rofo/Rofn",
+     "category": "Rofr/Rofo/Rofn",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement",
+     "id": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.8_11951679_EX-10.8_Service Agreement__Unlimited/All-You-Can-Eat-License",
+     "category": "Unlimited/All-You-Can-Eat-License",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Audit Rights",
+     "category": "Audit Rights",
+     "answerable": true,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Insurance",
+     "category": "Insurance",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+     "id": "SUCAMPOPHARMACEUTICALS,INC_11_04_2015-EX-10.2-STRATEGIC ALLIANCE AGREEMENT__Price Restrictions",
+     "category": "Price Restrictions",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__License Grant",
+     "category": "License Grant",
+     "answerable": true,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__Covenant Not To Sue",
+     "category": "Covenant Not To Sue",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MSCIINC_02_28_2008-EX-10.10-",
+     "id": "MSCIINC_02_28_2008-EX-10.10-__Price Restrictions",
+     "category": "Price Restrictions",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Document Name",
+     "category": "Document Name",
+     "answerable": true,
+     "pred": "EXHIBIT D JOINT FILING AGREEMENT",
+     "verified": "exact",
+     "f1": 0.7499999999999999
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Parties",
+     "category": "Parties",
+     "answerable": true,
+     "pred": "ATHENE ANNUITY AND LIFE COMPANY",
+     "verified": "exact",
+     "f1": 1.0
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Liquidated Damages",
+     "category": "Liquidated Damages",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    },
+    {
+     "contract": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT",
+     "id": "MFAFINANCIAL,INC_07_06_2020-EX-99.D-JOINT FILING AGREEMENT__Covenant Not To Sue",
+     "category": "Covenant Not To Sue",
+     "answerable": false,
+     "pred": NaN,
+     "verified": NaN,
+     "f1": 0.0
+    }
+   ]
+  }
+ },
+ "sample": {
+  "contracts": 8,
+  "questions_per_contract": 4
+ }
+}

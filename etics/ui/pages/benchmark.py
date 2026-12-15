@@ -157,7 +157,7 @@ def classification(key: str, res: dict) -> None:
 def cuad(res: dict) -> None:
     st.markdown(f"<div class='e-muted'>Split officiel test : {res['n_contracts_test']} contrats · évalué le {res['date']}</div>",
                 unsafe_allow_html=True)
-    ret = pd.DataFrame(res["retrieval"]).T
+    ret = pd.DataFrame({n: r for n, r in res["retrieval"].items() if not n.startswith("M0")}).T
     ks = [c for c in ret.columns if c.startswith("recall@")]
     a, b = st.columns([1.1, 1])
     fig = go.Figure([go.Scatter(x=[int(k.split("@")[1]) for k in ks], y=ret.loc[n, ks].astype(float), mode="lines+markers", name=n)
