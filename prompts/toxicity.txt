@@ -19,7 +19,8 @@ Pour l'axe "abus_juridique", distingue :
   consommation (clause présumée abusive de manière irréfragable, contrat entre professionnel et consommateur) ;
   "legal_basis" doit alors citer l'article et le numéro du cas (ex. "R212-1 6°").
 - "status": "risque" dans tous les autres cas (liste grise R212-2, catégories CLAUDETTE, déséquilibre à apprécier par un juge).
-Pour chaque constat : "chunk" (ex. "C3"), "axis", "category", "score" entre 0 et 1 (gravité × certitude),
+Pour chaque constat : "chunk" (ex. "C3"), "axis", "category", "nature" ("explicite" ou "implicite"),
+"score" entre 0 et 1 (gravité × certitude),
 "status" et "legal_basis" (axe abus_juridique seulement),
 "quote" = citation EXACTE copiée mot pour mot du passage (< 300 caractères), "rationale" = une phrase en français.
 Contradictions internes : si deux passages du document se contredisent (montants, délais, durées, engagements,
