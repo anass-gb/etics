@@ -9,7 +9,7 @@ import yaml
 
 from . import db, filters, index, ingest
 from .config import ROOT
-from .extract import extract
+from .extract import FIELD_MODELS, extract
 from .llm import LLM
 from .toxicity import aggregate, detect
 
@@ -80,11 +80,9 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
 
 def save_extraction(conn: sqlite3.Connection, did: int, file_name: str, ex: dict) -> None:
     f = ex["fields"]
-    org_cols = ["company_name", "siren", "vat_number", "country", "region", "industry_sector", "company_size",
-                "number_of_employees"]
-    org = {k: f[k] for k in org_cols if k in f}
+    org = {k: f[k] for k in ORG_COLS if k in f}
     oid = db.insert(conn, "organization", org) if org.get("company_name") else None
-    rep = {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, list) else v) for k, v in f.items() if k not in org_cols}
+    rep = {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, list) else v) for k, v in f.items() if k not in ORG_COLS}
     rep.update({"document_id": did, "report_source": file_name})
     with conn:
         conn.execute("UPDATE document SET organization_id=? WHERE id=?", (oid, did))
@@ -108,6 +106,36 @@ def save_toxicity(conn: sqlite3.Connection, did: int, result) -> None:
                                         "rationale": f.rationale})
     db.insert(conn, "toxicity", {"document_id": did, "axis": "global", "score": None,
                                  "verdict": result.verdict.value, "model": result.model}, replace=True)
+
+
+
+ORG_COLS = ["company_name", "siren", "vat_number", "country", "region", "industry_sector", "company_size",
+            "number_of_employees"]
+
+
+def save_manual_answer(conn: sqlite3.Connection, did: int, field: str, value, missing_rowid: int) -> None:
+    """Réponse de l'utilisateur à une question de l'agent ; provenance marquée « saisie utilisateur »."""
+    if field not in FIELD_MODELS:
+        raise ValueError(f"Champ inconnu : {field}")
+    stored = json.dumps(value, ensure_ascii=False) if isinstance(value, list) else value
+    if field in ORG_COLS:
+        oid = conn.execute("SELECT organization_id FROM document WHERE id=?", (did,)).fetchone()[0]
+        if oid is None:
+            oid = db.insert(conn, "organization", {field: stored})
+            with conn:
+                conn.execute("UPDATE document SET organization_id=? WHERE id=?", (oid, did))
+        else:
+            with conn:
+                conn.execute(f"UPDATE organization SET {field}=? WHERE id=?", (stored, oid))
+    else:
+        if not conn.execute("SELECT 1 FROM report WHERE document_id=?", (did,)).fetchone():
+            db.insert(conn, "report", {"document_id": did})
+        with conn:
+            conn.execute(f"UPDATE report SET {field}=? WHERE document_id=?", (stored, did))
+    db.insert(conn, "field_provenance", {"document_id": did, "field": field, "value": str(value), "page": None,
+                                         "quote": "saisie utilisateur"})
+    with conn:
+        conn.execute("DELETE FROM missing_info WHERE rowid=?", (missing_rowid,))
 
 
 if __name__ == "__main__":

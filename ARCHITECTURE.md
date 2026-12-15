@@ -17,7 +17,7 @@ upload/dossier ─► [1 Ingestion] ─► [2 Filtres] ─► [3 Chunk+Index] �
 | OCR (images, PDF scannés) | Tesseract 5 (`fra`+`eng` **déjà installés**) via `pytesseract` — **obligatoire avant la version finale** | gratuit, local | — |
 | LLM | Client **OpenAI-compatible** unique (`openai`) ; **Gemini API (principal)**, **Groq (secours automatique)**, paliers gratuits ; config `.env` | aucun GPU, disque limité | Ollama local si disque libéré |
 | Embeddings | **multilingues par défaut** : `fastembed` (ONNX) + `paraphrase-multilingual-MiniLM-L12-v2` (disponibilité dans fastembed à vérifier à l'installation) | FR/EN, pas de PyTorch | `multilingual-e5` / Qdrant |
-| Index vectoriel | numpy cosine en mémoire + persistance `.npy` | suffisant < 10k chunks | Qdrant |
+| Index vectoriel | numpy cosinus sur embeddings stockés dans SQLite | suffisant < ~50k passages | Qdrant |
 | Agent | Orchestrateur maison en étapes explicites (outils Python) | traçable, testable, sans dépendance lourde | LangGraph |
 | Sortie structurée | Pydantic v2 (schéma = p.5) + JSON mode du LLM | validation à la frontière | — |
 | BD | SQLite (stdlib `sqlite3`) | zéro installation | PostgreSQL (image présente) |
@@ -30,12 +30,14 @@ upload/dossier ─► [1 Ingestion] ─► [2 Filtres] ─► [3 Chunk+Index] �
 |---|---|---|
 | `ingest.py` | détection format, extraction texte **par page** | fichier → `Document{id, name, type, pages[]}` |
 | `filters.py` | Filtre1 nettoyage (en-têtes, espaces), Filtre2 langue, Filtre3 type de document (contrat / rapport / message) | texte → texte + métadonnées |
-| `chunk.py` / `index.py` | découpage (~800 tokens, chevauchement), embeddings, recherche top-k | Document → chunks ; requête → passages+page |
+| `index.py` | découpage (1 200 caractères, chevauchement 200, couverture totale), embeddings multilingues, recherche top-k (table `chunk` SQLite) | Document → passages ; requête → passages+page |
+| `evidence.py` | vérification des citations (normalisation, ellipses) et des nombres | citation, texte → bool |
 | `llm.py` | appel LLM unique, retry, JSON strict, cache disque (économie quota) | prompt → texte/JSON |
 | `schema.py` | modèles Pydantic : `Organization`, `Report`, `Clause`, `ToxicityResult` | — |
 | `extract.py` (agent) | **un seul appel LLM par document/lot de chunks** regroupant tous les champs (JSON) → validation → **valeur trouvée dans le texte ?** sinon `null` + question listée | Document → `Organization` + `missing_questions[]` |
 | `toxicity.py` | voir §4 | Document → `ToxicityResult` |
-| `questions.yaml` + `grid.py` | questions Q1..Qj configurables → matrice Doc × Q (schéma p.2) | docs → DataFrame |
+| `questions.yaml` | questions Q1..Qj → matrice Doc × Q (schéma p.2), traitées **dans le même appel** que l'extraction | — |
+| `pipeline.py` | orchestration (agent), retraitement `--force`, réponses manuelles aux questions de l'agent | fichier → BD |
 | `db.py` | schéma SQL, insert/upsert, export CSV/JSON | objets → tables |
 | `chat.py` | RAG conversationnel avec citations [doc, page] | question → réponse sourcée |
 | `app.py` | Streamlit : Upload · Documents · Matrice · Toxicité · Chat · Dashboard | — |

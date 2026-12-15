@@ -117,3 +117,15 @@ def test_pipeline_end_to_end(tmp_path):
     assert not llm.responses
     assert conn.execute("SELECT count(*) FROM document").fetchone()[0] == 1
     assert conn.execute("SELECT count(*) FROM question_answer").fetchone()[0] == 0
+
+
+def test_manual_answer_fills_field_and_closes_question():
+    conn = db.connect(":memory:")
+    did = db.insert(conn, "document", {"file_name": "x", "sha256": "h"})
+    rid = db.insert(conn, "missing_info", {"document_id": did, "field": "country", "question": "Pays ?"})
+    rid2 = db.insert(conn, "missing_info", {"document_id": did, "field": "certifications", "question": "?"})
+    pipeline.save_manual_answer(conn, did, "country", "France", rid)
+    pipeline.save_manual_answer(conn, did, "certifications", ["ISO 14001"], rid2)
+    assert conn.execute("SELECT o.country FROM organization o JOIN document d ON d.organization_id=o.id").fetchone()[0] == "France"
+    assert conn.execute("SELECT certifications FROM report").fetchone()[0] == '["ISO 14001"]'
+    assert conn.execute("SELECT count(*) FROM missing_info").fetchone()[0] == 0

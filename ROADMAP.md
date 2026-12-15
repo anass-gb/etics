@@ -13,24 +13,24 @@ Validation : exigences R1–R9 tracées vers des modules.
 - [x] Clé Gemini dans `.env` + appel réel de vérification (Groq optionnel)
 - **Validation** : `pytest` vert (mocks LLM) ✅ ; un appel LLM JSON réel réussi ✅.
 
-## Phase 2 — Ingestion & filtres (MVP, ~45 min)
-- [ ] `ingest.py` PDF/DOCX/TXT/XLSX/CSV, texte par page ; OCR Tesseract (images, PDF scannés) — **obligatoire avant V1**
-- [ ] `filters.py` (nettoyage, langue, type de document)
-- [ ] `chunk.py` + `index.py` (fastembed, top-k)
+## Phase 2 — Ingestion & filtres (MVP) ✅
+- [x] `ingest.py` PDF/DOCX/TXT/XLSX/CSV, texte par page ; OCR Tesseract (images, PDF scannés) — **obligatoire avant V1**
+- [x] `filters.py` (nettoyage, langue, type de document)
+- [x] `chunk.py` + `index.py` (fastembed, top-k)
 - **Validation** : tests sur 1 fichier de chaque format (fixtures générées dans `tests/`) ; recherche retourne la bonne page sur un cas connu.
 
-## Phase 3 — Agent d'extraction + toxicité (MVP, ~1 h 30)
-- [ ] `extract.py` : un appel LLM groupé par document → JSON → validation → preuve obligatoire → questions manquantes
-- [ ] `toxicity.py` : détection par axes (abus juridique, toxicité éthique : LLM groupé ; complexité : déterministe) → `aggregate` (déjà fait)
-- [ ] `grid.py` + `questions.yaml` : matrice Doc × Q
+## Phase 3 — Agent d'extraction + toxicité (MVP) ✅
+- [x] `extract.py` : un appel LLM groupé par document → JSON → validation → preuve obligatoire → questions manquantes
+- [x] `toxicity.py` : détection par axes (abus juridique, toxicité éthique : LLM groupé ; complexité : déterministe) → `aggregate` (déjà fait)
+- [x] `grid.py` + `questions.yaml` : matrice Doc × Q
 - **Validation** : sur 2–3 documents publics réels (1 rapport RSE, 1 CGU, 1 texte toxique), résultats stockés en BD avec page de preuve ; vérification manuelle notée dans PROGRESS.
 
-## Phase 4 — Interface (MVP, ~1 h)
-- [ ] `app.py` Streamlit : Upload · Documents/BD · Matrice Doc×Q · Toxicité (preuves) · Chat RAG · Dashboard (barres, histogramme, camembert…)
-- [ ] Export CSV/JSON
+## Phase 4 — Interface (MVP) ✅
+- [x] `app.py` Streamlit : Upload · Documents/BD · Matrice Doc×Q · Toxicité (preuves) · Chat RAG · Dashboard (barres, histogramme, camembert…)
+- [x] Export CSV/JSON
 - **Validation** : démo bout-en-bout upload → verdict → chat → graphique, sans erreur.
 
-**➜ Jalon MVP** : application fonctionnelle de bout en bout.
+**➜ Jalon MVP atteint le 2026-12-15** : application fonctionnelle de bout en bout (voir PROGRESS).
 
 ## Phase 5 — Évaluation scientifique (V1)
 - [ ] `eval/unfair_tos.py` : baseline TF-IDF+LR vs LLM zero/few-shot, F1 macro/micro, bootstrap
