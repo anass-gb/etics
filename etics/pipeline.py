@@ -68,6 +68,7 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
     did = db.insert(conn, "document", {
         "file_name": doc.name, "file_type": doc.file_type, "doc_type": dtype, "language": lang,
         "n_pages": len(doc.pages), "ocr_pages": sum(p.ocr for p in doc.pages), "sha256": doc.sha256,
+        "path": str(Path(path).resolve()),
     })
     index.store(conn, did, index.chunk(doc), embed)
     chunks = doc_chunks(conn, did)
@@ -155,27 +156,22 @@ def save_toxicity(conn: sqlite3.Connection, did: int, result) -> None:
 
 
 
-REVIEWS = {"confirme", "ecarte", None}
+def set_review(conn: sqlite3.Connection, table: str, rowid: int, decision: str, annotator: str = "utilisateur",
+               comment: str = "") -> None:
+    """Revue humaine d'un constat ou d'une valeur extraite, enregistrée comme annotation (la prédiction reste intacte)."""
+    from . import annotations
 
-
-def set_review(conn: sqlite3.Connection, table: str, rowid: int, decision: str | None) -> None:
-    """Revue humaine d'un constat ou d'une valeur extraite (confirme / ecarte / None = à revoir)."""
-    if table not in {"finding", "field_provenance"} or decision not in REVIEWS:
+    did = conn.execute(f"SELECT document_id FROM {table} WHERE rowid=?", (rowid,)).fetchone() \
+        if table in {"finding", "field_provenance"} else None
+    if did is None:
         raise ValueError("Revue invalide")
-    with conn:
-        conn.execute(f"UPDATE {table} SET review=? WHERE rowid=?", (decision, rowid))
+    annotations.annotate(conn, did[0], table, rowid, "review", decision, annotator, comment)
 
 
 def reviewed_verdict(conn: sqlite3.Connection, did: int, cfg: dict):
-    """Verdict recalculé en excluant les constats écartés par un humain (même règle que le verdict automatique)."""
-    from .schema import Evidence, Finding
+    from . import annotations
 
-    rows = conn.execute("SELECT axis, category, score, page, quote FROM finding WHERE document_id=? "
-                        "AND coalesce(review, '') != 'ecarte'", (did,)).fetchall()
-    cov = conn.execute("SELECT tox_coverage FROM document WHERE id=?", (did,)).fetchone()[0] or 0.0
-    findings = [Finding(axis=r["axis"], category=r["category"], score=r["score"],
-                        evidence=Evidence(page=r["page"], quote=r["quote"])) for r in rows]
-    return aggregate(findings, cov, cfg)
+    return annotations.reviewed_verdict(conn, did, cfg)
 
 
 ORG_COLS = ["company_name", "siren", "vat_number", "country", "region", "industry_sector", "company_size",

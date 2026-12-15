@@ -168,3 +168,16 @@ def severity(score: int) -> str:
 def dimension_scores(findings: list[tuple[str, float]]) -> dict[str, float]:
     """Gravité maximale par dimension (0 si aucun constat), pour le graphique radar."""
     return {d: max((s for c, s in findings if c in cats), default=0.0) for d, cats in DIMENSIONS.items()}
+
+
+CATEGORY_LABEL = {
+    "limitation_responsabilite": "Limitation de responsabilité", "modification_unilaterale": "Modification unilatérale",
+    "resiliation_unilaterale": "Résiliation unilatérale", "suppression_contenu": "Suppression de contenu",
+    "loi_applicable": "Loi applicable", "juridiction": "Clause attributive de juridiction", "arbitrage": "Arbitrage",
+    "acceptation_par_usage": "Acceptation par simple usage", "penalites_disproportionnees": "Pénalités disproportionnées",
+    "renonciation_droits": "Renonciation à des droits", "autre_clause_abusive": "Autre clause abusive",
+    "langage_toxique": "Langage toxique", "discrimination": "Discrimination",
+    "exploitation_vulnerabilite": "Exploitation de la vulnérabilité", "donnees_personnelles": "Données personnelles",
+    "desequilibre_consentement": "Déséquilibre du consentement", "communication_trompeuse": "Communication trompeuse",
+    "lisibilite_faible": "Lisibilité faible",
+}

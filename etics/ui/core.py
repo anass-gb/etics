@@ -13,7 +13,7 @@ from etics.config import ROOT, load_config
 from etics.extract import FIELD_MODELS, FIELDS_BY_TYPE
 from etics.index import Embedder
 from etics.llm import LLM
-from etics.toxicity import score_100, severity
+from etics.toxicity import CATEGORY_LABEL, score_100, severity
 
 ASSETS = Path(__file__).parent / "assets"
 CFG = load_config()
@@ -22,17 +22,6 @@ VERDICT = {"toxique": ("Toxique", "danger"), "non_toxique": ("Non toxique", "suc
            "indetermine": ("Indéterminé", "warning")}
 AXIS_LABEL = {"toxicite_ethique": "Toxicité éthique", "abus_juridique": "Abus juridique", "complexite": "Complexité"}
 TYPE_LABEL = {"contrat": "Contrat", "rapport": "Rapport", "message": "Message"}
-CATEGORY_LABEL = {
-    "limitation_responsabilite": "Limitation de responsabilité", "modification_unilaterale": "Modification unilatérale",
-    "resiliation_unilaterale": "Résiliation unilatérale", "suppression_contenu": "Suppression de contenu",
-    "loi_applicable": "Loi applicable", "juridiction": "Clause attributive de juridiction", "arbitrage": "Arbitrage",
-    "acceptation_par_usage": "Acceptation par simple usage", "penalites_disproportionnees": "Pénalités disproportionnées",
-    "renonciation_droits": "Renonciation à des droits", "autre_clause_abusive": "Autre clause abusive",
-    "langage_toxique": "Langage toxique", "discrimination": "Discrimination",
-    "exploitation_vulnerabilite": "Exploitation de la vulnérabilité", "donnees_personnelles": "Données personnelles",
-    "desequilibre_consentement": "Déséquilibre du consentement", "communication_trompeuse": "Communication trompeuse",
-    "lisibilite_faible": "Lisibilité faible",
-}
 FIELD_LABEL = {
     "company_name": "Organisation", "siren": "SIREN", "vat_number": "N° TVA", "country": "Pays", "region": "Région",
     "industry_sector": "Secteur", "company_size": "Taille", "number_of_employees": "Effectif",

@@ -35,6 +35,13 @@ CREATE TABLE IF NOT EXISTS question_answer(
 CREATE TABLE IF NOT EXISTS issue(
   id INTEGER PRIMARY KEY, document_id INTEGER REFERENCES document(id) ON DELETE CASCADE,
   kind TEXT, fields TEXT, message TEXT, page_a INTEGER, quote_a TEXT, page_b INTEGER, quote_b TEXT);
+CREATE TABLE IF NOT EXISTS annotation(
+  id INTEGER PRIMARY KEY, document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, target TEXT, target_id INTEGER,
+  field TEXT, predicted TEXT, corrected TEXT, annotator TEXT NOT NULL, comment TEXT,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS rewrite(
+  finding_id INTEGER PRIMARY KEY REFERENCES finding(id) ON DELETE CASCADE, original TEXT, rewrite TEXT, changes TEXT,
+  explanation TEXT, residual_risk TEXT, model TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS conversation(
   id INTEGER PRIMARY KEY, title TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS message(
@@ -47,7 +54,7 @@ CREATE TABLE IF NOT EXISTS missing_info(
 
 MIGRATIONS = [("finding", "status", "TEXT"), ("finding", "legal_basis", "TEXT"), ("finding", "match", "TEXT"),
               ("finding", "review", "TEXT"), ("field_provenance", "match", "TEXT"), ("field_provenance", "review", "TEXT"),
-              ("finding", "nature", "TEXT")]
+              ("finding", "nature", "TEXT"), ("document", "path", "TEXT")]
 
 
 def connect(path: str | Path) -> sqlite3.Connection:
