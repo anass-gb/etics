@@ -8,8 +8,8 @@ import numpy as np
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (average_precision_score, confusion_matrix, f1_score, precision_score, recall_score,
-                             roc_auc_score)
+from sklearn.metrics import (accuracy_score, average_precision_score, confusion_matrix, f1_score, precision_score, recall_score,
+                             roc_auc_score, roc_curve)
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.svm import LinearSVC
 
@@ -98,10 +98,14 @@ def fit_classical(feat: str, clf: str | None, X_tr, y_tr, X_va, y_va):
 
 def binary_metrics(y: np.ndarray, pred: np.ndarray, score: np.ndarray | None = None) -> dict:
     out = {"precision": precision_score(y, pred, zero_division=0), "recall": recall_score(y, pred, zero_division=0),
-           "f1": f1_score(y, pred, zero_division=0), "confusion": confusion_matrix(y, pred, labels=[0, 1]).tolist()}
+           "f1": f1_score(y, pred, zero_division=0), "accuracy": accuracy_score(y, pred),
+           "confusion": confusion_matrix(y, pred, labels=[0, 1]).tolist()}
     if score is not None and len(set(y)) == 2:
         out["roc_auc"] = roc_auc_score(y, score)
         out["average_precision"] = average_precision_score(y, score)
+        fpr, tpr, _ = roc_curve(y, score)
+        keep = np.unique(np.linspace(0, len(fpr) - 1, min(len(fpr), 100)).astype(int))
+        out["roc_curve"] = {"fpr": fpr[keep].round(4).tolist(), "tpr": tpr[keep].round(4).tolist()}
     return out
 
 

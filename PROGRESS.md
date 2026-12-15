@@ -77,3 +77,14 @@ Conteneurs actifs à ne pas toucher : `offerscore_postgres`, `offerscore_qdrant`
 - 2026-12-15 : cadrage (phase 0) ; validation avec modifications ; inventaire disque et dépendances ; phase 1 codée et testée.
 - 2026-12-15 : phases 2 à 4 livrées, MVP de bout en bout ; commits après chaque phase.
 - 2026-12-15 : clé Gemini ajoutée dans `.env` (ignoré par git, droits 600) ; appel réel JSON validé. Groq non configuré (pas de secours actif).
+
+## Refonte UI/UX (2026-12-15)
+- Navigation latérale multipage (`st.navigation`) : Accueil, Analyse documentaire, Toxicité, Données structurées, Matrice Doc × Q, Assistant RAG, Dashboard, Benchmark, Paramètres. Code UI dans `etics/ui/` (`core.py` + `pages/`), `etics/app.py` réduit au routage.
+- Identité : logo SVG ETICS (`etics/ui/assets`), palette bleu nuit / violet / cyan, thèmes clair et sombre (`.streamlit/config.toml`, bascule via Settings), graphiques Plotly (dépendance ajoutée).
+- Toxicité : score /100 = 100 × gravité max. des constats prouvés sur axes bloquants (`toxicity.score_100`), niveau de gravité, jauge, radar par dimension (`dimension_scores`), onglets par axe, abus établi vs risque, passage source surligné, revue humaine.
+- Données : champs applicables selon le type (`extract.FIELDS_BY_TYPE`, contrats = identité seulement, messages = aucun) ; statuts Prouvée / Saisie / Manquante / Rejetée / Non applicable ; recherche, filtres, export CSV/JSON, complétude.
+- Assistant : conversations persistées (tables `conversation`, `message`), suggestions, sources avec pages.
+- Benchmark : lu uniquement depuis `results/*.json` ; modèles à couverture < 100 % exclus ; Accuracy calculée depuis la matrice de confusion enregistrée si absente ; ROC uniquement si présente dans le fichier (ajoutée à `eval.common.binary_metrics` pour les prochains runs). Tâches non encore évaluées masquées.
+- Paramètres : moteur, statut de clé (jamais affichée), consommation mesurée depuis le cache, infos techniques.
+- Tests : 41 passed ; les 9 pages rendues sans exception (AppTest) et vérifiées visuellement dans Chrome (thème sombre).
+- Limite : les documents déjà traités gardent leurs champs extraits avant `FIELDS_BY_TYPE` (affichés « Non applicable » si hors type) ; retraiter pour une extraction ciblée.

@@ -9,11 +9,15 @@ import yaml
 
 from . import db, filters, index, ingest
 from .config import ROOT
-from .extract import FIELD_MODELS, extract
+from .extract import FIELD_MODELS, FIELDS_BY_TYPE, extract
 from .llm import LLM
 from .toxicity import aggregate, detect
 
 PROMPTS = ROOT / "prompts"
+
+
+class _NotApplicable(Exception):
+    pass
 
 
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
@@ -74,13 +78,18 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
         seq = {r["id"]: r["seq"] for r in conn.execute("SELECT id, seq FROM chunk WHERE document_id=?", (did,))}
         return [{"seq": seq[h["id"]], "page": h["page"], "text": h["text"]} for h in sorted(hits, key=lambda h: -h["score"])]
 
+    fields = FIELDS_BY_TYPE.get(dtype, list(FIELD_MODELS))
     try:
-        ex = extract(chunks, load_questions(), llm, search, (PROMPTS / "extract.txt").read_text(encoding="utf-8"))
+        if not fields:
+            raise _NotApplicable
+        ex = extract(chunks, load_questions(), llm, search, (PROMPTS / "extract.txt").read_text(encoding="utf-8"), fields)
         save_extraction(conn, did, doc.name, ex)
         if ex["context_share"] < 1:
             warnings.append(f"extraction : {ex['context_share']:.0%} du texte transmis au LLM (passages les plus pertinents)")
         warnings += [f"extraction rejetée : {f} = {v!r} ({r})" for f, v, r in ex["rejected"]]
         log(f"extraction : {len(ex['fields'])} champs prouvés, {len(ex['missing'])} manquants, {len(ex['rejected'])} rejetés")
+    except _NotApplicable:
+        log(f"extraction : non applicable au type « {dtype} »")
     except Exception as e:
         warnings.append(f"extraction impossible : {e}")
         log(f"extraction impossible : {e}")

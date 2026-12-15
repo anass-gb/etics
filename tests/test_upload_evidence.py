@@ -119,7 +119,7 @@ def test_app_renders_without_api_key(tmp_path, monkeypatch):
     at = AppTest.from_file(str(Path(__file__).parent.parent / "etics" / "app.py"), default_timeout=120).run()
     assert not at.exception
     assert any("Aucune clé API" in e.value for e in at.error)
-    assert len(at.tabs) >= 7
+    assert any("contrôle éthique" in m.value for m in at.markdown)  # page d'accueil par défaut
 
 
 def test_human_review_changes_reviewed_verdict():
@@ -133,3 +133,28 @@ def test_human_review_changes_reviewed_verdict():
     assert pipeline.reviewed_verdict(conn, did, cfg).verdict.value == "non_toxique"
     with pytest.raises(ValueError):
         pipeline.set_review(conn, "document", fid, "ecarte")
+
+
+def test_scores_dimensions_and_field_applicability():
+    from etics.extract import FIELDS_BY_TYPE
+    from etics.toxicity import dimension_scores, score_100, severity
+
+    f = [("abus_juridique", 0.85), ("complexite", 1.0), ("toxicite_ethique", 0.4)]
+    assert score_100(f, ["abus_juridique", "toxicite_ethique"]) == 85
+    assert score_100([("complexite", 1.0)], ["abus_juridique"]) == 0
+    assert [severity(s) for s in (0, 30, 55, 90)] == ["Faible", "Modéré", "Élevé", "Critique"]
+    d = dimension_scores([("arbitrage", 0.7), ("lisibilite_faible", 0.4)])
+    assert d["Abus juridique"] == 0.7 and d["Complexité"] == 0.4 and d["Langage toxique"] == 0.0
+    assert FIELDS_BY_TYPE["message"] == [] and "scope_1_emissions" not in FIELDS_BY_TYPE["contrat"]
+
+
+def test_chat_history_persists():
+    from etics import chat
+
+    conn = db.connect(":memory:")
+    cid = chat.new_conversation(conn, "Clauses de résiliation")
+    chat.add_message(conn, cid, "user", "Q ?")
+    chat.add_message(conn, cid, "assistant", "R [S1]", [{"n": 1, "file_name": "a.pdf", "page": 2, "text": "t",
+                                                         "document_id": 1, "score": 0.5, "id": 3}])
+    rows = conn.execute("SELECT role, sources FROM message WHERE conversation_id=? ORDER BY id", (cid,)).fetchall()
+    assert [r[0] for r in rows] == ["user", "assistant"] and '"page": 2' in rows[1][1]

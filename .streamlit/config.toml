@@ -1,14 +1,38 @@
-# Thème repris des design tokens OfferScore : neutres gris, accent orange réservé aux actions.
+# Identité ETICS : bleu nuit, blanc, violet (actions), cyan (accent). Bascule clair/sombre : menu ⋮ › Settings.
 [theme]
-base = "light"
-primaryColor = "#b5590c"
-backgroundColor = "#f6f7f8"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#1a1d20"
-borderColor = "#e2e5e8"
-baseRadius = "small"
+baseRadius = "medium"
+borderColor = "#e2e8f0"
+font = "Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 baseFontSize = 14
-font = "sans-serif"
+showSidebarBorder = false
+chartCategoricalColors = ["#7c3aed", "#06b6d4", "#1e3a8a", "#f59e0b", "#ef4444", "#10b981", "#64748b"]
+
+[theme.light]
+primaryColor = "#7c3aed"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#f1f5f9"
+textColor = "#0f172a"
+linkColor = "#6d28d9"
+
+[theme.light.sidebar]
+backgroundColor = "#0f172a"
+secondaryBackgroundColor = "#1e293b"
+textColor = "#e2e8f0"
+primaryColor = "#22d3ee"
+
+[theme.dark]
+primaryColor = "#8b5cf6"
+backgroundColor = "#0b1120"
+secondaryBackgroundColor = "#131c2e"
+textColor = "#e5e7eb"
+borderColor = "#1f2a3d"
+linkColor = "#a78bfa"
+
+[theme.dark.sidebar]
+backgroundColor = "#070b14"
+secondaryBackgroundColor = "#111827"
+textColor = "#e2e8f0"
+primaryColor = "#22d3ee"
 
 [client]
 toolbarMode = "minimal"

@@ -126,3 +126,28 @@ def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: 
             except (ValueError, TypeError, AttributeError) as e:
                 warnings.append(f"constat rejeté ({e})")
     return findings, analysed / total, warnings
+
+
+DIMENSIONS = {
+    "Abus juridique": CATEGORIES[Axis.LEGAL_ABUSE],
+    "Langage toxique": {"langage_toxique"},
+    "Discrimination": {"discrimination", "exploitation_vulnerabilite"},
+    "Données personnelles": {"donnees_personnelles"},
+    "Consentement": {"desequilibre_consentement", "communication_trompeuse"},
+    "Complexité": {"lisibilite_faible"},
+}
+SEVERITY = [(80, "Critique"), (50, "Élevé"), (30, "Modéré"), (0, "Faible")]
+
+
+def score_100(findings: list[tuple[str, float]], blocking_axes: list[str]) -> int:
+    """Score global /100 = 100 × gravité maximale parmi les constats prouvés des axes bloquants (0 si aucun)."""
+    return round(100 * max((s for a, s in findings if a in blocking_axes), default=0.0))
+
+
+def severity(score: int) -> str:
+    return next(label for bound, label in SEVERITY if score >= bound)
+
+
+def dimension_scores(findings: list[tuple[str, float]]) -> dict[str, float]:
+    """Gravité maximale par dimension (0 si aucun constat), pour le graphique radar."""
+    return {d: max((s for c, s in findings if c in cats), default=0.0) for d, cats in DIMENSIONS.items()}

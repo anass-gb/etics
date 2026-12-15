@@ -32,6 +32,11 @@ CREATE TABLE IF NOT EXISTS toxicity(
 CREATE TABLE IF NOT EXISTS question_answer(
   document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, question_id TEXT, answer TEXT, page INTEGER, quote TEXT,
   PRIMARY KEY(document_id, question_id));
+CREATE TABLE IF NOT EXISTS conversation(
+  id INTEGER PRIMARY KEY, title TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS message(
+  id INTEGER PRIMARY KEY, conversation_id INTEGER REFERENCES conversation(id) ON DELETE CASCADE,
+  role TEXT, content TEXT, sources TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS missing_info(
   document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, field TEXT, question TEXT);
 """

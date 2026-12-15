@@ -18,3 +18,19 @@ def answer(question: str, conn, llm, embed, document_ids: list[int] | None = Non
     text = llm.complete(SYSTEM, f"Sources :\n{ctx}\n\nQuestion : {question}")
     cited = sorted({int(n) for n in re.findall(r"\[S(\d+)\]", text) if 1 <= int(n) <= len(hits)})
     return {"answer": text, "sources": [{"n": n, **hits[n - 1]} for n in cited], "unsourced": not cited}
+
+
+def new_conversation(conn, title: str) -> int:
+    from . import db
+
+    return db.insert(conn, "conversation", {"title": title[:80]})
+
+
+def add_message(conn, conversation_id: int, role: str, content: str, sources: list[dict] | None = None) -> None:
+    import json
+
+    from . import db
+
+    keep = [{k: s[k] for k in ("n", "file_name", "page", "text", "document_id")} for s in sources or []]
+    db.insert(conn, "message", {"conversation_id": conversation_id, "role": role, "content": content,
+                                "sources": json.dumps(keep, ensure_ascii=False)})

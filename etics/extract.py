@@ -12,6 +12,12 @@ MAX_CONTEXT_CHARS = 60000
 FIELD_MODELS = {f: Organization for f in Organization.model_fields} | {
     f: Report for f in Report.model_fields if f not in {"extraction_date", "report_source"}
 }
+IDENTITY_FIELDS = list(Organization.model_fields)
+FIELDS_BY_TYPE = {
+    "rapport": list(FIELD_MODELS),
+    "contrat": IDENTITY_FIELDS + ["report_title", "report_year"],
+    "message": [],
+}
 NUMERIC = {f for f, m in FIELD_MODELS.items() if m.model_fields[f].annotation in (int | None, float | None)}
 LABELS = {
     "company_name": "le nom de l'organisation", "siren": "le numéro SIREN", "vat_number": "le numéro de TVA",
@@ -68,17 +74,20 @@ def _items(value) -> list[dict]:
     return [i for i in value if isinstance(i, dict)] if isinstance(value, list) else []
 
 
-def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, system: str) -> dict:
-    context, share = select_context(chunks, list(LABELS.values()) + list(questions.values()), search)
+def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, system: str,
+            wanted: list[str] | None = None) -> dict:
+    """`wanted` : champs applicables au type de document (FIELDS_BY_TYPE) ; les autres sont « non applicables »."""
+    wanted = list(FIELD_MODELS) if wanted is None else wanted
+    context, share = select_context(chunks, [LABELS[f] for f in wanted] + list(questions.values()), search)
     by_id = {f"C{c['seq']}": c for c in context}
     user = (
-        f"Champs à extraire : {', '.join(FIELD_MODELS)}\n"
+        f"Champs à extraire : {', '.join(wanted)}\n"
         f"Questions : {questions}\n\nDocument :\n{label(context)}"
     )
     raw = llm.complete_json(system, user)
     got = {i.get("field"): i for i in _items(raw.get("fields"))}
     fields, provenance, missing, rejected, aligned = {}, [], [], [], 0
-    for name in FIELD_MODELS:
+    for name in wanted:
         item = got.get(name)
         if item is None or item.get("value") in (None, "", []):
             missing.append((name, f"Quel est {LABELS.get(name, name)} ?"))
