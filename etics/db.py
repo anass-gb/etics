@@ -9,7 +9,11 @@ CREATE TABLE IF NOT EXISTS organization(
   industry_sector TEXT, company_size TEXT, number_of_employees INTEGER);
 CREATE TABLE IF NOT EXISTS document(
   id INTEGER PRIMARY KEY, organization_id INTEGER REFERENCES organization(id), file_name TEXT NOT NULL,
-  file_type TEXT, doc_type TEXT, language TEXT, n_pages INTEGER, sha256 TEXT UNIQUE);
+  file_type TEXT, doc_type TEXT, language TEXT, n_pages INTEGER, ocr_pages INTEGER, sha256 TEXT UNIQUE,
+  warnings TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS chunk(
+  id INTEGER PRIMARY KEY, document_id INTEGER REFERENCES document(id) ON DELETE CASCADE,
+  seq INTEGER, page INTEGER, text TEXT, embedding BLOB);
 CREATE TABLE IF NOT EXISTS report(
   document_id INTEGER PRIMARY KEY REFERENCES document(id) ON DELETE CASCADE,
   report_title TEXT, report_year INTEGER, report_source TEXT, extraction_date TEXT,
