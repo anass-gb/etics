@@ -105,7 +105,7 @@ def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, sys
             missing.append((name, f"Quel est {LABELS.get(name, name)} ? (proposition rejetée : {reason})"))
             continue
         fields[name] = value
-        provenance.append({"field": name, "value": str(value), "page": chunk["page"], "quote": quote})
+        provenance.append({"field": name, "value": str(value), "page": chunk["page"], "quote": quote, "match": mode})
     answers, got = {}, {i.get("id"): i for i in _items(raw.get("answers"))}
     for qid in questions:
         item = got.get(qid)

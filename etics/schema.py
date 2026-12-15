@@ -65,6 +65,7 @@ class Finding(BaseModel):
     rationale: str = ""
     status: LegalStatus | None = None
     legal_basis: str = ""
+    match: str = "exact"
 
 
 class AxisResult(BaseModel):

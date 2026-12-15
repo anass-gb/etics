@@ -1,6 +1,7 @@
 """Interface ETICS : streamlit run etics/app.py"""
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,22 @@ VERDICT_LABEL = {"toxique": "Toxique", "non_toxique": "Non toxique", "indetermin
 BADGE = {"toxique": "danger", "non_toxique": "success", "indetermine": "warning"}
 
 
+def source_view(chunks: list[dict], page, quote: str, around: int = 500) -> str:
+    """Passage du document autour de la citation, citation surlignée (espaces et retours à la ligne tolérés)."""
+    words = re.findall(r"\w+", quote)
+    pattern = re.compile(r"\W+".join(re.escape(w) for w in words), re.I) if words else None
+    for c in sorted(chunks, key=lambda c: c["page"] != page):
+        m = pattern.search(c["text"]) if pattern else None
+        if m:
+            a, b = max(0, m.start() - around), min(len(c["text"]), m.end() + around)
+            t = c["text"]
+            body = (("… " if a else "") + html.escape(t[a:m.start()]) + "<mark>" + html.escape(t[m.start():m.end()])
+                    + "</mark>" + html.escape(t[m.end():b]) + (" …" if b < len(t) else ""))
+            return (f"<div class='etics-sub'>Page {c['page']} — texte extrait du document (passage n° {c['seq']})</div>"
+                    f"<div class='quote' style='white-space:pre-wrap'>{body}</div>")
+    return "<div class='etics-sub'>Passage non retrouvé dans l'index : retraiter le document.</div>"
+
+
 def badge(text: str, kind: str = "neutral") -> str:
     return f'<span class="badge badge-{kind}">{text}</span>'
 
@@ -31,6 +48,17 @@ def badge(text: str, kind: str = "neutral") -> str:
 def card(label: str, value_html: str, note: str = "") -> str:
     return (f'<div class="card"><div class="label">{label}</div><div class="value">{value_html}</div>'
             f'<div class="etics-sub">{note}</div></div>')
+CATEGORY_LABEL = {
+    "limitation_responsabilite": "Limitation de responsabilité", "modification_unilaterale": "Modification unilatérale",
+    "resiliation_unilaterale": "Résiliation unilatérale", "suppression_contenu": "Suppression de contenu",
+    "loi_applicable": "Loi applicable", "juridiction": "Clause attributive de juridiction", "arbitrage": "Arbitrage",
+    "acceptation_par_usage": "Acceptation par simple usage", "penalites_disproportionnees": "Pénalités disproportionnées",
+    "renonciation_droits": "Renonciation à des droits", "autre_clause_abusive": "Autre clause abusive",
+    "langage_toxique": "Langage toxique", "discrimination": "Discrimination",
+    "exploitation_vulnerabilite": "Exploitation de la vulnérabilité", "donnees_personnelles": "Données personnelles",
+    "desequilibre_consentement": "Déséquilibre du consentement", "communication_trompeuse": "Communication trompeuse",
+    "lisibilite_faible": "Lisibilité faible",
+}
 AXIS_LABEL = {"toxicite_ethique": "Toxicité éthique", "abus_juridique": "Abus juridique", "complexite": "Complexité"}
 
 
@@ -98,43 +126,104 @@ with tabs[1]:
 
 with tabs[2]:
     if not docs.empty:
-        did = st.selectbox("Document", docs.id, format_func=names.get, key="tox_doc")
-        tox = q("SELECT axis, verdict, score FROM toxicity WHERE document_id=?", (int(did),)).set_index("axis")
+        did = int(st.selectbox("Document", docs.id, format_func=names.get, key="tox_doc"))
+        d = docs.set_index("id").loc[did]
+        tox = q("SELECT axis, verdict, score, model FROM toxicity WHERE document_id=?", (did,)).set_index("axis")
         g = tox.loc["global"]
-        cov = docs.set_index("id").tox_coverage.get(did)
-        cols = st.columns(4)
-        cols[0].markdown(card("Verdict global", badge(VERDICT_LABEL[g.verdict], BADGE[g.verdict]),
-                              f"couverture d'analyse {cov:.0%}" if pd.notna(cov) else ""), unsafe_allow_html=True)
-        for col, axis in zip(cols[1:], AXIS_LABEL):
+        fnd = q("SELECT rowid AS fid, axis, category, score, page, quote, rationale, status, legal_basis, match, review "
+                "FROM finding WHERE document_id=? ORDER BY axis, status DESC, score DESC", (did,))
+        warns = json.loads(d.warnings or "[]")
+        rejected = sum("constat rejeté" in w for w in warns)
+        skipped = [w for w in warns if "non analysés" in w]
+        thr = CFG["toxicity"]["finding_threshold"]
+        blocking = fnd[fnd.axis.isin(["abus_juridique", "toxicite_ethique"]) & (fnd.score >= thr)]
+
+        st.subheader("Synthèse")
+        if g.verdict == "toxique":
+            parts = []
+            for axis, grp in blocking.groupby("axis"):
+                cats = ", ".join(sorted({CATEGORY_LABEL.get(c, c).lower() for c in grp.category}))
+                parts.append(f"{len(grp)} passage(s) relevant de l'axe « {AXIS_LABEL[axis]} » ({cats})")
+            reason = "Le document est jugé toxique : " + " ; ".join(parts) + "."
+        elif g.verdict == "indetermine":
+            reason = (f"Verdict indéterminé : seulement {d.tox_coverage:.0%} du texte a pu être analysé et aucun "
+                      "passage problématique n'a été prouvé dans la partie analysée.")
+        else:
+            reason = ("Aucun passage problématique n'a été prouvé sur les axes toxicité éthique et abus juridique "
+                      f"(analyse de {d.tox_coverage:.0%} du texte).")
+        st.markdown(f"{badge(VERDICT_LABEL[g.verdict], BADGE[g.verdict])}&nbsp; {reason}", unsafe_allow_html=True)
+
+        cols = st.columns(3)
+        for col, axis in zip(cols, AXIS_LABEL):
             r = tox.loc[axis]
             if axis == "complexite":
                 b = badge("Élevée", "warning") if r.verdict == "toxique" else badge("Faible", "neutral")
+                note = "indicateur séparé, n'entre pas dans le verdict"
             else:
                 b = badge(VERDICT_LABEL[r.verdict], BADGE[r.verdict])
-            col.markdown(card(AXIS_LABEL[axis], b, f"score max {r.score:.2f}" if pd.notna(r.score) else "aucun constat"),
+                note = f"gravité max {r.score:.2f}" if pd.notna(r.score) else "aucun constat"
+            col.markdown(card(AXIS_LABEL[axis], b, note), unsafe_allow_html=True)
+
+        st.subheader("Fiabilité de l'analyse")
+        ver = fnd[fnd.axis != "complexite"]
+        n_exact, n_align = int((ver.match == "exact").sum()), int((ver.match == "aligne").sum())
+        n_old = int(ver.match.isna().sum())
+        n_ok, n_out = int((ver.review == "confirme").sum()), int((ver.review == "ecarte").sum())
+        cols = st.columns(4)
+        cols[0].markdown(card("Texte analysé", f"{d.tox_coverage:.0%}",
+                              "tous les passages" if not skipped else f"{len(skipped)} lot(s) non analysé(s)"), unsafe_allow_html=True)
+        cols[1].markdown(card("Citations vérifiées", f"{n_exact + n_align + n_old} / {len(ver)}",
+                              f"{n_exact} exactes · {n_align} réalignées" + (f" · {n_old} sans détail" if n_old else "")),
                          unsafe_allow_html=True)
-        st.caption("Verdict global : axes toxicité éthique et abus juridique. La complexité est un indicateur séparé. "
-                   "« Indéterminé » : analyse incomplète sans preuve suffisante.")
-        fnd = q("SELECT axis, category, score, page, quote, rationale, status, legal_basis FROM finding "
-                "WHERE document_id=? ORDER BY axis, status DESC, score DESC", (int(did),))
+        cols[2].markdown(card("Propositions écartées", str(rejected),
+                              "citation introuvable ou catégorie hors grille"), unsafe_allow_html=True)
+        cols[3].markdown(card("Revue humaine", f"{n_ok + n_out} / {len(ver)}",
+                              f"{n_ok} confirmé(s) · {n_out} écarté(s)"), unsafe_allow_html=True)
+        st.caption(f"Moteur : {g.model or '—'} · seuil de gravité {thr} · pages OCR : {int(d.ocr_pages or 0)}. "
+                   "Chaque constat ci-dessous cite un passage retrouvé dans le document ; vous pouvez le confirmer ou l'écarter.")
+        if n_ok + n_out:
+            rv = pipeline.reviewed_verdict(conn, did, CFG["toxicity"])
+            st.markdown(f"Verdict après revue humaine : {badge(VERDICT_LABEL[rv.verdict.value], BADGE[rv.verdict.value])}",
+                        unsafe_allow_html=True)
+
         legal = fnd[fnd.axis == "abus_juridique"]
         if not legal.empty:
-            n_est, n_risk = int((legal.status == "etabli").sum()), int((legal.status != "etabli").sum())
+            n_est = int((legal.status == "etabli").sum())
             st.markdown(f"Abus juridique : {badge(f'{n_est} abus établi(s)', 'danger')} "
-                        f"{badge(f'{n_risk} risque(s) d’abus', 'warning')} "
-                        "<span class='etics-sub'>Qualification automatique (liste noire R212-1), à confirmer par un juriste.</span>",
-                        unsafe_allow_html=True)
-        for axis, grp in fnd.groupby("axis"):
+                        f"{badge(f'{len(legal) - n_est} risque(s) d’abus', 'warning')} "
+                        "<span class='etics-sub'>« Établi » = cas de la liste noire R212-1 cité par le modèle ; "
+                        "qualification automatique à confirmer par un juriste.</span>", unsafe_allow_html=True)
+
+        chunks = pipeline.doc_chunks(conn, did)
+        MATCH = {"exact": ("Citation exacte", "success"), "aligne": ("Citation réalignée", "neutral"),
+                 "calcule": ("Mesure calculée", "neutral"), None: ("Citation vérifiée", "success")}
+        REVIEW = {"confirme": ("Confirmé", "success"), "ecarte": ("Écarté", "neutral")}
+        for axis in ["abus_juridique", "toxicite_ethique", "complexite"]:
+            grp = fnd[fnd.axis == axis]
+            if grp.empty:
+                continue
             with st.expander(f"{AXIS_LABEL[axis]} — {len(grp)} constat(s)", expanded=axis != "complexite"):
                 for _, f in grp.iterrows():
-                    tag = ""
+                    tags = [badge(*MATCH.get(f.match if isinstance(f.match, str) else None, ("Citation", "neutral")))]
                     if axis == "abus_juridique":
-                        tag = (badge(f"Abus établi · {f.legal_basis}", "danger") if f.status == "etabli"
-                               else badge("Risque d'abus" + (f" · {f.legal_basis}" if f.legal_basis else ""), "warning"))
-                    st.markdown(f"<b>{f.category.replace('_', ' ')}</b> &nbsp;{tag}&nbsp; "
-                                f"<span class='etics-sub'>page {f.page} · score {f.score:.2f}</span>"
+                        tags.insert(0, badge(f"Abus établi · {f.legal_basis}", "danger") if f.status == "etabli"
+                                    else badge("Risque d'abus" + (f" · {f.legal_basis}" if f.legal_basis else ""), "warning"))
+                    if f.review in REVIEW:
+                        tags.append(badge(*REVIEW[f.review]))
+                    st.markdown(f"<b>{CATEGORY_LABEL.get(f.category, f.category)}</b> &nbsp;{' '.join(tags)}<br>"
+                                f"<span class='etics-sub'>Page {f.page} · gravité {f.score:.2f}</span>"
                                 f"<div class='quote'>{html.escape(f.quote)}</div>"
-                                f"<div class='etics-sub'>{html.escape(f.rationale)}</div><br>", unsafe_allow_html=True)
+                                f"<div class='etics-sub'>{html.escape(f.rationale)}</div>", unsafe_allow_html=True)
+                    c1, c2, c3, _ = st.columns([1.3, 0.7, 0.7, 4])
+                    if c1.toggle("Voir le passage source", key=f"src{f.fid}"):
+                        st.markdown(source_view(chunks, f.page, f.quote), unsafe_allow_html=True)
+                    if c2.button("Confirmer", key=f"ok{f.fid}", disabled=f.review == "confirme"):
+                        pipeline.set_review(conn, "finding", int(f.fid), "confirme")
+                        st.rerun()
+                    if c3.button("Écarter", key=f"ko{f.fid}", disabled=f.review == "ecarte"):
+                        pipeline.set_review(conn, "finding", int(f.fid), "ecarte")
+                        st.rerun()
+                    st.divider()
 
 with tabs[3]:
     questions = pipeline.load_questions()
@@ -154,9 +243,41 @@ with tabs[4]:
     st.dataframe(rep.drop(columns=["document_id"]), hide_index=True, width="stretch")
     st.download_button("Exporter (CSV)", rep.to_csv(index=False), "etics_donnees.csv", "text/csv")
     st.download_button("Exporter (JSON)", rep.to_json(orient="records", force_ascii=False), "etics_donnees.json")
-    with st.expander("Provenance des valeurs (page + citation)"):
-        st.dataframe(q("SELECT d.file_name, p.field, p.value, p.page, p.quote FROM field_provenance p "
-                       "JOIN document d ON d.id=p.document_id"), hide_index=True, width="stretch")
+    st.subheader("Fiche de contrôle par document")
+    fdid = st.selectbox("Document", docs.id, format_func=names.get, key="field_doc") if not docs.empty else None
+    if fdid is not None:
+        fdid = int(fdid)
+        prov = q("SELECT field, value, page, quote, match FROM field_provenance WHERE document_id=?", (fdid,))
+        miss = q("SELECT field FROM missing_info WHERE document_id=?", (fdid,))
+        rej = {}
+        for w in json.loads(docs.set_index("id").loc[fdid].warnings or "[]"):
+            if w.startswith("extraction rejetée : ") and " = " in w:
+                fld = w.split(" : ", 1)[1].split(" = ", 1)[0]
+                rej[fld] = w.rsplit("(", 1)[-1].rstrip(")")
+        STATUS = {"exact": "Prouvée (citation exacte)", "aligne": "Prouvée (citation réalignée)",
+                  "utilisateur": "Saisie utilisateur"}
+        rows = []
+        for fld in FIELD_MODELS:
+            p = prov[prov.field == fld]
+            if not p.empty:
+                r = p.iloc[0]
+                rows.append({"Champ": fld, "Valeur": r.value, "Statut": STATUS.get(r.match, "Prouvée"),
+                             "Page": r.page, "Citation source": r.quote})
+            elif fld in rej:
+                rows.append({"Champ": fld, "Valeur": "—", "Statut": f"Rejetée : {rej[fld]}", "Page": None, "Citation source": ""})
+            elif fld in set(miss.field):
+                rows.append({"Champ": fld, "Valeur": "—", "Statut": "Absente du document", "Page": None, "Citation source": ""})
+        sheet = pd.DataFrame(rows)
+        n_ok = int(sheet.Statut.str.startswith(("Prouvée", "Saisie")).sum()) if not sheet.empty else 0
+        c = st.columns(3)
+        c[0].markdown(card("Valeurs prouvées", f"{n_ok} / {len(FIELD_MODELS)}", "chacune avec page et citation"), unsafe_allow_html=True)
+        c[1].markdown(card("Propositions rejetées", str(len(rej)), "preuve absente ou incohérente"), unsafe_allow_html=True)
+        c[2].markdown(card("Champs absents", str(int(sheet.Statut.eq("Absente du document").sum()) if not sheet.empty else 0),
+                           "à compléter ci-dessous si connus"), unsafe_allow_html=True)
+        st.dataframe(sheet, hide_index=True, width="stretch",
+                     column_config={"Citation source": st.column_config.TextColumn(width="large")})
+        st.caption("Règle : une valeur n'est enregistrée que si sa citation est retrouvée dans le document et contient "
+                   "la notion demandée. Sinon elle est rejetée, jamais devinée.")
     st.subheader("Questions de l'agent (données manquantes)")
     miss = q("SELECT m.rowid, d.id AS doc, d.file_name, m.field, m.question FROM missing_info m "
              "JOIN document d ON d.id=m.document_id")

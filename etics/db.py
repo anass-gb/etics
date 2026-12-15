@@ -37,7 +37,8 @@ CREATE TABLE IF NOT EXISTS missing_info(
 """
 
 
-MIGRATIONS = [("finding", "status", "TEXT"), ("finding", "legal_basis", "TEXT")]
+MIGRATIONS = [("finding", "status", "TEXT"), ("finding", "legal_basis", "TEXT"), ("finding", "match", "TEXT"),
+              ("finding", "review", "TEXT"), ("field_provenance", "match", "TEXT"), ("field_provenance", "review", "TEXT")]
 
 
 def connect(path: str | Path) -> sqlite3.Connection:

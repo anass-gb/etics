@@ -76,7 +76,8 @@ def complexity_findings(chunks: list[dict], lang: str, threshold: float) -> list
             longest = max(re.split(r"(?<=[.;:])\s+", c["text"]), key=len)[:300]
             out.append(Finding(axis=Axis.COMPLEXITY, category="lisibilite_faible", score=round(score, 3),
                                evidence=Evidence(page=c["page"], quote=longest),
-                               rationale=f"Indice de lisibilité {r:.0f} (< 50 : difficile, < 30 : très difficile)."))
+                               rationale=f"Indice de lisibilité {r:.0f} (< 50 : difficile, < 30 : très difficile).",
+                               match="calcule"))
     return out
 
 
@@ -112,7 +113,7 @@ def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: 
                 if axis not in CATEGORIES or category not in CATEGORIES[axis]:
                     raise ValueError(f"catégorie hors grille : {axis.value}/{category}")
                 hint = by_id.get(str(item.get("chunk", "")).strip())
-                chunk, quote, _ = locate(str(item.get("quote") or ""), batch, hint)
+                chunk, quote, mode = locate(str(item.get("quote") or ""), batch, hint)
                 if chunk is None:
                     raise ValueError("citation introuvable")
                 status, basis = None, ""
@@ -120,7 +121,8 @@ def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: 
                     status, basis = legal_status(item, doc_type)
                 findings.append(Finding(axis=axis, category=category, score=float(item.get("score", 0)),
                                         evidence=Evidence(page=chunk["page"], quote=quote),
-                                        rationale=str(item.get("rationale") or ""), status=status, legal_basis=basis))
+                                        rationale=str(item.get("rationale") or ""), status=status, legal_basis=basis,
+                                        match=mode))
             except (ValueError, TypeError, AttributeError) as e:
                 warnings.append(f"constat rejeté ({e})")
     return findings, analysed / total, warnings

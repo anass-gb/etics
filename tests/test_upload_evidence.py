@@ -120,3 +120,16 @@ def test_app_renders_without_api_key(tmp_path, monkeypatch):
     assert not at.exception
     assert any("Aucune clé API" in e.value for e in at.error)
     assert len(at.tabs) >= 7
+
+
+def test_human_review_changes_reviewed_verdict():
+    conn = db.connect(":memory:")
+    did = db.insert(conn, "document", {"file_name": "x", "sha256": "h", "tox_coverage": 1.0})
+    fid = db.insert(conn, "finding", {"document_id": did, "axis": "abus_juridique", "category": "arbitrage",
+                                      "score": 0.9, "page": 1, "quote": "clause d'arbitrage obligatoire", "match": "exact"})
+    cfg = load_config()["toxicity"]
+    assert pipeline.reviewed_verdict(conn, did, cfg).verdict.value == "toxique"
+    pipeline.set_review(conn, "finding", fid, "ecarte")
+    assert pipeline.reviewed_verdict(conn, did, cfg).verdict.value == "non_toxique"
+    with pytest.raises(ValueError):
+        pipeline.set_review(conn, "document", fid, "ecarte")

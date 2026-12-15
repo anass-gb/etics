@@ -124,10 +124,33 @@ def save_toxicity(conn: sqlite3.Connection, did: int, result) -> None:
             db.insert(conn, "finding", {"document_id": did, "axis": a.axis.value, "category": f.category,
                                         "score": f.score, "page": f.evidence.page, "quote": f.evidence.quote,
                                         "rationale": f.rationale, "status": f.status and f.status.value,
-                                        "legal_basis": f.legal_basis})
+                                        "legal_basis": f.legal_basis, "match": f.match})
     db.insert(conn, "toxicity", {"document_id": did, "axis": "global", "score": None,
                                  "verdict": result.verdict.value, "model": result.model}, replace=True)
 
+
+
+REVIEWS = {"confirme", "ecarte", None}
+
+
+def set_review(conn: sqlite3.Connection, table: str, rowid: int, decision: str | None) -> None:
+    """Revue humaine d'un constat ou d'une valeur extraite (confirme / ecarte / None = à revoir)."""
+    if table not in {"finding", "field_provenance"} or decision not in REVIEWS:
+        raise ValueError("Revue invalide")
+    with conn:
+        conn.execute(f"UPDATE {table} SET review=? WHERE rowid=?", (decision, rowid))
+
+
+def reviewed_verdict(conn: sqlite3.Connection, did: int, cfg: dict):
+    """Verdict recalculé en excluant les constats écartés par un humain (même règle que le verdict automatique)."""
+    from .schema import Evidence, Finding
+
+    rows = conn.execute("SELECT axis, category, score, page, quote FROM finding WHERE document_id=? "
+                        "AND coalesce(review, '') != 'ecarte'", (did,)).fetchall()
+    cov = conn.execute("SELECT tox_coverage FROM document WHERE id=?", (did,)).fetchone()[0] or 0.0
+    findings = [Finding(axis=r["axis"], category=r["category"], score=r["score"],
+                        evidence=Evidence(page=r["page"], quote=r["quote"])) for r in rows]
+    return aggregate(findings, cov, cfg)
 
 
 ORG_COLS = ["company_name", "siren", "vat_number", "country", "region", "industry_sector", "company_size",
@@ -154,7 +177,7 @@ def save_manual_answer(conn: sqlite3.Connection, did: int, field: str, value, mi
         with conn:
             conn.execute(f"UPDATE report SET {field}=? WHERE document_id=?", (stored, did))
     db.insert(conn, "field_provenance", {"document_id": did, "field": field, "value": str(value), "page": None,
-                                         "quote": "saisie utilisateur"})
+                                         "quote": "saisie utilisateur", "match": "utilisateur", "review": "confirme"})
     with conn:
         conn.execute("DELETE FROM missing_info WHERE rowid=?", (missing_rowid,))
 
