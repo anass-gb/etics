@@ -7,8 +7,8 @@
 | 2 Ingestion & filtres | ✅ | 2026-12-15 | OCR fra+eng, embeddings multilingues vérifiés |
 | 3 Agent extraction + toxicité | ✅ | 2026-12-15 | testé sur documents publics réels |
 | 4 Interface Streamlit (jalon MVP) | ✅ | 2026-12-15 | **MVP de bout en bout** |
-| 5 Évaluation | ⏳ | | **aucun résultat mesuré à ce jour** |
-| 6 Qualité & docs | ⏳ | | |
+| 5 Évaluation | ✅ | 2026-12-15 | M0–M7 sur unfair_tos, Civil Comments, CUAD ; calibration ; analyse des erreurs |
+| 6 Qualité & docs | ✅ | 2026-12-15 | 62 tests ; README, installation, guide utilisateur, évaluation, limites |
 
 ## Phase 1 — livré
 - `etics/llm.py` (Gemini → Groq en secours, cache disque, JSON), `etics/schema.py`, `etics/toxicity.py` (règle de verdict), `etics/db.py` (SQLite, colonnes validées), `etics/config.py`
@@ -88,3 +88,23 @@ Conteneurs actifs à ne pas toucher : `offerscore_postgres`, `offerscore_qdrant`
 - Paramètres : moteur, statut de clé (jamais affichée), consommation mesurée depuis le cache, infos techniques.
 - Tests : 41 passed ; les 9 pages rendues sans exception (AppTest) et vérifiées visuellement dans Chrome (thème sombre).
 - Limite : les documents déjà traités gardent leurs champs extraits avant `FIELDS_BY_TYPE` (affichés « Non applicable » si hors type) ; retraiter pour une extraction ciblée.
+
+## Finalisation avancée (2026-12-15)
+- **Évaluation** : benchmarks M0–M7 terminés (résultats commités dans `results/`). `eval/calibration.py` applique le moteur réel à
+  unfair_tos (300 validation → 300 test, 24 appels réels) : seuil 0,5 conservé (seuil de validation 0,8 : Δ F1 test −0,064,
+  IC95 [−0,175 ; 0,025]) ; ECE 0,112 → 0,030 après régression isotone. `eval/errors.py` → `docs/ANALYSE_ERREURS.md`.
+  Justification des modèles : `docs/EVALUATION.md` §4.
+- **Moteur** : `validate.py` (SIREN/Luhn, TVA FR, années, signes ; cohérence scopes/total, CA, taille/effectif, objectif
+  carbone), `security.py` (délimitation, consigne, repérage FR/EN des injections), toxicité explicite/implicite et
+  analyse en contexte (prompt), contradictions internes à double citation, table `issue`, documents incomplets.
+  Vérifié sur Gemini : La Poste retraitée (12 constats « explicites », 0 « établi » — variabilité notée dans LIMITES) ;
+  contrat piégé réel : injection ignorée, verdict toxique, 3 clauses prouvées.
+- **Fonctionnalités** : lecteur PDF surligné selon la gravité (`viewer.py`), rapport d'audit PDF (`report.py`), reformulation
+  (`rewrite.py`), annotations humaines signées et séparées (`annotations.py` ; `set_review` délègue ; retraitement
+  refusé si annotations), comparaison (`compare.py`), pages Comparaison et Annotations, onglet Calibration.
+- **Robustesse** : `tests/test_robustness.py` (≈ 700 000 caractères, PDF scanné + page blanche, contradictions,
+  ES/DE/EN, injection, imports multiples, panne API, échappement HTML, clé jamais affichée). Langues FR/EN/ES/DE/IT ;
+  lisibilité limitée à FR/EN.
+- **Docs** : README, ARCHITECTURE (modules, modèle de données), `docs/INSTALLATION.md`, `docs/GUIDE_UTILISATEUR.md`,
+  `docs/EVALUATION.md`, `docs/LIMITES.md`, ROADMAP.
+- Reste : gold humain français (outil et guide prêts, annotation à réaliser) ; RAG d'exemples annotés (type M7) dans le moteur.

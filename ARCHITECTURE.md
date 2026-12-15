@@ -26,22 +26,27 @@ upload/dossier ─► [1 Ingestion] ─► [2 Filtres] ─► [3 Chunk+Index] �
 | Tests | pytest | — | CI GitHub Actions |
 
 ## 3. Modules (`etics/`)
-| Module | Rôle | Entrée → Sortie |
-|---|---|---|
-| `ingest.py` | détection format, extraction texte **par page** | fichier → `Document{id, name, type, pages[]}` |
-| `filters.py` | Filtre1 nettoyage (en-têtes, espaces), Filtre2 langue, Filtre3 type de document (contrat / rapport / message) | texte → texte + métadonnées |
-| `index.py` | découpage (1 200 caractères, chevauchement 200, couverture totale), embeddings multilingues, recherche top-k (table `chunk` SQLite) | Document → passages ; requête → passages+page |
-| `evidence.py` | vérification des citations (normalisation, ellipses) et des nombres | citation, texte → bool |
-| `llm.py` | appel LLM unique, retry, JSON strict, cache disque (économie quota) | prompt → texte/JSON |
-| `schema.py` | modèles Pydantic : `Organization`, `Report`, `Clause`, `ToxicityResult` | — |
-| `extract.py` (agent) | **un seul appel LLM par document/lot de chunks** regroupant tous les champs (JSON) → validation → **valeur trouvée dans le texte ?** sinon `null` + question listée | Document → `Organization` + `missing_questions[]` |
-| `toxicity.py` | voir §4 | Document → `ToxicityResult` |
-| `questions.yaml` | questions Q1..Qj → matrice Doc × Q (schéma p.2), traitées **dans le même appel** que l'extraction | — |
-| `pipeline.py` | orchestration (agent), retraitement `--force`, réponses manuelles aux questions de l'agent | fichier → BD |
-| `db.py` | schéma SQL, insert/upsert, export CSV/JSON | objets → tables |
-| `chat.py` | RAG conversationnel avec citations [doc, page] | question → réponse sourcée |
-| `app.py` | Streamlit : Upload · Documents · Matrice · Toxicité · Chat · Dashboard | — |
-| `eval/` | scripts d'évaluation reproductibles (seed, split, taille d'échantillon loggés) | → `results/*.json` |
+| Module | Rôle |
+|---|---|
+| `ingest.py` | lecture multi-format par page ; OCR Tesseract des pages sans texte et des images des DOCX |
+| `filters.py` | nettoyage (en-têtes répétés), langue (FR, EN, ES, DE, IT), type de document (contrat, rapport, message) |
+| `index.py` | découpage (1 200 caractères, chevauchement 200, couverture totale), embeddings multilingues, recherche cosinus |
+| `evidence.py` | vérification et réalignement des citations (≥ 0,85), présence des nombres |
+| `llm.py` | client unique Gemini → Groq, cache disque, intervalle minimal, nouvelles tentatives, JSON strict |
+| `schema.py` | modèles Pydantic (Organization, Report, Finding, ToxicityResult…) |
+| `extract.py` | agent d'extraction : un appel groupé, champs selon le type (`FIELDS_BY_TYPE`), validation, questions manquantes |
+| `validate.py` | plausibilité (SIREN/Luhn, TVA FR, années, signes) et cohérence entre champs (scopes, CA, taille/effectif…) |
+| `security.py` | délimitation du document, consigne anti-injection, repérage des tentatives |
+| `toxicity.py` | détection par lots (constats, nature, contradictions), lisibilité, agrégation, score /100, dimensions |
+| `pipeline.py` | orchestration, issues (incohérences, contradictions, injection, incomplétude), revue, saisie manuelle |
+| `annotations.py` | annotations humaines séparées des prédictions, verdict après revue, historique, export |
+| `rewrite.py` | reformulation assistée d'un constat (prompt `prompts/rewrite.txt`), stockée et réutilisée |
+| `report.py` | rapport d'audit PDF (PyMuPDF Story, sans dépendance supplémentaire) |
+| `viewer.py` | rendu d'une page PDF/image avec surlignage selon la gravité |
+| `compare.py` | diff de versions, quasi-doublons (Jaccard), contradictions entre documents |
+| `chat.py` | RAG avec citations vérifiées et historique des conversations |
+| `ui/` | Streamlit multipage : `core.py` (thème, composants, données) et `pages/` (accueil, analyse, toxicité, données, matrice, comparaison, assistant, annotations, dashboard, benchmark, paramètres) |
+| `eval/` | benchmarks M0–M7, calibration, rapport, analyse des erreurs → `results/`, `docs/ANALYSE_ERREURS.md` |
 
 ## 4. Analyse de toxicité (multi-dimensionnelle, contextuelle — R7, R8)
 Trois **axes distincts**, chacun avec son score et son verdict (`etics/toxicity.py`, implémenté) :
@@ -59,20 +64,30 @@ Règle de décision : un constat sans citation est écarté ; axe `toxique` si u
 | D4 Données personnelles | détection de clauses de collecte/partage/transfert + LLM | clauses |
 | D5 Discrimination / vulnérabilité | LLM avec grille explicite | clauses |
 
-Seuils dans `config.yaml`, à fixer sur un jeu de validation, **jamais sur le test**. Chaque verdict porte ses preuves (citation, page, catégorie).
+Seuils dans `config.yaml`, fixés sur validation : le seuil 0,5 est confirmé par `eval/calibration.py` (docs/EVALUATION.md).
+Chaque verdict porte ses preuves (citation, page, catégorie).
 
-## 5. Modèle de données (SQLite, implémenté dans `etics/db.py`)
+Compléments implémentés : nature **explicite / implicite** de chaque constat ; analyse **en contexte** (clauses voisines
+qui tempèrent ou aggravent) ; **contradictions internes** (deux citations vérifiées) ; score /100 = 100 × gravité
+maximale des constats prouvés des axes bloquants, avec un niveau de gravité (Faible < 30 ≤ Modéré < 50 ≤ Élevé < 80 ≤ Critique) ;
+défense contre l'injection de prompt en trois couches (délimitation et consigne, repérage, validation des sorties).
+
+## 5. Modèle de données (SQLite, `etics/db.py`, migrations par ALTER TABLE)
 ```
-organization(id PK, company_name, siren, vat_number, country, region, industry_sector, company_size, number_of_employees)
-document(id PK, organization_id FK, file_name, file_type, doc_type, language, report_title, report_year, report_source, extraction_date, n_pages)
-report(document_id PK/FK, report_title, report_year, report_source, extraction_date, turnover, net_income, ebitda,
-       total_emissions_tco2e, scope_1..3_emissions, carbon_neutrality_target_year, has_sustainability_policy,
-       esg_goals, climate_risk_management, certifications)
-field_provenance(document_id FK, field, value, page, quote)
-finding(id PK, document_id FK, axis, category, score, page, quote, rationale)
-toxicity(document_id FK, axis, score, verdict, model)                     -- une ligne par axe
-question_answer(document_id FK, question_id, answer, page)                -- matrice Doc × Q
-missing_info(document_id FK, field, question)                              -- questions de l'agent (R3)
+organization(id, company_name, siren, vat_number, country, region, industry_sector, company_size, number_of_employees)
+document(id, organization_id, file_name, file_type, doc_type, language, n_pages, ocr_pages, sha256 UNIQUE, warnings,
+         tox_coverage, path, created_at)
+chunk(id, document_id, seq, page, text, embedding)
+report(document_id, report_title, report_year, …, scope_1..3_emissions, certifications…)      -- schéma p.5
+field_provenance(document_id, field, value, page, quote, match)          -- preuve de chaque valeur
+finding(id, document_id, axis, category, score, page, quote, rationale, status, legal_basis, match, nature)
+toxicity(document_id, axis, score, verdict, model)                       -- prédictions (jamais modifiées)
+issue(id, document_id, kind, fields, message, page_a, quote_a, page_b, quote_b)   -- incohérence, contradiction, injection, incomplet
+annotation(id, document_id, target, target_id, field, predicted, corrected, annotator, comment, created_at)   -- humain
+rewrite(finding_id, original, rewrite, changes, explanation, residual_risk, model)  -- proposition IA
+question_answer(document_id, question_id, answer, page, quote)           -- matrice Doc × Q
+missing_info(document_id, field, question)                               -- questions de l'agent
+conversation(id, title) / message(conversation_id, role, content, sources)  -- historique du chatbot
 ```
 
 ## 6. Principes transverses

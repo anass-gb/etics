@@ -32,19 +32,20 @@ Validation : exigences R1–R9 tracées vers des modules.
 
 **➜ Jalon MVP atteint le 2026-12-15** : application fonctionnelle de bout en bout (voir PROGRESS).
 
-## Phase 5 — Évaluation scientifique (V1)
-- [ ] `eval/unfair_tos.py` : baseline TF-IDF+LR vs LLM zero/few-shot, F1 macro/micro, bootstrap
-- [ ] `eval/civil_comments.py` (échantillon borné)
-- [ ] Gold manuel : 10–20 rapports RSE FR + 10 CGU FR, guide d'annotation
-- [ ] `eval/extraction.py`, `eval/rag.py` (Recall@k, MRR, hallucination)
+## Phase 5 — Évaluation scientifique (V1) ✅
+- [x] `eval/unfair_tos.py` : M0–M7, F1 macro/micro, bootstrap apparié
+- [x] `eval/civil_comments.py` (échantillon borné)
+- [ ] Gold manuel FR : guide d'annotation ✅ et outil d'annotation + export ✅ ; annotation humaine à réaliser
+- [x] `eval/cuad.py` (Recall@k, MRR, hallucination) ; `eval/calibration.py` ; `eval/errors.py`
 - **Validation** : `results/*.json` générés par script, rejouables ; aucun chiffre hors de ces fichiers.
 
-## Phase 6 — Qualité & docs (V1)
-- [ ] Couverture tests modules cœur, README (install, usage, archi), docstrings
-- [ ] Analyse d'erreurs, limites, éthique (vie privée, biais)
+## Phase 6 — Qualité & docs (V1) ✅
+- [x] Tests unitaires, d'intégration et de robustesse (62) ; README, installation, guide utilisateur
+- [x] Analyse d'erreurs, limites, éthique (docs/)
 
-## Phase 7 — Bonus
-- Reformulation des clauses toxiques ; clustering/graphe des organisations (schéma p.2 « IA/BI ») ; Qdrant/PostgreSQL ; Ollama local ; FastAPI.
+## Phase 7 — Bonus (partiel)
+- [x] Reformulation des clauses toxiques, rapport d'audit PDF, lecteur surligné, comparaison, revue humaine.
+- [ ] clustering/graphe des organisations (schéma p.2 « IA/BI ») ; Qdrant/PostgreSQL ; Ollama local ; FastAPI.
 
 ## Risques
 | Risque | Impact | Parade |
