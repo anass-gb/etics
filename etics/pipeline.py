@@ -16,6 +16,26 @@ from .toxicity import aggregate, detect
 PROMPTS = ROOT / "prompts"
 
 
+MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+
+
+def save_upload(name: str, data: bytes, folder: Path) -> Path:
+    """Frontière de confiance : nom de fichier réduit à son nom de base, extension et taille contrôlées."""
+    safe = Path(name).name.strip()
+    if not safe or safe.startswith("."):
+        raise ValueError("Nom de fichier invalide")
+    if Path(safe).suffix.lower() not in ingest.SUPPORTED:
+        raise ValueError(f"Format non pris en charge : {Path(safe).suffix}")
+    if not data:
+        raise ValueError("Fichier vide")
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise ValueError(f"Fichier trop volumineux (> {MAX_UPLOAD_BYTES // 2**20} Mo)")
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / safe
+    path.write_bytes(data)
+    return path
+
+
 def load_questions() -> dict[str, str]:
     return yaml.safe_load((ROOT / "questions.yaml").read_text(encoding="utf-8"))
 
@@ -103,7 +123,8 @@ def save_toxicity(conn: sqlite3.Connection, did: int, result) -> None:
         for f in a.findings:
             db.insert(conn, "finding", {"document_id": did, "axis": a.axis.value, "category": f.category,
                                         "score": f.score, "page": f.evidence.page, "quote": f.evidence.quote,
-                                        "rationale": f.rationale})
+                                        "rationale": f.rationale, "status": f.status and f.status.value,
+                                        "legal_basis": f.legal_basis})
     db.insert(conn, "toxicity", {"document_id": did, "axis": "global", "score": None,
                                  "verdict": result.verdict.value, "model": result.model}, replace=True)
 

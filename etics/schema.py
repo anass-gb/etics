@@ -52,12 +52,19 @@ class Verdict(str, Enum):
     UNDETERMINED = "indetermine"
 
 
+class LegalStatus(str, Enum):
+    RISK = "risque"
+    ESTABLISHED = "etabli"
+
+
 class Finding(BaseModel):
     axis: Axis
     category: str
     score: float = Field(ge=0, le=1)
     evidence: Evidence
     rationale: str = ""
+    status: LegalStatus | None = None
+    legal_basis: str = ""
 
 
 class AxisResult(BaseModel):

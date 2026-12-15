@@ -51,13 +51,10 @@ with tabs[0]:
                              type=sorted(e.lstrip(".") for e in SUPPORTED))
     force = st.checkbox("Retraiter si déjà en base")
     if st.button("Analyser", type="primary", disabled=not files or not llm.available):
-        up = ROOT / "data" / "uploads"
-        up.mkdir(parents=True, exist_ok=True)
         for f in files:
-            path = up / Path(f.name).name
-            path.write_bytes(f.getvalue())
             with st.status(f"Traitement de {f.name}", expanded=True) as status:
                 try:
+                    path = pipeline.save_upload(f.name, f.getvalue(), ROOT / "data" / "uploads")
                     pipeline.process(path, conn, llm, embed, CFG, log=st.write, force=force)
                     status.update(label=f"{f.name} : terminé", state="complete")
                 except Exception as e:
@@ -92,12 +89,21 @@ with tabs[2]:
             label = ("élevée" if r.verdict == "toxique" else "faible") if axis == "complexite" else VERDICT_LABEL[r.verdict]
             col.metric(AXIS_LABEL[axis], label, f"score max {r.score:.2f}" if pd.notna(r.score) else "aucun constat",
                        delta_color="off")
-        fnd = q("SELECT axis, category, score, page, quote, rationale FROM finding WHERE document_id=? "
-                "ORDER BY axis, score DESC", (int(did),))
+        fnd = q("SELECT axis, category, score, page, quote, rationale, status, legal_basis FROM finding "
+                "WHERE document_id=? ORDER BY axis, status DESC, score DESC", (int(did),))
+        legal = fnd[fnd.axis == "abus_juridique"]
+        if not legal.empty:
+            n_est, n_risk = int((legal.status == "etabli").sum()), int((legal.status != "etabli").sum())
+            st.markdown(f"**Abus juridique** : {n_est} abus présumé(s) établi(s) (liste noire R212-1) · "
+                        f"{n_risk} risque(s) d'abus à apprécier. _Qualification automatique, à confirmer par un juriste._")
         for axis, grp in fnd.groupby("axis"):
             with st.expander(f"{AXIS_LABEL[axis]} — {len(grp)} constat(s)", expanded=axis != "complexite"):
                 for _, f in grp.iterrows():
-                    st.markdown(f"**{f.category}** · score {f.score:.2f} · page {f.page}\n\n> {f.quote}\n\n{f.rationale}")
+                    tag = ""
+                    if axis == "abus_juridique":
+                        tag = (f" · ⚖️ **abus établi** ({f.legal_basis})" if f.status == "etabli"
+                               else " · ⚠️ risque d'abus" + (f" ({f.legal_basis})" if f.legal_basis else ""))
+                    st.markdown(f"**{f.category}** · score {f.score:.2f} · page {f.page}{tag}\n\n> {f.quote}\n\n{f.rationale}")
 
 with tabs[3]:
     questions = pipeline.load_questions()

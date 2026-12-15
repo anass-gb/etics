@@ -8,6 +8,12 @@ Repère les passages problématiques selon trois axes distincts :
   donnees_personnelles (collecte/partage/transfert excessif ou opaque), desequilibre_consentement, communication_trompeuse.
 Une clause légale peut être éthiquement problématique : signale-la, en expliquant pourquoi.
 Ne signale pas un passage neutre ou protecteur. Contexte du document : type = {doc_type}.
+Pour l'axe "abus_juridique", distingue :
+- "status": "etabli" UNIQUEMENT si la clause correspond à un cas de la liste noire de l'art. R212-1 du Code de la
+  consommation (clause présumée abusive de manière irréfragable, contrat entre professionnel et consommateur) ;
+  "legal_basis" doit alors citer l'article et le numéro du cas (ex. "R212-1 6°").
+- "status": "risque" dans tous les autres cas (liste grise R212-2, catégories CLAUDETTE, déséquilibre à apprécier par un juge).
 Pour chaque constat : "chunk" (ex. "C3"), "axis", "category", "score" entre 0 et 1 (gravité × certitude),
+"status" et "legal_basis" (axe abus_juridique seulement),
 "quote" = citation EXACTE copiée mot pour mot du passage (< 300 caractères), "rationale" = une phrase en français.
 Réponds uniquement par un objet JSON : {"findings": [ ... ]} (liste vide si rien de problématique).

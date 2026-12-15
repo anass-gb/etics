@@ -1,8 +1,8 @@
 """Toxicité en 3 axes : détection (LLM par lots + lisibilité déterministe) et agrégation en verdicts."""
 import re
 
-from .evidence import quote_in
-from .schema import Axis, AxisResult, Evidence, Finding, ToxicityResult, Verdict
+from .evidence import locate
+from .schema import Axis, AxisResult, Evidence, Finding, LegalStatus, ToxicityResult, Verdict
 
 
 def aggregate(findings: list[Finding], coverage: float, cfg: dict, model: str = "") -> ToxicityResult:
@@ -80,6 +80,18 @@ def complexity_findings(chunks: list[dict], lang: str, threshold: float) -> list
     return out
 
 
+BLACK_LIST = re.compile(r"r\.?\s*212-1\b(?!\d)", re.I)
+
+
+def legal_status(item: dict, doc_type: str) -> tuple[LegalStatus, str]:
+    """« Abus établi » exige une base légale explicite de la liste noire (R212-1) sur un contrat ; sinon « risque ».
+    Même « établi » reste une qualification automatique à faire confirmer par un juriste."""
+    basis = str(item.get("legal_basis") or "").strip()
+    if item.get("status") == "etabli" and doc_type == "contrat" and BLACK_LIST.search(basis):
+        return LegalStatus.ESTABLISHED, basis
+    return LegalStatus.RISK, basis
+
+
 def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: dict) -> tuple[list[Finding], float, list[str]]:
     """Analyse TOUS les passages par lots. Lots en échec ⇒ couverture réduite et avertissement, jamais d'oubli muet."""
     findings, warnings, analysed = complexity_findings(chunks, lang, cfg["finding_threshold"]), [], 0
@@ -97,17 +109,18 @@ def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: 
             try:
                 axis = Axis(item.get("axis"))
                 category = str(item.get("category"))
-                chunk = by_id.get(str(item.get("chunk", "")).strip())
-                quote = str(item.get("quote") or "")
                 if axis not in CATEGORIES or category not in CATEGORIES[axis]:
                     raise ValueError(f"catégorie hors grille : {axis.value}/{category}")
-                if chunk is None or not quote_in(quote, chunk["text"]):
-                    chunk = next((c for c in batch if quote_in(quote, c["text"])), None)
+                hint = by_id.get(str(item.get("chunk", "")).strip())
+                chunk, quote, _ = locate(str(item.get("quote") or ""), batch, hint)
                 if chunk is None:
                     raise ValueError("citation introuvable")
+                status, basis = None, ""
+                if axis == Axis.LEGAL_ABUSE:
+                    status, basis = legal_status(item, doc_type)
                 findings.append(Finding(axis=axis, category=category, score=float(item.get("score", 0)),
                                         evidence=Evidence(page=chunk["page"], quote=quote),
-                                        rationale=str(item.get("rationale") or "")))
+                                        rationale=str(item.get("rationale") or ""), status=status, legal_basis=basis))
             except (ValueError, TypeError, AttributeError) as e:
                 warnings.append(f"constat rejeté ({e})")
     return findings, analysed / total, warnings

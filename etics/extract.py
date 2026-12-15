@@ -4,7 +4,7 @@ import re
 
 from pydantic import ValidationError
 
-from .evidence import number_in, quote_in
+from .evidence import locate, number_in
 from .llm import LLM
 from .schema import Organization, Report
 
@@ -59,15 +59,9 @@ def label(chunks: list[dict]) -> str:
     return "\n\n".join(f"[C{c['seq']} p.{c['page']}]\n{c['text']}" for c in chunks)
 
 
-def _evidence(item: dict, by_id: dict[str, dict]) -> tuple[dict | None, str]:
-    chunk = by_id.get(str(item.get("chunk", "")).strip())
-    quote = str(item.get("quote") or "")
-    if chunk and quote_in(quote, chunk["text"]):
-        return chunk, quote
-    for c in by_id.values():
-        if quote_in(quote, c["text"]):
-            return c, quote
-    return None, quote
+def _evidence(item: dict, by_id: dict[str, dict]) -> tuple[dict | None, str, str]:
+    hint = by_id.get(str(item.get("chunk", "")).strip())
+    return locate(str(item.get("quote") or ""), list(by_id.values()), hint)
 
 
 def _items(value) -> list[dict]:
@@ -83,7 +77,7 @@ def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, sys
     )
     raw = llm.complete_json(system, user)
     got = {i.get("field"): i for i in _items(raw.get("fields"))}
-    fields, provenance, missing, rejected = {}, [], [], []
+    fields, provenance, missing, rejected, aligned = {}, [], [], [], 0
     for name in FIELD_MODELS:
         item = got.get(name)
         if item is None or item.get("value") in (None, "", []):
@@ -92,7 +86,8 @@ def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, sys
         value = item["value"]
         if name in LIST_FIELDS and isinstance(value, str):
             value = [v.strip() for v in re.split(r"[;,]", value) if v.strip()]
-        chunk, quote = _evidence(item, by_id)
+        chunk, quote, mode = _evidence(item, by_id)
+        aligned += mode == "aligne"
         reason = None
         if chunk is None:
             reason = "citation introuvable dans le document"
@@ -116,10 +111,11 @@ def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, sys
         item = got.get(qid)
         if item is None or not item.get("answer"):
             continue
-        chunk, quote = _evidence(item, by_id)
+        chunk, quote, mode = _evidence(item, by_id)
+        aligned += mode == "aligne"
         if chunk is None:
             rejected.append((qid, item.get("answer"), "citation introuvable dans le document"))
             continue
         answers[qid] = {"answer": str(item["answer"]), "page": chunk["page"], "quote": quote}
     return {"fields": fields, "provenance": provenance, "missing": missing, "rejected": rejected,
-            "answers": answers, "context_share": share}
+            "answers": answers, "context_share": share, "aligned": aligned}

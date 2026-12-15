@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS field_provenance(
   document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, field TEXT, value TEXT, page INTEGER, quote TEXT);
 CREATE TABLE IF NOT EXISTS finding(
   id INTEGER PRIMARY KEY, document_id INTEGER REFERENCES document(id) ON DELETE CASCADE,
-  axis TEXT, category TEXT, score REAL, page INTEGER, quote TEXT, rationale TEXT);
+  axis TEXT, category TEXT, score REAL, page INTEGER, quote TEXT, rationale TEXT, status TEXT, legal_basis TEXT);
 CREATE TABLE IF NOT EXISTS toxicity(
   document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, axis TEXT, score REAL, verdict TEXT,
   model TEXT, PRIMARY KEY(document_id, axis));
@@ -37,6 +37,9 @@ CREATE TABLE IF NOT EXISTS missing_info(
 """
 
 
+MIGRATIONS = [("finding", "status", "TEXT"), ("finding", "legal_basis", "TEXT")]
+
+
 def connect(path: str | Path) -> sqlite3.Connection:
     if str(path) != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -44,6 +47,9 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
+    for table, column, kind in MIGRATIONS:
+        if column not in _columns(conn, table):
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
     return conn
 
 
