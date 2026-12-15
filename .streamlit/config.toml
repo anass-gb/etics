@@ -1,38 +1,23 @@
-# Identité ETICS : bleu nuit, blanc, violet (actions), cyan (accent). Bascule clair/sombre : menu ⋮ › Settings.
+# Thème unique, clair et sobre (usage administratif) : fond blanc, un seul accent bleu marine.
 [theme]
-baseRadius = "medium"
-borderColor = "#e2e8f0"
-font = "Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+base = "light"
+primaryColor = "#1f3a5f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f6f8"
+textColor = "#1f2933"
+borderColor = "#dde1e6"
+linkColor = "#1f3a5f"
+font = "-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 baseFontSize = 14
-showSidebarBorder = false
-chartCategoricalColors = ["#7c3aed", "#06b6d4", "#1e3a8a", "#f59e0b", "#ef4444", "#10b981", "#64748b"]
+baseRadius = "small"
+showSidebarBorder = true
+chartCategoricalColors = ["#1f3a5f", "#8a96a3", "#b23b3b", "#4f7a5a", "#c58b2a", "#5b6b7c"]
 
-[theme.light]
-primaryColor = "#7c3aed"
-backgroundColor = "#f8fafc"
-secondaryBackgroundColor = "#f1f5f9"
-textColor = "#0f172a"
-linkColor = "#6d28d9"
-
-[theme.light.sidebar]
-backgroundColor = "#0f172a"
-secondaryBackgroundColor = "#1e293b"
-textColor = "#e2e8f0"
-primaryColor = "#22d3ee"
-
-[theme.dark]
-primaryColor = "#8b5cf6"
-backgroundColor = "#0b1120"
-secondaryBackgroundColor = "#131c2e"
-textColor = "#e5e7eb"
-borderColor = "#1f2a3d"
-linkColor = "#a78bfa"
-
-[theme.dark.sidebar]
-backgroundColor = "#070b14"
-secondaryBackgroundColor = "#111827"
-textColor = "#e2e8f0"
-primaryColor = "#22d3ee"
+[theme.sidebar]
+backgroundColor = "#f5f6f8"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f2933"
+primaryColor = "#1f3a5f"
 
 [client]
 toolbarMode = "minimal"

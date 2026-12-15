@@ -76,17 +76,17 @@ def classification(key: str, res: dict) -> None:
         rows.append(row)
     table = pd.DataFrame(rows)
     num = table.select_dtypes("number").columns
-    st.dataframe(table.style.format({c: "{:.3f}" for c in num}, na_rep="—").background_gradient(
-        subset=[c for c in ["F1", "Macro-F1 (8 cat.)"] if c in table], cmap="Purples"), hide_index=True, width="stretch")
+    st.dataframe(table.style.format({c: "{:.3f}" for c in num}, na_rep="—"), hide_index=True, width="stretch")
 
     a, b = st.columns(2)
     present = [label for _, label in METRICS if label in table]
     long = table.assign(Code=table.Modèle.str.split(" ").str[0]).melt("Code", present, var_name="Métrique", value_name="Valeur")
-    fig = px.bar(long, x="Code", y="Valeur", color="Métrique", barmode="group", range_y=[0, 1])
+    fig = px.bar(long, x="Code", y="Valeur", color="Métrique", barmode="group", range_y=[0, 1],
+                 color_discrete_sequence=["#1f3a5f", "#5b6b7c", "#8a96a3", "#c4cad1"])
     a.plotly_chart(core.plotly_layout(fig.update_layout(title="Métriques (classe positive, échantillon commun)", xaxis_title=""), 360),
                    width="stretch")
     fig = go.Figure(go.Bar(x=table["F1"] if "F1" in table else [], y=table.Modèle, orientation="h",
-                           marker_color=[core.PALETTE["cyan"] if f == "LLM" else core.PALETTE["violet"] for f in table.Famille],
+                           marker_color=[core.PALETTE["slate"] if f == "LLM" else core.PALETTE["navy"] for f in table.Famille],
                            error_x=dict(type="data", symmetric=False, array=table["F1 IC95 haut"] - table["F1"],
                                         arrayminus=table["F1"] - table["F1 IC95 bas"])))
     fig.update_yaxes(autorange="reversed")
@@ -99,7 +99,7 @@ def classification(key: str, res: dict) -> None:
         cm = binary_of(key, usable[sel]["sample"])["confusion"]
         labels = ["Loyale", "Abusive"] if key == "unfair_tos" else ["Non toxique", "Toxique"]
         fig = go.Figure(go.Heatmap(z=cm, x=labels, y=labels, text=cm, texttemplate="%{text}", showscale=False,
-                                   colorscale=[[0, "#ede9fe"], [1, "#6d28d9"]]))
+                                   colorscale=[[0, "#f5f6f8"], [1, "#1f3a5f"]]))
         fig.update_layout(xaxis_title="Prédit", yaxis_title="Réel")
         fig.update_yaxes(autorange="reversed")
         st.plotly_chart(core.plotly_layout(fig, 320), width="stretch")
@@ -110,7 +110,7 @@ def classification(key: str, res: dict) -> None:
             fig = go.Figure([go.Scatter(x=r["fpr"], y=r["tpr"], mode="lines",
                                         name=f"{n.split(' ')[0]} (AUC {binary_of(key, models[n]['full_test'])['roc_auc']:.3f})")
                              for n, r in rocs.items()])
-            fig.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line=dict(dash="dot", color="#94a3b8"))
+            fig.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line=dict(dash="dot", color="#c4cad1"))
             fig.update_layout(title="Courbes ROC (test complet, modèles à score)", xaxis_title="Taux de faux positifs",
                               yaxis_title="Taux de vrais positifs")
             st.plotly_chart(core.plotly_layout(fig, 360), width="stretch")
@@ -127,7 +127,7 @@ def classification(key: str, res: dict) -> None:
     if pts:
         p = pd.DataFrame(pts, columns=["Modèle", "Latence (ms/exemple)", "F1", "Famille"])
         fig = px.scatter(p, x="Latence (ms/exemple)", y="F1", color="Famille", text=p.Modèle.str.split(" ").str[0],
-                         log_x=True, range_y=[0, 1], color_discrete_map={"LLM": core.PALETTE["cyan"], "Classique": core.PALETTE["violet"]})
+                         log_x=True, range_y=[0, 1], color_discrete_map={"LLM": core.PALETTE["slate"], "Classique": core.PALETTE["navy"]})
         fig.update_traces(textposition="top center", marker_size=11)
         st.plotly_chart(core.plotly_layout(fig.update_layout(title="Compromis latence / performance (échelle log)"), 340),
                         width="stretch")

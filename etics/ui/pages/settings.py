@@ -73,7 +73,5 @@ def page() -> None:
     db_path = ROOT / core.CFG["db_path"]
     info = {"Python": sys.version.split()[0], "Système": platform.platform(terse=True), "Streamlit": version("streamlit"),
             "Base de données": f"{db_path.name} ({db_path.stat().st_size / 1e6:.1f} Mo)" if db_path.exists() else "absente",
-            "Modèle d'embeddings": core.CFG["embedding_model"], "OCR (Tesseract)": langs,
-            "Thème": "sombre" if core.dark() else "clair"}
+            "Modèle d'embeddings": core.CFG["embedding_model"], "OCR (Tesseract)": langs}
     st.dataframe(pd.DataFrame(info.items(), columns=["Élément", "Valeur"]), hide_index=True, width="stretch")
-    st.caption("Mode clair / sombre : menu ⋮ en haut à droite › Settings › Theme.")

@@ -80,7 +80,7 @@ Conteneurs actifs à ne pas toucher : `offerscore_postgres`, `offerscore_qdrant`
 
 ## Refonte UI/UX (2026-12-15)
 - Navigation latérale multipage (`st.navigation`) : Accueil, Analyse documentaire, Toxicité, Données structurées, Matrice Doc × Q, Assistant RAG, Dashboard, Benchmark, Paramètres. Code UI dans `etics/ui/` (`core.py` + `pages/`), `etics/app.py` réduit au routage.
-- Identité : logo SVG ETICS (`etics/ui/assets`), palette bleu nuit / violet / cyan, thèmes clair et sombre (`.streamlit/config.toml`, bascule via Settings), graphiques Plotly (dépendance ajoutée).
+- Identité (révisée à la demande de l'utilisateur) : thème unique clair et sobre, fond blanc, un seul accent bleu marine (#1f3a5f), pas de mode sombre, pas de dégradés ni de couleurs vives ; logo SVG ETICS monochrome ; graphiques Plotly en gris/marine.
 - Toxicité : score /100 = 100 × gravité max. des constats prouvés sur axes bloquants (`toxicity.score_100`), niveau de gravité, jauge, radar par dimension (`dimension_scores`), onglets par axe, abus établi vs risque, passage source surligné, revue humaine.
 - Données : champs applicables selon le type (`extract.FIELDS_BY_TYPE`, contrats = identité seulement, messages = aucun) ; statuts Prouvée / Saisie / Manquante / Rejetée / Non applicable ; recherche, filtres, export CSV/JSON, complétude.
 - Assistant : conversations persistées (tables `conversation`, `message`), suggestions, sources avec pages.

@@ -44,8 +44,8 @@ FIELD_LABEL = {
     "certifications": "Certifications",
 }
 PAGES: dict = {}
-PALETTE = {"violet": "#7c3aed", "cyan": "#06b6d4", "night": "#1e3a8a", "success": "#10b981", "warning": "#f59e0b",
-           "danger": "#ef4444", "muted": "#94a3b8"}
+PALETTE = {"navy": "#1f3a5f", "grey": "#8a96a3", "danger": "#b23b3b", "success": "#4f7a5a", "warning": "#c58b2a",
+           "muted": "#c4cad1", "slate": "#5b6b7c"}
 
 
 @st.cache_resource(show_spinner="Chargement des modèles d'analyse…")
@@ -54,53 +54,35 @@ def resources():
             Embedder(CFG["embedding_model"], cache_dir=str(ROOT / "data" / "models")))
 
 
-def dark() -> bool:
-    try:
-        return st.context.theme.type == "dark"
-    except Exception:
-        return False
-
-
 def inject_css() -> None:
-    d = dark()
-    v = {"surface": "#111827" if d else "#ffffff", "border": "#1f2a3d" if d else "#e2e8f0",
-         "text": "#e5e7eb" if d else "#0f172a", "muted": "#94a3b8" if d else "#64748b",
-         "soft": "#0f172a" if d else "#f8fafc", "shadow": "none" if d else "0 1px 2px rgba(15,23,42,.06)"}
-    st.markdown(f"""<style>
-:root {{ --e-surface:{v['surface']}; --e-border:{v['border']}; --e-text:{v['text']}; --e-muted:{v['muted']};
-        --e-soft:{v['soft']}; --e-shadow:{v['shadow']}; }}
-[data-testid="stDecoration"], footer, [data-testid="stAppDeployButton"] {{ display:none; }}
-.block-container {{ padding-top:1.6rem; padding-bottom:2rem; max-width:1320px; }}
-h1 {{ font-size:1.55rem !important; font-weight:650 !important; letter-spacing:-.01em; }}
-h2, h3 {{ font-size:1.02rem !important; font-weight:600 !important; letter-spacing:-.005em; }}
-.e-head {{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:.8rem; }}
-.e-head .t {{ font-size:1.45rem; font-weight:650; color:var(--e-text); letter-spacing:-.015em; }}
-.e-head .s {{ color:var(--e-muted); font-size:.88rem; margin-top:.15rem; }}
-.e-card {{ background:var(--e-surface); border:1px solid var(--e-border); border-radius:10px; padding:14px 16px;
-          box-shadow:var(--e-shadow); height:100%; }}
-.e-kpi .l {{ color:var(--e-muted); font-size:.74rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }}
-.e-kpi .v {{ color:var(--e-text); font-size:1.55rem; font-weight:650; margin-top:.25rem; letter-spacing:-.02em; }}
-.e-kpi .n {{ color:var(--e-muted); font-size:.78rem; margin-top:.1rem; }}
-.e-muted {{ color:var(--e-muted); font-size:.82rem; }}
-.e-badge {{ display:inline-block; padding:1px 9px; border-radius:999px; font-size:.74rem; font-weight:600;
-           border:1px solid transparent; white-space:nowrap; }}
-.e-success {{ background:rgba(16,185,129,.12); color:#059669; border-color:rgba(16,185,129,.35); }}
-.e-danger {{ background:rgba(239,68,68,.12); color:#dc2626; border-color:rgba(239,68,68,.35); }}
-.e-warning {{ background:rgba(245,158,11,.14); color:#b45309; border-color:rgba(245,158,11,.4); }}
-.e-info {{ background:rgba(6,182,212,.12); color:#0891b2; border-color:rgba(6,182,212,.35); }}
-.e-violet {{ background:rgba(124,58,237,.12); color:#7c3aed; border-color:rgba(124,58,237,.35); }}
-.e-neutral {{ background:rgba(100,116,139,.12); color:var(--e-muted); border-color:rgba(100,116,139,.3); }}
-.e-quote {{ border-left:3px solid #7c3aed; background:var(--e-soft); padding:8px 12px; border-radius:0 6px 6px 0;
-           color:var(--e-text); font-size:.88rem; margin:.35rem 0; }}
-.e-hero {{ background:linear-gradient(120deg,#0f172a 0%,#312e81 55%,#0e7490 100%); color:#fff; border-radius:12px;
-          padding:22px 26px; margin-bottom:1rem; }}
-.e-hero .t {{ font-size:1.5rem; font-weight:700; letter-spacing:-.02em; }}
-.e-hero .s {{ color:#cbd5e1; font-size:.92rem; margin-top:.3rem; max-width:820px; }}
-.e-row {{ display:flex; gap:10px; align-items:center; padding:9px 2px; border-bottom:1px solid var(--e-border); }}
-.e-row:last-child {{ border-bottom:none; }}
-.e-row .f {{ flex:1; color:var(--e-text); font-size:.88rem; font-weight:550; }}
-mark {{ background:rgba(6,182,212,.28); color:inherit; padding:0 2px; border-radius:3px; }}
-[data-testid="stSidebarNav"] a span {{ font-size:.9rem; }}
+    st.markdown("""<style>
+[data-testid="stDecoration"], footer, [data-testid="stAppDeployButton"] { display:none; }
+.block-container { padding-top:1.4rem; padding-bottom:2rem; max-width:1280px; }
+h2, h3 { font-size:1rem !important; font-weight:600 !important; color:#1f2933; }
+.e-head { border-bottom:1px solid #dde1e6; padding-bottom:.6rem; margin-bottom:1rem; }
+.e-head .t { font-size:1.35rem; font-weight:600; color:#1f2933; }
+.e-head .s { color:#5b6b7c; font-size:.86rem; margin-top:.1rem; }
+.e-card { background:#fff; border:1px solid #dde1e6; border-radius:4px; padding:12px 14px; height:100%; }
+.e-kpi .l { color:#5b6b7c; font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+.e-kpi .v { color:#1f2933; font-size:1.4rem; font-weight:600; margin-top:.2rem; }
+.e-kpi .n { color:#5b6b7c; font-size:.78rem; }
+.e-muted { color:#5b6b7c; font-size:.82rem; }
+.e-badge { display:inline-block; padding:0 7px; border-radius:3px; font-size:.74rem; font-weight:600;
+           border:1px solid #dde1e6; background:#f5f6f8; color:#3e4c59; white-space:nowrap; }
+.e-success { color:#2f5d3a; border-color:#b9cdbd; background:#f1f6f2; }
+.e-danger { color:#8f2d2d; border-color:#dfb8b8; background:#faf1f1; }
+.e-warning { color:#7a5512; border-color:#e3cfa6; background:#fbf6ec; }
+.e-info, .e-violet { color:#1f3a5f; border-color:#c3cedb; background:#f1f4f8; }
+.e-neutral { color:#5b6b7c; }
+.e-quote { border-left:3px solid #1f3a5f; background:#f5f6f8; padding:8px 12px; color:#1f2933; font-size:.88rem;
+           margin:.35rem 0; }
+.e-hero { border:1px solid #dde1e6; border-radius:4px; padding:16px 18px; margin-bottom:1rem; background:#fff; }
+.e-hero .t { font-size:1.3rem; font-weight:600; color:#1f2933; }
+.e-hero .s { color:#5b6b7c; font-size:.9rem; margin-top:.3rem; max-width:860px; }
+.e-row { display:flex; gap:10px; align-items:center; padding:8px 2px; border-bottom:1px solid #eceff2; }
+.e-row:last-child { border-bottom:none; }
+.e-row .f { flex:1; color:#1f2933; font-size:.88rem; }
+mark { background:#fff3bf; color:inherit; padding:0 2px; }
 </style>""", unsafe_allow_html=True)
 
 
@@ -124,11 +106,11 @@ def kpi(col, label: str, value: str, note: str = "") -> None:
 
 
 def plotly_layout(fig: go.Figure, height: int = 320) -> go.Figure:
-    color = "#e5e7eb" if dark() else "#0f172a"
-    grid = "#1f2a3d" if dark() else "#e2e8f0"
+    color, grid = "#1f2933", "#eceff2"
     fig.update_layout(height=height, margin=dict(l=10, r=10, t=36, b=10), paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", font=dict(color=color, size=12),
-                      colorway=list(PALETTE.values()), legend=dict(orientation="h", y=-0.15))
+                      colorway=list(PALETTE.values()), legend=dict(orientation="h", y=-0.15),
+                      transition_duration=0, hoverlabel=dict(bgcolor="#fff"))
     fig.update_xaxes(gridcolor=grid, zerolinecolor=grid)
     fig.update_yaxes(gridcolor=grid, zerolinecolor=grid)
     return fig

@@ -209,7 +209,7 @@ def matrix() -> None:
                 r = a.iloc[0]
                 rz.append(2), rt.append(f"p.{r.page}"), rh.append(f"{qtext}<br><b>{html.escape(r.answer[:160])}</b><br>page {r.page}")
         z.append(rz), text.append(rt), hover.append(rh)
-    colors = [[0, "#94a3b8"], [0.33, "#94a3b8"], [0.33, "#f87171"], [0.66, "#f87171"], [0.66, "#7c3aed"], [1, "#7c3aed"]]
+    colors = [[0, "#c4cad1"], [0.33, "#c4cad1"], [0.33, "#e8c4c4"], [0.66, "#e8c4c4"], [0.66, "#1f3a5f"], [1, "#1f3a5f"]]
     fig = go.Figure(go.Heatmap(z=z, x=list(questions), y=docs.file_name.tolist(), text=text, texttemplate="%{text}",
                                customdata=hover, hovertemplate="%{y}<br>%{customdata}<extra></extra>", zmin=0, zmax=2,
                                colorscale=colors, showscale=False, xgap=3, ygap=3))

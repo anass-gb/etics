@@ -16,20 +16,19 @@ MATCH = {"exact": ("Citation exacte", "success"), "aligne": ("Citation rÃ©alignÃ
 def gauge(score: int) -> go.Figure:
     fig = go.Figure(go.Indicator(
         mode="gauge+number", value=score, number={"suffix": "/100", "font": {"size": 34}},
-        gauge={"axis": {"range": [0, 100], "tickwidth": 1}, "bar": {"color": "#7c3aed", "thickness": .18},
-               "steps": [{"range": [0, 30], "color": "#bbf7d0"}, {"range": [30, 50], "color": "#a5f3fc"},
-                         {"range": [50, 80], "color": "#fde68a"}, {"range": [80, 100], "color": "#fecaca"}],
-               "threshold": {"line": {"color": "#7c3aed", "width": 3}, "value": 100 * core.CFG["toxicity"]["finding_threshold"]}}))
+        gauge={"axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#8a96a3"},
+               "bar": {"color": core.PALETTE["danger"] if score >= 50 else core.PALETTE["navy"], "thickness": .35},
+               "bgcolor": "#eceff2", "borderwidth": 0}))
     return core.plotly_layout(fig, 230)
 
 
 def radar(dims: dict[str, float]) -> go.Figure:
     names = list(dims) + [list(dims)[0]]
     vals = [100 * v for v in dims.values()] + [100 * list(dims.values())[0]]
-    fig = go.Figure(go.Scatterpolar(r=vals, theta=names, fill="toself", line=dict(color="#7c3aed"),
-                                    fillcolor="rgba(124,58,237,.18)", hovertemplate="%{theta} : %{r:.0f}/100<extra></extra>"))
+    fig = go.Figure(go.Scatterpolar(r=vals, theta=names, fill="toself", line=dict(color="#1f3a5f"),
+                                    fillcolor="rgba(31,58,95,.12)", hovertemplate="%{theta} : %{r:.0f}/100<extra></extra>"))
     fig.update_layout(polar=dict(radialaxis=dict(range=[0, 100], tickfont=dict(size=9)), bgcolor="rgba(0,0,0,0)"))
-    return core.plotly_layout(fig, 300).update_layout(margin=dict(l=70, r=70, t=30, b=30))
+    return core.plotly_layout(fig, 300).update_layout(margin=dict(l=100, r=100, t=30, b=30))
 
 
 def page() -> None:

@@ -93,7 +93,7 @@ def dashboard() -> None:
     a, b = st.columns(2)
     cnt = t.type.value_counts()
     fig = go.Figure(go.Pie(labels=cnt.index, values=cnt.values, hole=.6,
-                           marker=dict(colors=[core.PALETTE["violet"], core.PALETTE["cyan"], core.PALETTE["night"]])))
+                           marker=dict(colors=[core.PALETTE["navy"], core.PALETTE["slate"], core.PALETTE["grey"]])))
     a.plotly_chart(core.plotly_layout(fig.update_layout(title="Répartition par type de document")), width="stretch")
     cat = core.q(conn, "SELECT category, axis, count(*) AS n FROM finding WHERE axis!='complexite' GROUP BY 1, 2")
     if not cat.empty:
@@ -111,7 +111,7 @@ def dashboard() -> None:
     if by_org.score.notna().any():
         g = by_org.dropna(subset=["score"]).groupby("organisation").score.max().sort_values()
         fig = px.bar(x=g.values, y=g.index, orientation="h", labels={"x": "Score max /100", "y": ""},
-                     color_discrete_sequence=[core.PALETTE["violet"]])
+                     color_discrete_sequence=[core.PALETTE["navy"]])
         a.plotly_chart(core.plotly_layout(fig.update_layout(title="Comparaison des organisations (score de toxicité)")),
                        width="stretch")
     em = org.dropna(subset=["total", "s1", "s2", "s3"], how="all")
