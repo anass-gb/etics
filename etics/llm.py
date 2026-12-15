@@ -42,6 +42,7 @@ class LLM:
         self.min_interval = float(os.getenv("LLM_MIN_INTERVAL", "6.5"))
         self._last_call = 0.0
         self.calls = 0
+        self.last: dict = {}
         self.rounds = int(os.getenv("LLM_ROUNDS", "3"))
         self.backoff = float(os.getenv("LLM_BACKOFF", "30"))
 
@@ -58,7 +59,9 @@ class LLM:
             raise LLMError("Aucune clé API : renseigner GEMINI_API_KEY ou GROQ_API_KEY dans .env")
         for _, model, _ in self.backends:
             if (p := self._cache_path(model, system, user, json_mode)).exists():
-                return json.loads(p.read_text(encoding="utf-8"))["text"]
+                hit = json.loads(p.read_text(encoding="utf-8"))
+                self.last = {"cached": True, "model": hit["model"], "latency": hit.get("latency"), **hit.get("usage", {})}
+                return hit["text"]
         errors = []
         for attempt in range(self.rounds):
             if attempt:
@@ -75,6 +78,7 @@ class LLM:
             time.sleep(max(0.0, self._last_call + self.min_interval - time.monotonic()))
             self._last_call = time.monotonic()
             self.calls += 1
+            t0 = time.monotonic()
             try:
                 resp = client.chat.completions.create(
                     model=model,
@@ -94,9 +98,14 @@ class LLM:
             except Exception as e:
                 errors.append(f"{name}: {type(e).__name__}: {str(e)[:200]}")
                 continue
+            u = getattr(resp, "usage", None)
+            usage = {"prompt_tokens": getattr(u, "prompt_tokens", None), "completion_tokens": getattr(u, "completion_tokens", None)}
+            latency = round(time.monotonic() - t0, 3)
+            self.last = {"cached": False, "model": model, "latency": latency, **usage}
             p = self._cache_path(model, system, user, json_mode)
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(json.dumps({"provider": name, "model": model, "text": text}, ensure_ascii=False), encoding="utf-8")
+            p.write_text(json.dumps({"provider": name, "model": model, "text": text, "usage": usage, "latency": latency},
+                                    ensure_ascii=False), encoding="utf-8")
             return text
         if transient:
             raise _Transient()

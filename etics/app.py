@@ -1,4 +1,5 @@
 """Interface ETICS : streamlit run etics/app.py"""
+import html
 import json
 import sys
 from pathlib import Path
@@ -16,13 +17,24 @@ from etics.index import Embedder  # noqa: E402
 from etics.ingest import SUPPORTED  # noqa: E402
 from etics.llm import LLM  # noqa: E402
 
-st.set_page_config(page_title="ETICS — Toxicité des documents", layout="wide")
+st.set_page_config(page_title="ETICS — Analyse de documents", layout="wide")
+st.markdown(f"<style>{(Path(__file__).parent / 'style.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 CFG = load_config()
-VERDICT_LABEL = {"toxique": "🔴 toxique", "non_toxique": "🟢 non toxique", "indetermine": "🟠 indéterminé"}
+VERDICT_LABEL = {"toxique": "Toxique", "non_toxique": "Non toxique", "indetermine": "Indéterminé"}
+BADGE = {"toxique": "danger", "non_toxique": "success", "indetermine": "warning"}
+
+
+def badge(text: str, kind: str = "neutral") -> str:
+    return f'<span class="badge badge-{kind}">{text}</span>'
+
+
+def card(label: str, value_html: str, note: str = "") -> str:
+    return (f'<div class="card"><div class="label">{label}</div><div class="value">{value_html}</div>'
+            f'<div class="etics-sub">{note}</div></div>')
 AXIS_LABEL = {"toxicite_ethique": "Toxicité éthique", "abus_juridique": "Abus juridique", "complexite": "Complexité"}
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Chargement du modèle d’analyse…")
 def resources():
     return db.connect(ROOT / CFG["db_path"]), LLM(ROOT / CFG["llm_cache_dir"]), Embedder(CFG["embedding_model"])
 
@@ -34,17 +46,18 @@ def q(sql: str, params=()) -> pd.DataFrame:
     return pd.read_sql_query(sql, conn, params=params)
 
 
-st.title("ETICS — des données non structurées aux données structurées")
-st.caption("Extraction de données d'organisations et détection de toxicité (éthique, abus juridique, complexité) "
-           "avec preuves vérifiées. LLM : " + (", ".join(f"{n}/{m}" for n, m, _ in llm.backends) or "aucune clé configurée"))
+engine = ", ".join(f"{n} / {m}" for n, m, _ in llm.backends) or "non configuré"
+st.markdown('<div class="etics-header"><h1>ETICS</h1><div class="etics-sub">Analyse de documents d\'organisations : '
+            'données structurées et contrôle de toxicité, avec preuves vérifiées. Moteur : ' + engine + '</div></div>',
+            unsafe_allow_html=True)
 if not llm.available:
     st.error("Aucune clé API : copier .env.example en .env et renseigner GEMINI_API_KEY (ou GROQ_API_KEY).")
 
 docs = q("SELECT d.id, d.file_name, d.doc_type, d.language, d.n_pages, d.ocr_pages, d.tox_coverage, d.warnings, "
          "t.verdict FROM document d LEFT JOIN toxicity t ON t.document_id=d.id AND t.axis='global' ORDER BY d.id")
 names = dict(zip(docs.id, docs.file_name))
-tabs = st.tabs(["📥 Traiter", "📄 Documents", "☣️ Toxicité", "🧮 Matrice Doc × Q", "🗄️ Données structurées",
-                "💬 Chatbot", "📊 Tableau de bord"])
+tabs = st.tabs(["Dépôt", "Documents", "Toxicité", "Matrice Doc × Q", "Données structurées",
+                "Assistant", "Tableau de bord", "Benchmark"])
 
 with tabs[0]:
     files = st.file_uploader("Documents (PDF, DOCX, TXT, CSV, XLSX, images)", accept_multiple_files=True,
@@ -67,12 +80,20 @@ with tabs[1]:
     if docs.empty:
         st.info("Aucun document traité.")
     else:
+        n = docs.verdict.value_counts()
+        cols = st.columns(4)
+        cols[0].markdown(card("Documents", str(len(docs))), unsafe_allow_html=True)
+        for col, v in zip(cols[1:], ["toxique", "non_toxique", "indetermine"]):
+            col.markdown(card(VERDICT_LABEL[v], str(int(n.get(v, 0)))), unsafe_allow_html=True)
         view = docs.assign(verdict=docs.verdict.map(VERDICT_LABEL), couverture=(docs.tox_coverage * 100).round(0))
-        st.dataframe(view.drop(columns=["warnings", "tox_coverage"]), hide_index=True, width="stretch")
+        view = view.drop(columns=["warnings", "tox_coverage"]).rename(columns={
+            "id": "N°", "file_name": "Fichier", "doc_type": "Type", "language": "Langue", "n_pages": "Pages",
+            "ocr_pages": "Pages OCR", "verdict": "Verdict", "couverture": "Couverture (%)"})
+        st.dataframe(view, hide_index=True, width="stretch")
         for _, d in docs.iterrows():
             warns = json.loads(d.warnings or "[]")
             if warns:
-                with st.expander(f"⚠️ {d.file_name} : {len(warns)} avertissement(s) — rien n'est ignoré en silence"):
+                with st.expander(f"{d.file_name} : {len(warns)} avertissement(s)"):
                     st.write("\n".join(f"- {w}" for w in warns))
 
 with tabs[2]:
@@ -80,30 +101,40 @@ with tabs[2]:
         did = st.selectbox("Document", docs.id, format_func=names.get, key="tox_doc")
         tox = q("SELECT axis, verdict, score FROM toxicity WHERE document_id=?", (int(did),)).set_index("axis")
         g = tox.loc["global"]
-        st.subheader(f"Verdict global : {VERDICT_LABEL[g.verdict]}")
-        st.caption("Global = axes bloquants (toxicité éthique, abus juridique). La complexité est un indicateur séparé. "
-                   "« Indéterminé » si l'analyse est incomplète et sans preuve suffisante.")
-        cols = st.columns(3)
-        for col, axis in zip(cols, AXIS_LABEL):
+        cov = docs.set_index("id").tox_coverage.get(did)
+        cols = st.columns(4)
+        cols[0].markdown(card("Verdict global", badge(VERDICT_LABEL[g.verdict], BADGE[g.verdict]),
+                              f"couverture d'analyse {cov:.0%}" if pd.notna(cov) else ""), unsafe_allow_html=True)
+        for col, axis in zip(cols[1:], AXIS_LABEL):
             r = tox.loc[axis]
-            label = ("élevée" if r.verdict == "toxique" else "faible") if axis == "complexite" else VERDICT_LABEL[r.verdict]
-            col.metric(AXIS_LABEL[axis], label, f"score max {r.score:.2f}" if pd.notna(r.score) else "aucun constat",
-                       delta_color="off")
+            if axis == "complexite":
+                b = badge("Élevée", "warning") if r.verdict == "toxique" else badge("Faible", "neutral")
+            else:
+                b = badge(VERDICT_LABEL[r.verdict], BADGE[r.verdict])
+            col.markdown(card(AXIS_LABEL[axis], b, f"score max {r.score:.2f}" if pd.notna(r.score) else "aucun constat"),
+                         unsafe_allow_html=True)
+        st.caption("Verdict global : axes toxicité éthique et abus juridique. La complexité est un indicateur séparé. "
+                   "« Indéterminé » : analyse incomplète sans preuve suffisante.")
         fnd = q("SELECT axis, category, score, page, quote, rationale, status, legal_basis FROM finding "
                 "WHERE document_id=? ORDER BY axis, status DESC, score DESC", (int(did),))
         legal = fnd[fnd.axis == "abus_juridique"]
         if not legal.empty:
             n_est, n_risk = int((legal.status == "etabli").sum()), int((legal.status != "etabli").sum())
-            st.markdown(f"**Abus juridique** : {n_est} abus présumé(s) établi(s) (liste noire R212-1) · "
-                        f"{n_risk} risque(s) d'abus à apprécier. _Qualification automatique, à confirmer par un juriste._")
+            st.markdown(f"Abus juridique : {badge(f'{n_est} abus établi(s)', 'danger')} "
+                        f"{badge(f'{n_risk} risque(s) d’abus', 'warning')} "
+                        "<span class='etics-sub'>Qualification automatique (liste noire R212-1), à confirmer par un juriste.</span>",
+                        unsafe_allow_html=True)
         for axis, grp in fnd.groupby("axis"):
             with st.expander(f"{AXIS_LABEL[axis]} — {len(grp)} constat(s)", expanded=axis != "complexite"):
                 for _, f in grp.iterrows():
                     tag = ""
                     if axis == "abus_juridique":
-                        tag = (f" · ⚖️ **abus établi** ({f.legal_basis})" if f.status == "etabli"
-                               else " · ⚠️ risque d'abus" + (f" ({f.legal_basis})" if f.legal_basis else ""))
-                    st.markdown(f"**{f.category}** · score {f.score:.2f} · page {f.page}{tag}\n\n> {f.quote}\n\n{f.rationale}")
+                        tag = (badge(f"Abus établi · {f.legal_basis}", "danger") if f.status == "etabli"
+                               else badge("Risque d'abus" + (f" · {f.legal_basis}" if f.legal_basis else ""), "warning"))
+                    st.markdown(f"<b>{f.category.replace('_', ' ')}</b> &nbsp;{tag}&nbsp; "
+                                f"<span class='etics-sub'>page {f.page} · score {f.score:.2f}</span>"
+                                f"<div class='quote'>{html.escape(f.quote)}</div>"
+                                f"<div class='etics-sub'>{html.escape(f.rationale)}</div><br>", unsafe_allow_html=True)
 
 with tabs[3]:
     questions = pipeline.load_questions()
@@ -162,7 +193,7 @@ with tabs[5]:
                 body += "\n\n**Sources**\n" + "\n".join(
                     f"- [S{s['n']}] {s['file_name']}, p.{s['page']} : « {s['text'][:160]}… »" for s in res["sources"])
             elif res["unsourced"]:
-                body += "\n\n_⚠️ Réponse sans source citée : à ne pas considérer comme fiable._"
+                body += "\n\n_Réponse sans source citée : à ne pas considérer comme fiable._"
         except Exception as e:
             body = f"Erreur : {e}"
         st.chat_message("assistant").markdown(body)
@@ -174,7 +205,7 @@ with tabs[6]:
         v = docs.verdict.fillna("indetermine").map(VERDICT_LABEL).value_counts().reset_index()
         v.columns = ["verdict", "documents"]
         c1.subheader("Verdicts globaux")
-        c1.altair_chart(alt.Chart(v).mark_arc().encode(theta="documents", color="verdict", tooltip=["verdict", "documents"]),
+        c1.altair_chart(alt.Chart(v).mark_arc(innerRadius=50).encode(theta="documents", color=alt.Color("verdict", scale=alt.Scale(domain=list(VERDICT_LABEL.values()), range=["#a3241c", "#1c6b34", "#8a5a00"])), tooltip=["verdict", "documents"]),
                         width="stretch")
         cat = q("SELECT axis, category, count(*) AS n FROM finding WHERE axis!='complexite' GROUP BY 1, 2")
         c2.subheader("Constats par catégorie")
@@ -196,3 +227,19 @@ with tabs[6]:
             c4.altair_chart(alt.Chart(em.melt("organisation", var_name="périmètre", value_name="tCO2e").dropna())
                             .mark_bar().encode(x="organisation", y="tCO2e", color="périmètre", xOffset="périmètre"),
                             width="stretch")
+
+with tabs[7]:
+    res_dir = ROOT / "results"
+    st.caption("Résultats produits par les scripts `eval/` (splits officiels, seuils choisis sur validation, "
+               "IC 95 % par bootstrap apparié). Aucune valeur n'est saisie à la main : tout est lu dans `results/`.")
+    report = res_dir / "RESULTS.md"
+    if not report.exists():
+        st.info("Aucun résultat : lancer `python -m eval.unfair_tos`, `eval.civil_comments`, `eval.cuad` puis `eval.report`.")
+    else:
+        for fig in sorted((res_dir / "figures").glob("*.png")):
+            st.image(str(fig), caption=fig.stem)
+        st.markdown(report.read_text(encoding="utf-8"))
+        for name in ("unfair_tos", "civil_comments", "cuad"):
+            path = res_dir / f"{name}.json"
+            if path.exists():
+                st.download_button(f"Résultats bruts {name}.json", path.read_bytes(), path.name, key=f"dl_{name}")

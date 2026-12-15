@@ -1,0 +1,17 @@
+# Thème repris des design tokens OfferScore : neutres gris, accent orange réservé aux actions.
+[theme]
+base = "light"
+primaryColor = "#b5590c"
+backgroundColor = "#f6f7f8"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1a1d20"
+borderColor = "#e2e5e8"
+baseRadius = "small"
+baseFontSize = 14
+font = "sans-serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

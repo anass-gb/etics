@@ -13,3 +13,4 @@ numpy>=1.26
 scikit-learn>=1.5
 streamlit>=1.40
 pytest>=8
+matplotlib>=3.9

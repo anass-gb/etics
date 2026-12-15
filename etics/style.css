@@ -1,0 +1,18 @@
+/* Habillage sobre (tokens OfferScore). */
+#MainMenu, footer, [data-testid="stDecoration"] { display: none; }
+.block-container { padding-top: 1.2rem; max-width: 1280px; }
+h1 { font-size: 22px !important; font-weight: 600 !important; margin-bottom: 0 !important; }
+h2, h3 { font-size: 15px !important; font-weight: 600 !important; color: #1a1d20; }
+.etics-header { border-bottom: 1px solid #e2e5e8; padding-bottom: 10px; margin-bottom: 8px; }
+.etics-sub { color: #565d65; font-size: 12.5px; }
+.badge { display: inline-block; padding: 2px 8px; font-size: 11.5px; font-weight: 600; border-radius: 999px;
+         border: 1px solid transparent; }
+.badge-success { background: #e6f3ea; color: #1c6b34; border-color: #b7ddc3; }
+.badge-danger { background: #fbeae8; color: #a3241c; border-color: #edbcb7; }
+.badge-warning { background: #fef3e0; color: #8a5a00; border-color: #f0d99a; }
+.badge-neutral { background: #eef0f2; color: #5b6168; border-color: #d3d7db; }
+.card { background: #fff; border: 1px solid #e2e5e8; border-radius: 3px; padding: 12px 14px; margin-bottom: 8px; }
+.card .label { color: #666d75; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; }
+.card .value { font-size: 15px; font-weight: 600; margin-top: 4px; }
+.quote { border-left: 3px solid #d0d4d9; padding: 4px 10px; color: #474d54; background: #f6f7f8; font-size: 13px; }
+[data-testid="stTabs"] button p { font-size: 13.5px; }
