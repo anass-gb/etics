@@ -1,6 +1,7 @@
 """Toxicité en 3 axes : détection (LLM par lots + lisibilité déterministe) et agrégation en verdicts."""
 import re
 
+from . import security
 from .evidence import locate
 from .schema import Axis, AxisResult, Evidence, Finding, LegalStatus, ToxicityResult, Verdict
 
@@ -93,15 +94,17 @@ def legal_status(item: dict, doc_type: str) -> tuple[LegalStatus, str]:
     return LegalStatus.RISK, basis
 
 
-def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: dict) -> tuple[list[Finding], float, list[str]]:
-    """Analyse TOUS les passages par lots. Lots en échec ⇒ couverture réduite et avertissement, jamais d'oubli muet."""
+def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: dict,
+           contradictions: list | None = None) -> tuple[list[Finding], float, list[str]]:
+    """Analyse TOUS les passages par lots. Lots en échec ⇒ couverture réduite et avertissement, jamais d'oubli muet.
+    `contradictions` (optionnel) reçoit les contradictions internes dont les DEUX citations sont retrouvées."""
     findings, warnings, analysed = complexity_findings(chunks, lang, cfg["finding_threshold"]), [], 0
     total = sum(len(c["text"]) for c in chunks) or 1
     for batch in batches(chunks):
         by_id = {f"C{c['seq']}": c for c in batch}
         text = "\n\n".join(f"[C{c['seq']} p.{c['page']}]\n{c['text']}" for c in batch)
         try:
-            raw = llm.complete_json(system.replace("{doc_type}", doc_type), text)
+            raw = llm.complete_json(system.replace("{doc_type}", doc_type) + "\n" + security.GUARD, security.wrap(text))
         except Exception as e:
             warnings.append(f"passages C{batch[0]['seq']}–C{batch[-1]['seq']} non analysés : {e}")
             continue
@@ -122,10 +125,24 @@ def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: 
                 findings.append(Finding(axis=axis, category=category, score=float(item.get("score", 0)),
                                         evidence=Evidence(page=chunk["page"], quote=quote),
                                         rationale=str(item.get("rationale") or ""), status=status, legal_basis=basis,
-                                        match=mode))
+                                        match=mode, nature=_nature(item.get("nature"))))
             except (ValueError, TypeError, AttributeError) as e:
                 warnings.append(f"constat rejeté ({e})")
+        for item in raw.get("contradictions") or []:
+            if not isinstance(item, dict):
+                continue
+            ca, qa, _ = locate(str(item.get("quote_a") or ""), batch, by_id.get(str(item.get("chunk_a", "")).strip()))
+            cb, qb, _ = locate(str(item.get("quote_b") or ""), batch, by_id.get(str(item.get("chunk_b", "")).strip()))
+            if ca is None or cb is None or qa == qb:
+                warnings.append("contradiction rejetée (citation introuvable)")
+            elif contradictions is not None:
+                contradictions.append({"kind": "contradiction", "message": str(item.get("explanation") or ""),
+                                       "page_a": ca["page"], "quote_a": qa, "page_b": cb["page"], "quote_b": qb})
     return findings, analysed / total, warnings
+
+
+def _nature(value) -> str | None:
+    return value if value in ("explicite", "implicite") else None
 
 
 DIMENSIONS = {

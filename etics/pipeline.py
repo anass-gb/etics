@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from . import db, filters, index, ingest
+from . import db, filters, index, ingest, security, validate
 from .config import ROOT
 from .extract import FIELD_MODELS, FIELDS_BY_TYPE, extract
 from .llm import LLM
@@ -72,6 +72,15 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
     index.store(conn, did, index.chunk(doc), embed)
     chunks = doc_chunks(conn, did)
     log(f"{len(chunks)} passages indexés")
+    issues = []
+    if injections := security.detect_injection(chunks):
+        warnings.append(f"tentative d'injection de prompt détectée ({len(injections)} passage(s)) : ignorée par l'analyse")
+        issues += [{"kind": "injection", "message": "Instruction adressée au modèle d'IA dans le document (ignorée).",
+                    "page_a": i["page"], "quote_a": i["quote"]} for i in injections]
+    empty = [p.number for p in doc.pages if len(p.text.strip()) < 25]
+    if empty:
+        issues.append({"kind": "incomplet", "message": f"{len(empty)} page(s) sans texte exploitable, même après OCR : "
+                       + ", ".join(map(str, empty[:20])) + ("…" if len(empty) > 20 else "")})
 
     def search(queries):
         hits = [h for q in queries for h in index.search(conn, q, embed, k=3, document_ids=[did])]
@@ -84,6 +93,7 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
             raise _NotApplicable
         ex = extract(chunks, load_questions(), llm, search, (PROMPTS / "extract.txt").read_text(encoding="utf-8"), fields)
         save_extraction(conn, did, doc.name, ex)
+        issues += validate.consistency(ex["fields"])
         if ex["context_share"] < 1:
             warnings.append(f"extraction : {ex['context_share']:.0%} du texte transmis au LLM (passages les plus pertinents)")
         warnings += [f"extraction rejetée : {f} = {v!r} ({r})" for f, v, r in ex["rejected"]]
@@ -94,8 +104,14 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
         warnings.append(f"extraction impossible : {e}")
         log(f"extraction impossible : {e}")
 
+    contradictions = []
     findings, coverage, tox_warn = detect(chunks, llm, (PROMPTS / "toxicity.txt").read_text(encoding="utf-8"),
-                                          dtype, lang, cfg["toxicity"])
+                                          dtype, lang, cfg["toxicity"], contradictions)
+    issues += contradictions
+    if coverage < 1:
+        issues.append({"kind": "incomplet", "message": f"Analyse de toxicité partielle : {coverage:.0%} du texte analysé."})
+    for i in issues:
+        db.insert(conn, "issue", {"document_id": did, **i})
     warnings += tox_warn
     model = ",".join(m for _, m, _ in llm.backends)
     result = aggregate(findings, coverage, cfg["toxicity"], model=model)
@@ -133,7 +149,7 @@ def save_toxicity(conn: sqlite3.Connection, did: int, result) -> None:
             db.insert(conn, "finding", {"document_id": did, "axis": a.axis.value, "category": f.category,
                                         "score": f.score, "page": f.evidence.page, "quote": f.evidence.quote,
                                         "rationale": f.rationale, "status": f.status and f.status.value,
-                                        "legal_basis": f.legal_basis, "match": f.match})
+                                        "legal_basis": f.legal_basis, "match": f.match, "nature": f.nature})
     db.insert(conn, "toxicity", {"document_id": did, "axis": "global", "score": None,
                                  "verdict": result.verdict.value, "model": result.model}, replace=True)
 

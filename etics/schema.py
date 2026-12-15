@@ -66,6 +66,7 @@ class Finding(BaseModel):
     status: LegalStatus | None = None
     legal_basis: str = ""
     match: str = "exact"
+    nature: str | None = None  # explicite | implicite (axe éthique et juridique)
 
 
 class AxisResult(BaseModel):

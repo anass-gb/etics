@@ -5,6 +5,7 @@ import re
 from pydantic import ValidationError
 
 from .evidence import locate, number_in
+from . import security, validate
 from .llm import LLM
 from .schema import Organization, Report
 
@@ -82,9 +83,9 @@ def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, sys
     by_id = {f"C{c['seq']}": c for c in context}
     user = (
         f"Champs à extraire : {', '.join(wanted)}\n"
-        f"Questions : {questions}\n\nDocument :\n{label(context)}"
+        f"Questions : {questions}\n\n{security.wrap(label(context))}"
     )
-    raw = llm.complete_json(system, user)
+    raw = llm.complete_json(system + "\n" + security.GUARD, user)
     got = {i.get("field"): i for i in _items(raw.get("fields"))}
     fields, provenance, missing, rejected, aligned = {}, [], [], [], 0
     for name in wanted:
@@ -107,6 +108,7 @@ def extract(chunks: list[dict], questions: dict[str, str], llm: LLM, search, sys
         else:
             try:
                 value = getattr(FIELD_MODELS[name].model_validate({name: value}), name)
+                reason = validate.check_value(name, value)
             except ValidationError:
                 reason = "type invalide"
         if reason:

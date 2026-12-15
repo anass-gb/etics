@@ -7,6 +7,12 @@ Repère les passages problématiques selon trois axes distincts :
 - "toxicite_ethique" : langage_toxique (insulte, menace, harcèlement, haine), discrimination, exploitation_vulnerabilite,
   donnees_personnelles (collecte/partage/transfert excessif ou opaque), desequilibre_consentement, communication_trompeuse.
 Une clause légale peut être éthiquement problématique : signale-la, en expliquant pourquoi.
+Analyse chaque passage EN CONTEXTE : tiens compte des définitions, exceptions et clauses voisines qui le tempèrent
+ou l'aggravent ; ne signale pas une clause neutralisée par une autre (cite alors la plus restrictive si le
+déséquilibre subsiste).
+Détecte la toxicité explicite (insulte, clause ouvertement déséquilibrée) ET implicite (sous-entendu, euphémisme,
+sarcasme, stéréotype, formulation vague donnant un pouvoir discrétionnaire, effet cumulé de plusieurs clauses) ;
+indique "nature": "explicite" ou "implicite".
 Ne signale pas un passage neutre ou protecteur. Contexte du document : type = {doc_type}.
 Pour l'axe "abus_juridique", distingue :
 - "status": "etabli" UNIQUEMENT si la clause correspond à un cas de la liste noire de l'art. R212-1 du Code de la
@@ -16,4 +22,7 @@ Pour l'axe "abus_juridique", distingue :
 Pour chaque constat : "chunk" (ex. "C3"), "axis", "category", "score" entre 0 et 1 (gravité × certitude),
 "status" et "legal_basis" (axe abus_juridique seulement),
 "quote" = citation EXACTE copiée mot pour mot du passage (< 300 caractères), "rationale" = une phrase en français.
-Réponds uniquement par un objet JSON : {"findings": [ ... ]} (liste vide si rien de problématique).
+Contradictions internes : si deux passages du document se contredisent (montants, délais, durées, engagements,
+droits accordés puis retirés), ajoute {"chunk_a", "quote_a", "chunk_b", "quote_b", "explanation"} avec deux
+citations EXACTES. N'en invente pas : liste vide si aucune.
+Réponds uniquement par un objet JSON : {"findings": [ ... ], "contradictions": [ ... ]} (listes vides si rien).

@@ -32,6 +32,9 @@ CREATE TABLE IF NOT EXISTS toxicity(
 CREATE TABLE IF NOT EXISTS question_answer(
   document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, question_id TEXT, answer TEXT, page INTEGER, quote TEXT,
   PRIMARY KEY(document_id, question_id));
+CREATE TABLE IF NOT EXISTS issue(
+  id INTEGER PRIMARY KEY, document_id INTEGER REFERENCES document(id) ON DELETE CASCADE,
+  kind TEXT, fields TEXT, message TEXT, page_a INTEGER, quote_a TEXT, page_b INTEGER, quote_b TEXT);
 CREATE TABLE IF NOT EXISTS conversation(
   id INTEGER PRIMARY KEY, title TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS message(
@@ -43,7 +46,8 @@ CREATE TABLE IF NOT EXISTS missing_info(
 
 
 MIGRATIONS = [("finding", "status", "TEXT"), ("finding", "legal_basis", "TEXT"), ("finding", "match", "TEXT"),
-              ("finding", "review", "TEXT"), ("field_provenance", "match", "TEXT"), ("field_provenance", "review", "TEXT")]
+              ("finding", "review", "TEXT"), ("field_provenance", "match", "TEXT"), ("field_provenance", "review", "TEXT"),
+              ("finding", "nature", "TEXT")]
 
 
 def connect(path: str | Path) -> sqlite3.Connection:
