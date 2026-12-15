@@ -1,6 +1,7 @@
 from types import SimpleNamespace
 
 import pytest
+from openai import InternalServerError
 
 from etics import db
 from etics.config import load_config
@@ -20,16 +21,23 @@ class FakeClient:
         self.base_url, self.fail = base_url, api_key == "bad"
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
 
+    script = []
+
     def create(self, model, messages, **kw):
         FakeClient.calls.append((self.base_url, model, kw))
         if self.fail:
             raise ConnectionError("quota")
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='```json\n{"a": 1}\n```'))])
+        out = FakeClient.script.pop(0) if FakeClient.script else '```json\n{"a": 1}\n```'
+        if isinstance(out, Exception):
+            raise out
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=out))])
 
 
 @pytest.fixture
 def env(monkeypatch, tmp_path):
-    FakeClient.calls = []
+    FakeClient.calls, FakeClient.script = [], []
+    monkeypatch.setenv("LLM_MIN_INTERVAL", "0")
+    monkeypatch.setenv("LLM_BACKOFF", "0")
     for k in ["LLM_PROVIDER", "LLM_FALLBACK", "GEMINI_API_KEY", "GROQ_API_KEY"]:
         monkeypatch.delenv(k, raising=False)
     return monkeypatch, tmp_path
@@ -68,7 +76,7 @@ def test_llm_falls_back_to_groq(env):
 def test_llm_all_fail(env):
     mp, tmp = env
     mp.setenv("GEMINI_API_KEY", "bad")
-    with pytest.raises(LLMError, match="gemini: quota"):
+    with pytest.raises(LLMError, match="gemini: ConnectionError: quota"):
         LLM(tmp, client_factory=FakeClient).complete("s", "u")
 
 
@@ -111,3 +119,27 @@ def test_db_insert_validates_and_exports(tmp_path):
 
 def test_config_loads():
     assert load_config()["toxicity"]["blocking_axes"] == ["toxicite_ethique", "abus_juridique"]
+
+
+def server_error():
+    err = InternalServerError.__new__(InternalServerError)
+    Exception.__init__(err, "503 surcharge")
+    return err
+
+
+def test_llm_retries_transient_errors(env):
+    mp, tmp = env
+    mp.setenv("GEMINI_API_KEY", "k")
+    FakeClient.script = [server_error(), server_error()]
+    assert LLM(tmp, client_factory=FakeClient).complete_json("s", "u") == {"a": 1}
+    assert len(FakeClient.calls) == 3
+
+
+def test_llm_invalid_json_is_retried_not_cached(env):
+    mp, tmp = env
+    mp.setenv("GEMINI_API_KEY", "k")
+    FakeClient.script = ['{"a": 1} {"b"', '{"ok": true}']
+    llm = LLM(tmp, client_factory=FakeClient)
+    assert llm.complete_json("s", "u") == {"ok": True}
+    FakeClient.script = ['{"again": 1}']
+    assert llm.complete_json("s", "u") == {"again": 1}

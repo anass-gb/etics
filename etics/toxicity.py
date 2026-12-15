@@ -1,8 +1,8 @@
-"""Agrégation des constats en verdicts par axe et global.
+"""Toxicité en 3 axes : détection (LLM par lots + lisibilité déterministe) et agrégation en verdicts."""
+import re
 
-Phase 1 : uniquement la règle de décision. La détection (LLM, métriques) arrive en phase 3.
-"""
-from .schema import Axis, AxisResult, Finding, ToxicityResult, Verdict
+from .evidence import quote_in
+from .schema import Axis, AxisResult, Evidence, Finding, ToxicityResult, Verdict
 
 
 def aggregate(findings: list[Finding], coverage: float, cfg: dict, model: str = "") -> ToxicityResult:
@@ -28,3 +28,86 @@ def aggregate(findings: list[Finding], coverage: float, cfg: dict, model: str = 
     else:
         overall = Verdict.NON_TOXIC
     return ToxicityResult(verdict=overall, axes=axes, coverage=coverage, model=model)
+
+
+CATEGORIES = {
+    Axis.LEGAL_ABUSE: {"limitation_responsabilite", "modification_unilaterale", "resiliation_unilaterale",
+                       "suppression_contenu", "loi_applicable", "juridiction", "arbitrage", "acceptation_par_usage",
+                       "penalites_disproportionnees", "renonciation_droits", "autre_clause_abusive"},
+    Axis.ETHICAL: {"langage_toxique", "discrimination", "exploitation_vulnerabilite", "donnees_personnelles",
+                   "desequilibre_consentement", "communication_trompeuse"},
+}
+BATCH_CHARS = 30000
+VOWELS = re.compile(r"[aeiouyàâäéèêëîïôöùûü]+", re.I)
+
+
+def batches(chunks: list[dict], max_chars: int = BATCH_CHARS) -> list[list[dict]]:
+    out, cur, size = [], [], 0
+    for c in chunks:
+        if cur and size + len(c["text"]) > max_chars:
+            out.append(cur)
+            cur, size = [], 0
+        cur.append(c)
+        size += len(c["text"])
+    return out + [cur] if cur else out
+
+
+def readability(text: str, lang: str) -> float | None:
+    """Flesch (EN) ou Kandel-Moles (FR) ; syllabes approximées par groupes de voyelles."""
+    sentences = [s for s in re.split(r"[.!?;:]\s+|\n{2,}", text) if len(s.split()) >= 3]
+    words = re.findall(r"[a-zA-Zà-ÿÀ-Ÿ]+", text)
+    if len(sentences) < 2 or len(words) < 30:
+        return None
+    wps = len(words) / len(sentences)
+    spw = sum(max(1, len(VOWELS.findall(w))) for w in words) / len(words)
+    return 207 - 1.015 * wps - 73.6 * spw if lang == "fr" else 206.835 - 1.015 * wps - 84.6 * spw
+
+
+def complexity_findings(chunks: list[dict], lang: str, threshold: float) -> list[Finding]:
+    """Axe « complexité » déterministe : score = (50 − lisibilité)/50 borné à [0, 1] ; 50 = seuil usuel « difficile ».
+    Citation = phrase la plus longue du passage."""
+    out = []
+    for c in chunks:
+        r = readability(c["text"], lang)
+        if r is None:
+            continue
+        score = min(1.0, max(0.0, (50 - r) / 50))
+        if score >= threshold:
+            longest = max(re.split(r"(?<=[.;:])\s+", c["text"]), key=len)[:300]
+            out.append(Finding(axis=Axis.COMPLEXITY, category="lisibilite_faible", score=round(score, 3),
+                               evidence=Evidence(page=c["page"], quote=longest),
+                               rationale=f"Indice de lisibilité {r:.0f} (< 50 : difficile, < 30 : très difficile)."))
+    return out
+
+
+def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: dict) -> tuple[list[Finding], float, list[str]]:
+    """Analyse TOUS les passages par lots. Lots en échec ⇒ couverture réduite et avertissement, jamais d'oubli muet."""
+    findings, warnings, analysed = complexity_findings(chunks, lang, cfg["finding_threshold"]), [], 0
+    total = sum(len(c["text"]) for c in chunks) or 1
+    for batch in batches(chunks):
+        by_id = {f"C{c['seq']}": c for c in batch}
+        text = "\n\n".join(f"[C{c['seq']} p.{c['page']}]\n{c['text']}" for c in batch)
+        try:
+            raw = llm.complete_json(system.replace("{doc_type}", doc_type), text)
+        except Exception as e:
+            warnings.append(f"passages C{batch[0]['seq']}–C{batch[-1]['seq']} non analysés : {e}")
+            continue
+        analysed += sum(len(c["text"]) for c in batch)
+        for item in raw.get("findings") or []:
+            try:
+                axis = Axis(item.get("axis"))
+                category = str(item.get("category"))
+                chunk = by_id.get(str(item.get("chunk", "")).strip())
+                quote = str(item.get("quote") or "")
+                if axis not in CATEGORIES or category not in CATEGORIES[axis]:
+                    raise ValueError(f"catégorie hors grille : {axis.value}/{category}")
+                if chunk is None or not quote_in(quote, chunk["text"]):
+                    chunk = next((c for c in batch if quote_in(quote, c["text"])), None)
+                if chunk is None:
+                    raise ValueError("citation introuvable")
+                findings.append(Finding(axis=axis, category=category, score=float(item.get("score", 0)),
+                                        evidence=Evidence(page=chunk["page"], quote=quote),
+                                        rationale=str(item.get("rationale") or "")))
+            except (ValueError, TypeError, AttributeError) as e:
+                warnings.append(f"constat rejeté ({e})")
+    return findings, analysed / total, warnings

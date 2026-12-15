@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS organization(
 CREATE TABLE IF NOT EXISTS document(
   id INTEGER PRIMARY KEY, organization_id INTEGER REFERENCES organization(id), file_name TEXT NOT NULL,
   file_type TEXT, doc_type TEXT, language TEXT, n_pages INTEGER, ocr_pages INTEGER, sha256 TEXT UNIQUE,
-  warnings TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+  warnings TEXT, tox_coverage REAL, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS chunk(
   id INTEGER PRIMARY KEY, document_id INTEGER REFERENCES document(id) ON DELETE CASCADE,
   seq INTEGER, page INTEGER, text TEXT, embedding BLOB);
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS toxicity(
   document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, axis TEXT, score REAL, verdict TEXT,
   model TEXT, PRIMARY KEY(document_id, axis));
 CREATE TABLE IF NOT EXISTS question_answer(
-  document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, question_id TEXT, answer TEXT, page INTEGER,
+  document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, question_id TEXT, answer TEXT, page INTEGER, quote TEXT,
   PRIMARY KEY(document_id, question_id));
 CREATE TABLE IF NOT EXISTS missing_info(
   document_id INTEGER REFERENCES document(id) ON DELETE CASCADE, field TEXT, question TEXT);

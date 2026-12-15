@@ -6,9 +6,12 @@ import hashlib
 import json
 import os
 import re
+import time
 from pathlib import Path
 
-from openai import OpenAI
+from openai import APIConnectionError, APITimeoutError, InternalServerError, OpenAI, RateLimitError
+
+TRANSIENT = (RateLimitError, InternalServerError, APIConnectionError, APITimeoutError)
 
 PROVIDERS = {
     "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_MODEL", "gemini-2.5-flash"),
@@ -17,6 +20,10 @@ PROVIDERS = {
 
 
 class LLMError(RuntimeError):
+    pass
+
+
+class _Transient(Exception):
     pass
 
 
@@ -29,9 +36,14 @@ class LLM:
                 raise LLMError(f"Fournisseur inconnu : {name}")
             key_var, base_url, model_var, default_model = PROVIDERS[name]
             if key := os.getenv(key_var):
-                client = client_factory(api_key=key, base_url=base_url, max_retries=2, timeout=60)
+                client = client_factory(api_key=key, base_url=base_url, max_retries=3, timeout=120)
                 self.backends.append((name, os.getenv(model_var, default_model), client))
         self.cache_dir = Path(cache_dir)
+        self.min_interval = float(os.getenv("LLM_MIN_INTERVAL", "6.5"))
+        self._last_call = 0.0
+        self.calls = 0
+        self.rounds = int(os.getenv("LLM_ROUNDS", "3"))
+        self.backoff = float(os.getenv("LLM_BACKOFF", "30"))
 
     @property
     def available(self) -> bool:
@@ -48,7 +60,21 @@ class LLM:
             if (p := self._cache_path(model, system, user, json_mode)).exists():
                 return json.loads(p.read_text(encoding="utf-8"))["text"]
         errors = []
+        for attempt in range(self.rounds):
+            if attempt:
+                time.sleep(self.backoff * attempt)
+            try:
+                return self._call_backends(system, user, json_mode, errors)
+            except _Transient:
+                continue
+        raise LLMError("Tous les fournisseurs ont échoué : " + " | ".join(errors[-4:]))
+
+    def _call_backends(self, system: str, user: str, json_mode: bool, errors: list[str]) -> str:
+        transient = False
         for name, model, client in self.backends:
+            time.sleep(max(0.0, self._last_call + self.min_interval - time.monotonic()))
+            self._last_call = time.monotonic()
+            self.calls += 1
             try:
                 resp = client.chat.completions.create(
                     model=model,
@@ -57,23 +83,36 @@ class LLM:
                     **({"response_format": {"type": "json_object"}} if json_mode else {}),
                 )
                 text = resp.choices[0].message.content or ""
+            except RateLimitError as e:
+                errors.append(f"{name}: quota API atteint ({str(e)[:160]})")
+                transient = True
+                continue
+            except TRANSIENT as e:
+                errors.append(f"{name}: {type(e).__name__}: {str(e)[:200]}")
+                transient = True
+                continue
             except Exception as e:
-                errors.append(f"{name}: {e}")
+                errors.append(f"{name}: {type(e).__name__}: {str(e)[:200]}")
                 continue
             p = self._cache_path(model, system, user, json_mode)
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps({"provider": name, "model": model, "text": text}, ensure_ascii=False), encoding="utf-8")
             return text
-        raise LLMError("Tous les fournisseurs ont échoué : " + " | ".join(errors))
+        if transient:
+            raise _Transient()
+        raise LLMError("Tous les fournisseurs ont échoué : " + " | ".join(errors[-4:]))
 
     def complete_json(self, system: str, user: str) -> dict:
         """Un seul appel pour plusieurs champs : le prompt demande un objet JSON regroupant toutes les réponses."""
-        text = self.complete(system, user, json_mode=True)
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-        try:
-            data = json.loads(text)
-        except json.JSONDecodeError as e:
-            raise LLMError(f"Réponse non JSON : {text[:200]}") from e
-        if not isinstance(data, dict):
-            raise LLMError("La réponse JSON doit être un objet")
-        return data
+        for retry in (False, True):
+            prompt = user + ("\n\nRéponds avec un JSON strictement valide." if retry else "")
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", self.complete(system, prompt, json_mode=True).strip())
+            try:
+                data = json.loads(text)
+                if isinstance(data, dict):
+                    return data
+            except json.JSONDecodeError:
+                pass
+            for _, model, _ in self.backends:
+                self._cache_path(model, system, prompt, True).unlink(missing_ok=True)
+        raise LLMError(f"Réponse non JSON après nouvel essai : {text[:200]}")
