@@ -19,7 +19,7 @@ def load(name: str) -> dict | None:
 
 
 def page() -> None:
-    core.header("Benchmark scientifique", "Modèles M0 à M7 · splits officiels · seuils choisis sur validation · IC 95 % bootstrap apparié")
+    core.header("Benchmark scientifique", "Modèles M1 à M7 · splits officiels · seuils choisis sur validation · IC 95 % bootstrap apparié")
     tasks = {"unfair_tos": ("Clauses abusives (LexGLUE unfair_tos)", load("unfair_tos")),
              "civil_comments": ("Toxicité langagière (Civil Comments)", load("civil_comments")),
              "cuad": ("Contrats — RAG et extraction (CUAD)", load("cuad"))}
@@ -47,7 +47,7 @@ def binary_of(key: str, block: dict | None) -> dict | None:
 
 
 def classification(key: str, res: dict) -> None:
-    models = res["models"]
+    models = {n: m for n, m in res["models"].items() if not n.startswith("M0")}  # baseline Dummy retirée de l'affichage (reste dans results/)
     usable = {n: m for n, m in models.items() if "sample" in m and m.get("coverage", 1.0) >= 1.0}
     excluded = [n for n in models if n not in usable]
     pos = res.get("sample_unfair", res.get("sample_toxic"))
