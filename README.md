@@ -12,12 +12,18 @@ Briques : OCR (Tesseract), LLM (Gemini, Groq en secours), agent d'extraction, RA
 chatbot, tableaux de bord, benchmark scientifique.
 
 ## Démarrage rapide
+Prérequis : Linux ou macOS (sous Windows, utiliser WSL), Python 3.13, [uv](https://docs.astral.sh/uv/), Tesseract
+(`sudo apt install tesseract-ocr tesseract-ocr-fra tesseract-ocr-eng`) et une clé Gemini gratuite
+(https://aistudio.google.com/apikey).
 ```bash
+git clone https://github.com/anass-gb/etics.git && cd etics
 uv venv -p python3.13 .venv && uv pip install -p .venv/bin/python -r requirements.txt
-cp .env.example .env                       # GEMINI_API_KEY (gratuite)
-.venv/bin/streamlit run etics/app.py       # interface
+cp .env.example .env                       # puis coller votre clé après GEMINI_API_KEY=
+.venv/bin/streamlit run etics/app.py       # interface sur http://localhost:8501
 .venv/bin/python -m pytest -q              # 62 tests, LLM simulé
 ```
+Dans l'application : **Analyse documentaire** (importer un fichier) → **Toxicité** (verdict, preuves, rapport PDF)
+→ **Données structurées** → **Assistant RAG**.
 Détails : [docs/INSTALLATION.md](docs/INSTALLATION.md) · utilisation : [docs/GUIDE_UTILISATEUR.md](docs/GUIDE_UTILISATEUR.md).
 
 ## Fonctionnalités

@@ -10,7 +10,7 @@
 
 ## Installation
 ```bash
-git clone <dépôt> etics && cd etics
+git clone https://github.com/anass-gb/etics.git && cd etics
 uv venv -p python3.13 .venv
 uv pip install -p .venv/bin/python -r requirements.txt
 cp .env.example .env          # puis renseigner GEMINI_API_KEY (et GROQ_API_KEY si disponible)
