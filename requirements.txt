@@ -11,7 +11,7 @@ pillow>=11
 fastembed>=0.5
 numpy>=1.26
 scikit-learn>=1.5
-streamlit>=1.40
+streamlit>=1.50  # barre de navigation horizontale (st.navigation position="top")
 pytest>=8
 matplotlib>=3.9
 plotly>=5.24

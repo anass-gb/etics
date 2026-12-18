@@ -59,7 +59,7 @@ def analysis() -> None:
             "OCR": docs.ocr_pages, "Verdict": docs.verdict.map(lambda v: core.VERDICT.get(v, ("Non analysé",))[0]),
             "Score /100": docs.score, "Couverture": docs.tox_coverage * 100,
             "Complétude": docs.completeness * 100, "Ajouté le": docs.created_at})
-        st.dataframe(view, hide_index=True, width="stretch", column_config={
+        st.dataframe(core.color_verdicts(view), hide_index=True, width="stretch", column_config={
             "Couverture": st.column_config.ProgressColumn(format="%.0f %%", min_value=0, max_value=100),
             "Complétude": st.column_config.ProgressColumn(format="%.0f %%", min_value=0, max_value=100),
             "Score /100": st.column_config.NumberColumn(format="%d")})
@@ -209,7 +209,7 @@ def matrix() -> None:
                 r = a.iloc[0]
                 rz.append(2), rt.append(f"p.{r.page}"), rh.append(f"{qtext}<br><b>{html.escape(r.answer[:160])}</b><br>page {r.page}")
         z.append(rz), text.append(rt), hover.append(rh)
-    colors = [[0, "#c4cad1"], [0.33, "#c4cad1"], [0.33, "#e8c4c4"], [0.66, "#e8c4c4"], [0.66, "#1f3a5f"], [1, "#1f3a5f"]]
+    colors = [[0, "#d3dce6"], [0.33, "#d3dce6"], [0.33, "#e3e9ef"], [0.66, "#e3e9ef"], [0.66, "#24527a"], [1, "#24527a"]]
     fig = go.Figure(go.Heatmap(z=z, x=list(questions), y=docs.file_name.tolist(), text=text, texttemplate="%{text}",
                                customdata=hover, hovertemplate="%{y}<br>%{customdata}<extra></extra>", zmin=0, zmax=2,
                                colorscale=colors, showscale=False, xgap=3, ygap=3))

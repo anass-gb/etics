@@ -18,8 +18,9 @@ from etics.toxicity import CATEGORY_LABEL, score_100, severity
 ASSETS = Path(__file__).parent / "assets"
 CFG = load_config()
 BLOCKING = CFG["toxicity"]["blocking_axes"]
-VERDICT = {"toxique": ("Toxique", "danger"), "non_toxique": ("Non toxique", "success"),
-           "indetermine": ("Indéterminé", "warning")}
+VERDICT = {"toxique": ("Toxique", "vtox"), "non_toxique": ("Non toxique", "vok"),
+           "indetermine": ("Indéterminé", "vind")}
+VERDICT_COLOR = {"Toxique": "#b42318", "Non toxique": "#2e7d32", "Indéterminé": "#6b7280"}
 AXIS_LABEL = {"toxicite_ethique": "Toxicité éthique", "abus_juridique": "Abus juridique", "complexite": "Complexité"}
 TYPE_LABEL = {"contrat": "Contrat", "rapport": "Rapport", "message": "Message"}
 FIELD_LABEL = {
@@ -33,8 +34,8 @@ FIELD_LABEL = {
     "certifications": "Certifications",
 }
 PAGES: dict = {}
-PALETTE = {"navy": "#1f3a5f", "grey": "#8a96a3", "danger": "#b23b3b", "success": "#4f7a5a", "warning": "#c58b2a",
-           "muted": "#c4cad1", "slate": "#5b6b7c"}
+PALETTE = {"navy": "#24527a", "grey": "#8a9bad", "danger": "#b42318", "success": "#2e7d32", "warning": "#6b7280",
+           "muted": "#d3dce6", "slate": "#5d7f9f"}
 
 
 @st.cache_resource(show_spinner="Chargement des modèles d'analyse…")
@@ -45,34 +46,58 @@ def resources():
 
 def inject_css() -> None:
     st.markdown("""<style>
-[data-testid="stDecoration"], footer, [data-testid="stAppDeployButton"] { display:none; }
-.block-container { padding-top:1.4rem; padding-bottom:2rem; max-width:1280px; }
-h2, h3 { font-size:1rem !important; font-weight:600 !important; color:#1f2933; }
-.e-head { border-bottom:1px solid #dde1e6; padding-bottom:.6rem; margin-bottom:1rem; }
-.e-head .t { font-size:1.35rem; font-weight:600; color:#1f2933; }
-.e-head .s { color:#5b6b7c; font-size:.86rem; margin-top:.1rem; }
-.e-card { background:#fff; border:1px solid #dde1e6; border-radius:4px; padding:12px 14px; height:100%; }
-.e-kpi .l { color:#5b6b7c; font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
-.e-kpi .v { color:#1f2933; font-size:1.4rem; font-weight:600; margin-top:.2rem; }
-.e-kpi .n { color:#5b6b7c; font-size:.78rem; }
-.e-muted { color:#5b6b7c; font-size:.82rem; }
-.e-badge { display:inline-block; padding:0 7px; border-radius:3px; font-size:.74rem; font-weight:600;
-           border:1px solid #dde1e6; background:#f5f6f8; color:#3e4c59; white-space:nowrap; }
-.e-success { color:#2f5d3a; border-color:#b9cdbd; background:#f1f6f2; }
-.e-danger { color:#8f2d2d; border-color:#dfb8b8; background:#faf1f1; }
-.e-warning { color:#7a5512; border-color:#e3cfa6; background:#fbf6ec; }
-.e-info, .e-violet { color:#1f3a5f; border-color:#c3cedb; background:#f1f4f8; }
-.e-neutral { color:#5b6b7c; }
-.e-quote { border-left:3px solid #1f3a5f; background:#f5f6f8; padding:8px 12px; color:#1f2933; font-size:.88rem;
-           margin:.35rem 0; }
-.e-hero { border:1px solid #dde1e6; border-radius:4px; padding:16px 18px; margin-bottom:1rem; background:#fff; }
-.e-hero .t { font-size:1.3rem; font-weight:600; color:#1f2933; }
-.e-hero .s { color:#5b6b7c; font-size:.9rem; margin-top:.3rem; max-width:860px; }
-.e-row { display:flex; gap:10px; align-items:center; padding:8px 2px; border-bottom:1px solid #eceff2; }
+:root { --e-blue:#24527a; --e-dark:#1a3d5c; --e-line:#d3dce6; --e-light:#eef3f8; --e-text:#1f2933; --e-muted:#5f6b78; }
+[data-testid="stDecoration"], footer, [data-testid="stAppDeployButton"], [data-testid="stSidebarCollapsedControl"] { display:none; }
+html, body, [class*="css"] { font-family:Arial, system-ui, sans-serif; }
+* { box-shadow:none !important; transition:none !important; animation:none !important; }
+.e-site { position:fixed; top:0; left:0; right:0; height:80px; background:#fff; border-bottom:1px solid var(--e-line);
+          z-index:999992; padding:12px 2.5rem; }
+.e-site .n { font-size:2rem; font-weight:700; color:var(--e-dark); letter-spacing:.06em; line-height:1.2; }
+.e-site .d { font-size:.85rem; color:var(--e-muted); }
+[data-testid="stHeader"] { top:80px; height:2.8rem; background:var(--e-blue); }
+[data-testid="stHeader"] [data-testid="stTopNavLink"] *, [data-testid="stHeader"] [data-testid="stTopNavSection"] *,
+[data-testid="stHeader"] [data-testid="stToolbar"] *, [data-testid="stHeader"] [data-testid="stStatusWidget"] * { color:#fff !important; }
+[data-testid="stTopNavLink"], [data-testid="stTopNavSection"] { border-radius:2px; }
+[data-testid="stTopNavLink"]:hover, [data-testid="stTopNavSection"]:hover { background:var(--e-dark); }
+[data-testid="stTopNavPopoverBody"] { border:1px solid var(--e-line); border-radius:2px; }
+[data-testid="stTopNavPopoverBody"] * { color:var(--e-text) !important; }
+.block-container { max-width:none; padding:8.3rem 2.5rem 2rem 2.5rem; }
+h2, h3 { font-size:1.02rem !important; font-weight:700 !important; color:var(--e-dark) !important;
+         border-bottom:1px solid var(--e-line); padding-bottom:.25rem !important; }
+.e-head { border-bottom:2px solid var(--e-blue); padding-bottom:.4rem; margin-bottom:1rem; }
+.e-head .t { font-size:1.35rem; font-weight:700; color:var(--e-dark); }
+.e-head .s { color:var(--e-muted); font-size:.86rem; margin-top:.1rem; }
+.e-card { background:#fff; border:1px solid var(--e-line); border-radius:2px; padding:10px 12px; height:100%; }
+.e-kpi .l { color:var(--e-muted); font-size:.78rem; font-weight:700; }
+.e-kpi .v { color:var(--e-text); font-size:1.25rem; font-weight:700; margin-top:.15rem; }
+.e-kpi .n { color:var(--e-muted); font-size:.78rem; }
+.e-muted { color:var(--e-muted); font-size:.83rem; }
+.e-badge { display:inline-block; padding:0 6px; border-radius:2px; font-size:.75rem; font-weight:700;
+           border:1px solid var(--e-line); background:#fff; color:var(--e-muted); white-space:nowrap; }
+.e-success { color:#2f5d3a; border-color:#b9cdbd; }
+.e-danger { color:#fff; border-color:#9b2f2f; background:#9b2f2f; }
+.e-warning { color:#7a5a12; border-color:#e2d29e; }
+.e-info, .e-violet { color:var(--e-blue); border-color:#b8cbe0; }
+.e-neutral { color:var(--e-muted); }
+.e-vtox { color:#fff; border-color:#b42318; background:#b42318; }
+.e-vok { color:#fff; border-color:#2e7d32; background:#2e7d32; }
+.e-vind { color:#fff; border-color:#6b7280; background:#6b7280; }
+.e-quote { border-left:3px solid var(--e-blue); background:#f6f8fa; padding:8px 12px; color:var(--e-text);
+           font-size:.88rem; margin:.35rem 0; }
+.e-hero { margin-bottom:1rem; }
+.e-hero .t { font-size:1.35rem; font-weight:700; color:var(--e-dark); }
+.e-hero .s { color:var(--e-text); font-size:.92rem; margin-top:.3rem; }
+.e-row { display:flex; gap:10px; align-items:center; padding:7px 2px; border-bottom:1px solid #edf1f5; }
 .e-row:last-child { border-bottom:none; }
-.e-row .f { flex:1; color:#1f2933; font-size:.88rem; }
-mark { background:#fff3bf; color:inherit; padding:0 2px; }
+.e-row .f { flex:1; color:var(--e-text); font-size:.88rem; }
+mark { background:#fff1b8; color:inherit; padding:0 2px; }
 </style>""", unsafe_allow_html=True)
+
+
+def site_header() -> None:
+    st.markdown('<div class="e-site"><div class="n">ETICS</div><div class="d">Des données non structurées aux données '
+                "structurées : extraction d'informations et détection de la toxicité dans les contrats et documents "
+                "d'organisations · Projet de Master 2</div></div>", unsafe_allow_html=True)
 
 
 def header(title: str, subtitle: str = "") -> None:
@@ -95,11 +120,12 @@ def kpi(col, label: str, value: str, note: str = "") -> None:
 
 
 def plotly_layout(fig: go.Figure, height: int = 320) -> go.Figure:
-    color, grid = "#1f2933", "#eceff2"
+    color, grid = "#1f2933", "#e8edf2"
     fig.update_layout(height=height, margin=dict(l=10, r=10, t=36, b=10), paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", font=dict(color=color, size=12),
-                      colorway=list(PALETTE.values()), legend=dict(orientation="h", y=-0.15),
-                      transition_duration=0, hoverlabel=dict(bgcolor="#fff"))
+                      colorway=["#24527a", "#8a9bad", "#5d7f9f", "#b8cbe0", "#1a3d5c", "#c9a227"], legend=dict(orientation="h", y=-0.15),
+                      transition_duration=0, hoverlabel=dict(bgcolor="#fff"),
+                      modebar=dict(bgcolor="rgba(255,255,255,0)", color="#8a9bad", activecolor="#24527a"))
     fig.update_xaxes(gridcolor=grid, zerolinecolor=grid)
     fig.update_yaxes(gridcolor=grid, zerolinecolor=grid)
     return fig
@@ -173,5 +199,18 @@ def not_applicable(doc_type: str, field: str) -> bool:
 
 
 def annotator() -> str:
-    """Nom saisi dans la barre latérale : toute annotation est attribuée à une personne identifiée."""
+    """Nom saisi dans la page Annotations humaines : toute annotation est attribuée à une personne identifiée."""
     return (st.session_state.get("annotator") or "").strip()
+
+
+def annotator_input() -> None:
+    # La valeur est recopiée dans une clé hors widget : Streamlit efface l'état d'un widget absent de la page affichée.
+    st.text_input("Annotateur (revue humaine)", value=annotator(), key="_annotator_in", placeholder="Prénom Nom",
+                  help="Obligatoire pour confirmer, écarter ou corriger une prédiction : chaque annotation est signée.",
+                  on_change=lambda: st.session_state.update(annotator=st.session_state._annotator_in.strip()))
+
+
+def color_verdicts(df: pd.DataFrame):
+    """Tableau avec la colonne Verdict colorée (rouge, vert, gris)."""
+    return df.style.map(lambda v: f"color:{VERDICT_COLOR[v]}; font-weight:700" if v in VERDICT_COLOR else "",
+                        subset=["Verdict"])

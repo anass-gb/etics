@@ -108,3 +108,21 @@ Conteneurs actifs à ne pas toucher : `offerscore_postgres`, `offerscore_qdrant`
 - **Docs** : README, ARCHITECTURE (modules, modèle de données), `docs/INSTALLATION.md`, `docs/GUIDE_UTILISATEUR.md`,
   `docs/EVALUATION.md`, `docs/LIMITES.md`, ROADMAP.
 - Reste : gold humain français (outil et guide prêts, annotation à réaliser) ; RAG d'exemples annotés (type M7) dans le moteur.
+
+## Structure « portail universitaire » (2026-12-18)
+- Remplace la charte orange : sidebar supprimée, en-tête blanc fixe (nom ETICS + sous-titre du projet), barre de
+  navigation horizontale bleu sobre `#24527a` (`st.navigation(position="top")`, natif Streamlit 1.68, aucune
+  dépendance) : Accueil · Assistant RAG · Documents ▾ · Résultats ▾ · Évaluation ▾. `url_path` inchangés.
+- Fond blanc, Arial/system-ui, bordures fines, angles 2 px, ni ombres, ni dégradés, ni animations ; pleine largeur.
+- Accueil : cartes KPI et accès rapides supprimés ; statistiques en liste ; tableau classique des 15 derniers documents.
+- Champ « Annotateur » sur la page Annotations humaines ; le nom est conservé dans une clé de session hors widget
+  (`core.annotator_input`) pour rester disponible sur les autres pages (vérifié dans le navigateur).
+- Verdicts colorés : rouge (toxique), vert (non toxique), gris (indéterminé) dans les badges, tableaux et graphiques.
+- Accueil : bouton « Importer un document » ; titre ETICS agrandi ; espace sous la navbar réduit.
+- Logique métier inchangée (seules les couleurs du rapport PDF changent). Tests : 62 passed ; 11 pages rendues sans
+  exception (AppTest + navigateur, copie de la base) ; menu déroulant Évaluation › Paramètres vérifié par clic.
+
+## Déploiement Streamlit Community Cloud (2026-12-18)
+- `packages.txt` (Tesseract fra/eng installé par apt) ; `streamlit>=1.50` exigé (navbar horizontale).
+- Déploiement à faire par le propriétaire du compte : share.streamlit.io → dépôt `anass-gb/etics`, branche `master`,
+  fichier `etics/app.py`, Python 3.13, secret `GEMINI_API_KEY`. Base SQLite vide, commune et non persistante.

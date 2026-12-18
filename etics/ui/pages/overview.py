@@ -10,46 +10,35 @@ from etics.ui import core
 def home() -> None:
     conn, _, _ = core.resources()
     docs = core.documents(conn)
-    st.markdown('<div class="e-hero"><div class="t">Analyse documentaire et contrôle éthique</div>'
-                '<div class="s">ETICS transforme des documents non structurés (contrats, rapports, messages, scans) '
-                'en données structurées et évalue leur toxicité sur trois axes : toxicité éthique, abus juridique et '
-                'complexité. Chaque résultat est relié à une citation vérifiée dans le document source.</div></div>',
-                unsafe_allow_html=True)
+    core.header("Accueil", "Analyse documentaire et contrôle éthique")
+    st.markdown("ETICS transforme des documents non structurés (contrats, rapports, messages, scans) en données "
+                "structurées et évalue leur toxicité sur trois axes : toxicité éthique, abus juridique et complexité. "
+                "Chaque résultat est relié à une citation vérifiée dans le document source. Les fonctionnalités sont "
+                "accessibles depuis la barre de navigation.")
+    if st.button("Importer un document", type="primary"):
+        go_to("analyse")
     if docs.empty:
-        st.info("Aucun document analysé pour l'instant.")
-        if st.button("Analyser un premier document", icon=":material/upload_file:", type="primary"):
-            go_to("analyse")
+        st.info("Aucun document analysé pour l'instant : utilisez Documents › Analyse documentaire.")
         return
-    c = st.columns(4)
     analysed = docs[docs.verdict.notna()]
-    core.kpi(c[0], "Documents", str(len(docs)), f"{int(docs.n_pages.fillna(0).sum())} pages · {int(docs.ocr_pages.fillna(0).sum())} en OCR")
-    if not analysed.empty:
-        tox = (analysed.verdict == "toxique").mean()
-        core.kpi(c[1], "Documents toxiques", f"{tox:.0%}", f"{int((analysed.verdict == 'toxique').sum())} sur {len(analysed)} analysés")
-        core.kpi(c[2], "Couverture moyenne", f"{analysed.tox_coverage.mean():.0%}", "part du texte analysée")
     comp = docs.completeness.dropna()
+    st.subheader("Statistiques")
+    lines = [f"Documents importés : **{len(docs)}** ({int(docs.n_pages.fillna(0).sum())} pages, dont "
+             f"{int(docs.ocr_pages.fillna(0).sum())} lues par OCR)."]
+    if not analysed.empty:
+        n_tox = int((analysed.verdict == "toxique").sum())
+        lines += [f"Documents jugés toxiques : **{n_tox}** sur {len(analysed)} analysés ({n_tox / len(analysed):.0%}).",
+                  f"Part moyenne du texte analysée : **{analysed.tox_coverage.mean():.0%}**."]
     if not comp.empty:
-        core.kpi(c[3], "Complétude extraction", f"{comp.mean():.0%}", "champs applicables prouvés")
-    st.write("")
-    left, right = st.columns([1.6, 1])
-    with left:
-        st.subheader("Activité récente")
-        rows = []
-        for _, d in docs.head(8).iterrows():
-            score = f"{int(d.score)}/100" if pd.notna(d.score) else "—"
-            rows.append(f'<div class="e-row"><div class="f">{d.file_name}</div>'
-                        f'<span class="e-muted">{core.TYPE_LABEL.get(d.doc_type, d.doc_type)} · {d.created_at or ""}</span>'
-                        f'<span class="e-muted" style="width:64px;text-align:right">{score}</span>'
-                        f'{core.verdict_badge(d.verdict)}</div>')
-        st.markdown('<div class="e-card">' + "".join(rows) + "</div>", unsafe_allow_html=True)
-    with right:
-        st.subheader("Accès rapides")
-        for label, path, icon in [("Analyser des documents", "analyse", ":material/upload_file:"),
-                                  ("Consulter la toxicité", "toxicite", ":material/gpp_maybe:"),
-                                  ("Interroger l'assistant", "assistant", ":material/forum:"),
-                                  ("Benchmark des modèles", "benchmark", ":material/science:")]:
-            if st.button(label, icon=icon, width="stretch", key=f"go_{path}"):
-                go_to(path)
+        lines.append(f"Complétude moyenne de l'extraction : **{comp.mean():.0%}** des champs applicables prouvés.")
+    st.markdown("\n".join(f"- {x}" for x in lines))
+    st.subheader("Derniers documents analysés")
+    recent = docs.head(15)
+    st.dataframe(core.color_verdicts(pd.DataFrame({
+        "Document": recent.file_name, "Type": recent.doc_type.map(core.TYPE_LABEL), "Pages": recent.n_pages,
+        "Langue": recent.language, "Verdict": recent.verdict.map(lambda v: core.VERDICT.get(v, ("Non analysé",))[0]),
+        "Score /100": recent.score, "Gravité": recent.severity, "Ajouté le": recent.created_at})),
+        hide_index=True, width="stretch", column_config={"Score /100": st.column_config.NumberColumn(format="%d")})
 
 
 def go_to(url_path: str) -> None:

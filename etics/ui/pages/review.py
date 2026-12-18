@@ -40,7 +40,7 @@ def comparison() -> None:
                              "Toxicité éthique": int((ff.axis == "toxicite_ethique").sum()),
                              "Couverture": f"{d.tox_coverage:.0%}" if pd.notna(d.tox_coverage) else "—"} |
                             {k: round(100 * v) for k, v in dims.items()})
-            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            st.dataframe(core.color_verdicts(pd.DataFrame(rows)), hide_index=True, width="stretch")
             fig.update_layout(polar=dict(radialaxis=dict(range=[0, 100])))
             st.plotly_chart(core.plotly_layout(fig, 380).update_layout(margin=dict(l=110, r=110, t=30, b=40)),
                             width="stretch", config={"displayModeBar": False})
@@ -79,7 +79,7 @@ def versions(conn, docs, ia: int, ib: int) -> None:
                 if kind == "m":
                     x, y = st.columns(2)
                     x.markdown(f"<div class='e-quote'>{html.escape(it['before'])}</div>", unsafe_allow_html=True)
-                    y.markdown(f"<div class='e-quote' style='border-left-color:#4f7a5a'>{html.escape(it['after'])}</div>",
+                    y.markdown(f"<div class='e-quote' style='border-left-color:#9fb9d3'>{html.escape(it['after'])}</div>",
                                unsafe_allow_html=True)
                 else:
                     st.markdown(f"<div class='e-quote'>{html.escape(it)}</div>", unsafe_allow_html=True)
@@ -122,10 +122,11 @@ def dup_and_contradictions(conn, docs) -> None:
 def annotations_page() -> None:
     conn, _, _ = core.resources()
     core.header("Annotations humaines", "Validations et corrections signées, stockées séparément des prédictions")
+    core.annotator_input()
     hist = annotations.history(conn)
     if not hist:
-        st.info("Aucune annotation. Renseignez votre nom dans la barre latérale, puis confirmez, écartez ou corrigez "
-                "des constats depuis la page Toxicité.")
+        st.info("Aucune annotation. Renseignez votre nom ci-dessus, puis confirmez, écartez ou corrigez "
+                "des constats depuis Résultats › Analyse de toxicité.")
         return
     h = pd.DataFrame(hist)
     c = st.columns(4)

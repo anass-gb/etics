@@ -44,13 +44,13 @@ LIMITS = [
 CSS = """
 * { font-family: sans-serif; }
 body { font-size: 9.5pt; color: #1f2933; }
-h1 { font-size: 16pt; color: #1f3a5f; margin-bottom: 2pt; }
-h2 { font-size: 11.5pt; color: #1f3a5f; border-bottom: 1px solid #c3cedb; margin-top: 12pt; }
+h1 { font-size: 16pt; color: #24527a; margin-bottom: 2pt; }
+h2 { font-size: 11.5pt; color: #24527a; border-bottom: 1px solid #c5d3e1; margin-top: 12pt; }
 table { border-collapse: collapse; width: 100%; }
-td, th { border: 1px solid #dde1e6; padding: 3pt 4pt; vertical-align: top; text-align: left; }
-th { background-color: #f1f4f8; }
-.muted { color: #5b6b7c; font-size: 8.5pt; }
-.quote { background-color: #f5f6f8; font-style: italic; }
+td, th { border: 1px solid #d3dce6; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+th { background-color: #eef3f8; }
+.muted { color: #5d7f9f; font-size: 8.5pt; }
+.quote { background-color: #f4f6f8; font-style: italic; }
 """
 
 

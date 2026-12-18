@@ -83,7 +83,7 @@ def classification(key: str, res: dict) -> None:
     present = [label for _, label in METRICS if label in table]
     long = table.assign(Code=table.Modèle.str.split(" ").str[0]).melt("Code", present, var_name="Métrique", value_name="Valeur")
     fig = px.bar(long, x="Code", y="Valeur", color="Métrique", barmode="group", range_y=[0, 1],
-                 color_discrete_sequence=["#1f3a5f", "#5b6b7c", "#8a96a3", "#c4cad1"])
+                 color_discrete_sequence=["#24527a", "#5d7f9f", "#8a9bad", "#d3dce6"])
     a.plotly_chart(core.plotly_layout(fig.update_layout(title="Métriques (classe positive, échantillon commun)", xaxis_title=""), 360),
                    width="stretch")
     fig = go.Figure(go.Bar(x=table["F1"] if "F1" in table else [], y=table.Modèle, orientation="h",
@@ -100,7 +100,7 @@ def classification(key: str, res: dict) -> None:
         cm = binary_of(key, usable[sel]["sample"])["confusion"]
         labels = ["Loyale", "Abusive"] if key == "unfair_tos" else ["Non toxique", "Toxique"]
         fig = go.Figure(go.Heatmap(z=cm, x=labels, y=labels, text=cm, texttemplate="%{text}", showscale=False,
-                                   colorscale=[[0, "#f5f6f8"], [1, "#1f3a5f"]]))
+                                   colorscale=[[0, "#f4f6f8"], [1, "#24527a"]]))
         fig.update_layout(xaxis_title="Prédit", yaxis_title="Réel")
         fig.update_yaxes(autorange="reversed")
         st.plotly_chart(core.plotly_layout(fig, 320), width="stretch")
@@ -111,7 +111,7 @@ def classification(key: str, res: dict) -> None:
             fig = go.Figure([go.Scatter(x=r["fpr"], y=r["tpr"], mode="lines",
                                         name=f"{n.split(' ')[0]} (AUC {binary_of(key, models[n]['full_test'])['roc_auc']:.3f})")
                              for n, r in rocs.items()])
-            fig.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line=dict(dash="dot", color="#c4cad1"))
+            fig.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line=dict(dash="dot", color="#d3dce6"))
             fig.update_layout(title="Courbes ROC (test complet, modèles à score)", xaxis_title="Taux de faux positifs",
                               yaxis_title="Taux de vrais positifs")
             st.plotly_chart(core.plotly_layout(fig, 360), width="stretch")
@@ -198,10 +198,10 @@ def calibration(res: dict) -> None:
     sw = pd.DataFrame(v["threshold_sweep"])
     fig = px.line(sw, x="threshold", y="f1", markers=True, labels={"threshold": "Seuil de gravité", "f1": "F1 (validation)"},
                   color_discrete_sequence=[core.PALETTE["navy"]])
-    fig.add_vline(x=t["configured_threshold"], line_dash="dot", line_color="#8a96a3")
+    fig.add_vline(x=t["configured_threshold"], line_dash="dot", line_color="#8a9bad")
     a.plotly_chart(core.plotly_layout(fig.update_layout(title="Choix du seuil sur la validation", yaxis_range=[0, 1]), 320),
                    width="stretch")
-    fig = go.Figure(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(dash="dot", color="#c4cad1"), name="Parfait"))
+    fig = go.Figure(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(dash="dot", color="#d3dce6"), name="Parfait"))
     for name, rel, color in [("Score brut", t["reliability_raw"], core.PALETTE["navy"]),
                              ("Isotone", t["reliability_isotonic"], core.PALETTE["slate"])]:
         fig.add_trace(go.Scatter(x=[r["mean_score"] for r in rel], y=[r["observed_rate"] for r in rel], mode="lines+markers",
