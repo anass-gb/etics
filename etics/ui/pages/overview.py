@@ -110,3 +110,39 @@ def dashboard() -> None:
         fig = px.bar(m, x="organisation", y="tCO2e", color="périmètre", barmode="group")
         b.plotly_chart(core.plotly_layout(fig.update_layout(title="Émissions déclarées (valeurs prouvées)")),
                        width="stretch")
+
+    st.subheader("Distributions et évolutions")
+    t = t.assign(Verdict=t.v, Pages=t.n_pages.fillna(1), Complétude=100 * t.completeness)
+    a, b = st.columns(2)
+    sc = t.dropna(subset=["score"])
+    if not sc.empty:
+        fig = px.box(sc, x="type", y="score", points="all", hover_name="file_name",
+                     labels={"type": "Type", "score": "Score de toxicité /100"}, color_discrete_sequence=[core.PALETTE["navy"]])
+        a.plotly_chart(core.plotly_layout(fig.update_layout(title="Score par type de document (boîtes à moustaches)",
+                                                            yaxis_range=[-5, 105])), width="stretch")
+        pts = sc.dropna(subset=["Complétude"])
+        if not pts.empty:
+            fig = px.scatter(pts, x="Complétude", y="score", color="Verdict", size="Pages", hover_name="file_name",
+                             color_discrete_map=core.VERDICT_COLOR,
+                             labels={"Complétude": "Complétude de l'extraction (%)", "score": "Score de toxicité /100"})
+            b.plotly_chart(core.plotly_layout(fig.update_layout(title="Complétude et score (taille = nombre de pages)")),
+                           width="stretch")
+    a, b = st.columns(2)
+    when = t.assign(date=pd.to_datetime(t.created_at, errors="coerce")).dropna(subset=["date"]).sort_values("date")
+    if not when.empty:
+        when = when.assign(Documents=when.groupby("Verdict").cumcount() + 1)
+        fig = px.line(when, x="date", y="Documents", color="Verdict", markers=True, line_shape="hv",
+                      color_discrete_map=core.VERDICT_COLOR, hover_name="file_name", labels={"date": "Date d'analyse"})
+        a.plotly_chart(core.plotly_layout(fig.update_layout(title="Documents analysés (cumul par verdict)")), width="stretch")
+    yr = core.q(conn, "SELECT coalesce(o.company_name, d.file_name) AS organisation, r.report_year AS année, "
+                      "r.total_emissions_tco2e AS total FROM report r JOIN document d ON d.id=r.document_id "
+                      "LEFT JOIN organization o ON o.id=d.organization_id WHERE r.report_year IS NOT NULL "
+                      "AND r.total_emissions_tco2e IS NOT NULL ORDER BY 2")
+    if not yr.empty:
+        fig = px.line(yr, x="année", y="total", color="organisation", markers=True, log_y=True,
+                      labels={"total": "Émissions totales (tCO2e, échelle log)", "année": "Année du rapport"})
+        fig.update_xaxes(dtick=1, tickformat="d")
+        b.plotly_chart(core.plotly_layout(fig.update_layout(title="Émissions déclarées par année (valeurs prouvées)")),
+                       width="stretch")
+    else:
+        b.caption("Courbe des émissions par année : aucune paire (année du rapport, émissions totales) prouvée en base.")

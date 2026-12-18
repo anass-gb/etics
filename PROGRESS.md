@@ -124,5 +124,18 @@ Conteneurs actifs à ne pas toucher : `offerscore_postgres`, `offerscore_qdrant`
 
 ## Déploiement Streamlit Community Cloud (2026-12-18)
 - `packages.txt` (Tesseract fra/eng installé par apt) ; `streamlit>=1.50` exigé (navbar horizontale).
-- Déploiement à faire par le propriétaire du compte : share.streamlit.io → dépôt `anass-gb/etics`, branche `master`,
-  fichier `etics/app.py`, Python 3.13, secret `GEMINI_API_KEY`. Base SQLite vide, commune et non persistante.
+- Déployé le 2026-12-18 : https://etics-master2.streamlit.app (dépôt `anass-gb/etics`, branche `master`,
+  `etics/app.py`, Python 3.13, secret `GEMINI_API_KEY`). Vérifié : accueil, navbar, page Paramètres (clé configurée,
+  Streamlit 1.68, OCR eng+fra, modèle d'embeddings chargé). Analyse réelle d'un document non testée en ligne.
+  Base SQLite vide, commune à tous et non persistante ; chaque `git push` sur master redéploie l'application.
+
+## Phase A — Data Science et visualisation (2026-12-18)
+- `etics/analytics.py` : vecteur document = moyenne normalisée des embeddings de ses passages (déjà en base) ;
+  K-Means (k = 2..min(8, n−1), `n_init=10`, seed 42), k choisi par silhouette cosinus ; PCA 2D ; graphe
+  organisations – documents – catégories de constats (complexité exclue).
+- Page Évaluation › Clustering et graphe (`ui/pages/explore.py`) : projection PCA interactive (couleur = cluster,
+  symbole = verdict), courbe silhouette(k), tableau des clusters ; graphe en trois colonnes (sans dépendance).
+  Résultats calculés à l'affichage sur la base courante : descriptifs, ce n'est pas une évaluation.
+- Dashboard : boîtes à moustaches (score par type), nuage complétude × score (taille = pages), courbe cumulée des
+  analyses par verdict, courbe des émissions prouvées par année (échelle log).
+- Tests : `tests/test_analytics.py` (clusters séparés retrouvés, graphe depuis la base).

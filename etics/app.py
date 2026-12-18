@@ -7,7 +7,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from etics.ui import core  # noqa: E402
-from etics.ui.pages import assistant, benchmark, documents, overview, review, settings, toxicity  # noqa: E402
+from etics.ui.pages import assistant, benchmark, documents, explore, overview, review, settings, toxicity  # noqa: E402
 
 st.set_page_config(page_title="ETICS", page_icon=str(core.ASSETS / "icon.svg"), layout="wide",
                    initial_sidebar_state="collapsed")
@@ -33,6 +33,7 @@ core.PAGES.update({
     ],
     "Évaluation": [
         st.Page(overview.dashboard, title="Dashboard analytique", url_path="dashboard"),
+        st.Page(explore.page, title="Clustering et graphe", url_path="exploration"),
         st.Page(benchmark.page, title="Benchmark scientifique", url_path="benchmark"),
         st.Page(settings.page, title="Paramètres", url_path="parametres"),
     ],
