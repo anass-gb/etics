@@ -97,16 +97,20 @@ def legal_status(item: dict, doc_type: str) -> tuple[LegalStatus, str]:
 
 
 def detect(chunks: list[dict], llm, system: str, doc_type: str, lang: str, cfg: dict,
-           contradictions: list | None = None) -> tuple[list[Finding], float, list[str]]:
+           contradictions: list | None = None, examples=None) -> tuple[list[Finding], float, list[str]]:
     """Analyse TOUS les passages par lots. Lots en échec ⇒ couverture réduite et avertissement, jamais d'oubli muet.
-    `contradictions` (optionnel) reçoit les contradictions internes dont les DEUX citations sont retrouvées."""
+    `contradictions` (optionnel) reçoit les contradictions internes dont les DEUX citations sont retrouvées.
+    `examples` (optionnel, approche M7) : passages du lot → bloc d'exemples annotés placé avant le document."""
     findings, warnings, analysed = complexity_findings(chunks, lang, cfg["finding_threshold"]), [], 0
     total = sum(len(c["text"]) for c in chunks) or 1
     for batch in batches(chunks):
         by_id = {f"C{c['seq']}": c for c in batch}
         text = "\n\n".join(f"[C{c['seq']} p.{c['page']}]\n{c['text']}" for c in batch)
         try:
-            raw = llm.complete_json(system.replace("{doc_type}", doc_type) + "\n" + security.GUARD, security.wrap(text))
+            user = security.wrap(text)
+            if examples is not None:
+                user = examples([c["text"] for c in batch]) + "\n\n" + user
+            raw = llm.complete_json(system.replace("{doc_type}", doc_type) + "\n" + security.GUARD, user)
         except Exception as e:
             warnings.append(f"passages C{batch[0]['seq']}–C{batch[-1]['seq']} non analysés : {e}")
             continue

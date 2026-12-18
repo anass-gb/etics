@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from . import db, filters, index, ingest, security, validate
+from . import db, examples, filters, index, ingest, security, validate
 from .config import ROOT
 from .extract import FIELD_MODELS, FIELDS_BY_TYPE, extract
 from .llm import LLM
@@ -110,8 +110,10 @@ def process(path: str | Path, conn: sqlite3.Connection, llm: LLM, embed, cfg: di
         log(f"extraction impossible : {e}")
 
     contradictions = []
+    # Approche M7 (exemples annotés récupérés) : désactivée par défaut, voir results/m7_engine.json.
+    store = examples.from_unfair_tos(ROOT / "data" / "eval", embed) if cfg["toxicity"].get("rag_examples") else None
     findings, coverage, tox_warn = detect(chunks, llm, (PROMPTS / "toxicity.txt").read_text(encoding="utf-8"),
-                                          dtype, lang, cfg["toxicity"], contradictions)
+                                          dtype, lang, cfg["toxicity"], contradictions, examples=store)
     issues += contradictions
     if coverage < 1:
         issues.append({"kind": "incomplet", "message": f"Analyse de toxicité partielle : {coverage:.0%} du texte analysé."})

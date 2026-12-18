@@ -26,14 +26,14 @@ GROUP = 25
 THRESHOLDS = [round(t, 2) for t in np.arange(0.05, 1.0, 0.05)]
 
 
-def score_sentences(texts: list[str], llm, system: str, cfg: dict) -> tuple[np.ndarray, dict]:
+def score_sentences(texts: list[str], llm, system: str, cfg: dict, examples=None) -> tuple[np.ndarray, dict]:
     scores = np.full(len(texts), np.nan)
     stats = {"calls_live": 0, "calls_cached": 0, "failed_groups": 0, "findings": 0, "prompt_tokens": 0,
              "completion_tokens": 0, "latency_s": []}
     for k in range(0, len(texts), GROUP):
         # une phrase = un passage ; le numéro de « page » identifie la phrase dans le lot
         chunks = [{"seq": i, "page": i + 1, "text": t} for i, t in enumerate(texts[k:k + GROUP])]
-        findings, cov, _ = detect(chunks, llm, system, "contrat", "en", cfg)
+        findings, cov, _ = detect(chunks, llm, system, "contrat", "en", cfg, examples=examples)
         if cov < 1:
             stats["failed_groups"] += 1
             continue

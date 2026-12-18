@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-18",
+ "seed": 42,
+ "n_bootstrap": 1000,
+ "task": "moteur ETICS sans/avec exemples récupérés (M7) — unfair_tos, phrase abusive = au moins un label",
+ "model": "gemini-2.5-flash",
+ "threshold": 0.5,
+ "k": 4,
+ "max_examples": 60,
+ "decision_rule": "M7 par défaut si Δ F1 validation > 0 et IC95 apparié excluant 0 ; test mesuré après décision",
+ "validation": {
+  "n_requested": 300,
+  "n_scored_both": 300,
+  "n_positive": 35,
+  "baseline": {
+   "calls_live": 12,
+   "calls_cached": 0,
+   "failed_groups": 0,
+   "findings": 63,
+   "prompt_tokens": 24003,
+   "completion_tokens": 9388,
+   "latency_s_per_call_mean": 6.033333333333332,
+   "f1": {
+    "value": 0.4742268041237113,
+    "ci95": [
+     0.32966386554621846,
+     0.5800454545454544
+    ]
+   }
+  },
+  "m7": {
+   "calls_live": 12,
+   "calls_cached": 0,
+   "failed_groups": 0,
+   "findings": 39,
+   "prompt_tokens": 57691,
+   "completion_tokens": 5679,
+   "latency_s_per_call_mean": 6.213916666666666,
+   "f1": {
+    "value": 0.5405405405405406,
+    "ci95": [
+     0.3933287795992714,
+     0.6585365853658537
+    ],
+    "diff_vs_ref": {
+     "value": 0.06631373641682925,
+     "ci95": [
+      -0.06938224047303411,
+      0.2001498151217646
+     ]
+    }
+   }
+  }
+ },
+ "decision": "M7 non adopté par défaut",
+ "test": {
+  "n_requested": 300,
+  "n_scored_both": 300,
+  "n_positive": 34,
+  "baseline": {
+   "calls_live": 12,
+   "calls_cached": 0,
+   "failed_groups": 0,
+   "findings": 57,
+   "prompt_tokens": 23791,
+   "completion_tokens": 8647,
+   "latency_s_per_call_mean": 7.871416666666666,
+   "f1": {
+    "value": 0.4835164835164835,
+    "ci95": [
+     0.35552742616033756,
+     0.5934650455927051
+    ]
+   }
+  },
+  "m7": {
+   "calls_live": 12,
+   "calls_cached": 0,
+   "failed_groups": 0,
+   "findings": 45,
+   "prompt_tokens": 56279,
+   "completion_tokens": 6695,
+   "latency_s_per_call_mean": 6.599166666666666,
+   "f1": {
+    "value": 0.5454545454545454,
+    "ci95": [
+     0.40540540540540543,
+     0.6666666666666666
+    ],
+    "diff_vs_ref": {
+     "value": 0.061938061938061895,
+     "ci95": [
+      -0.032639649507119395,
+      0.16951012531964832
+     ]
+    }
+   }
+  }
+ }
+}

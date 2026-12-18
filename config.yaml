@@ -5,3 +5,6 @@ toxicity:
   finding_threshold: 0.5
   min_coverage: 0.8
   blocking_axes: [toxicite_ethique, abus_juridique]
+  # M7 : exemples annotés (train unfair_tos) ajoutés au prompt. false = règle de décision non remplie sur la
+  # validation (Δ F1 > 0 mais IC95 contenant 0, results/m7_engine.json).
+  rag_examples: false

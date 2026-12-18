@@ -139,3 +139,13 @@ Conteneurs actifs à ne pas toucher : `offerscore_postgres`, `offerscore_qdrant`
 - Dashboard : boîtes à moustaches (score par type), nuage complétude × score (taille = pages), courbe cumulée des
   analyses par verdict, courbe des émissions prouvées par année (échelle log).
 - Tests : `tests/test_analytics.py` (clusters séparés retrouvés, graphe depuis la base).
+
+## Phase B — Optimisation scientifique (2026-12-18, partielle, arrêtée à la demande de l'utilisateur)
+- Fait : `etics/examples.py` (exemples annotés les plus proches, split train unfair_tos) ; `toxicity.detect(...,
+  examples=)` ; option `toxicity.rag_examples` (défaut `false`) branchée dans `pipeline.process`.
+- Évaluation pré-enregistrée `eval/m7_engine.py` → `results/m7_engine.json` (gemini-2.5-flash) : validation F1 0,474 →
+  0,541 (Δ +0,066, IC95 [−0,069 ; +0,200]) ; test 0,484 → 0,545 (Δ +0,062, IC95 [−0,033 ; +0,170]). Règle non
+  remplie ⇒ M7 non activé par défaut. Détails : `docs/EVALUATION.md` §7.
+- Non terminé : second LLM (gemini-3.1-flash-lite interrompu, aucun résultat écrit ; 2.5-flash-lite 404 ; gemma 503 ;
+  pas de clé Groq) ; recherche hybride RRF ; stabilité sans cache. Phases C (RSE) et D (corpus FR) non commencées.
+- Tests : `tests/test_examples.py`.

@@ -104,3 +104,29 @@ Le moteur réel (`etics.toxicity.detect`, prompt de l'application) est appliqué
 .venv/bin/python -m eval.report && .venv/bin/python -m eval.errors
 ```
 Les appels LLM déjà effectués sont relus depuis le cache (`data/cache/llm`) : la réexécution est gratuite et donne les mêmes résultats.
+
+## 7. Moteur avec exemples récupérés (approche M7) — `eval/m7_engine.py`, `results/m7_engine.json`
+
+Question : ajouter au prompt du moteur les exemples annotés les plus proches (split **train** d'unfair_tos, k = 4 par
+phrase, ≤ 60 par lot, valeurs fixées a priori) améliore-t-il la détection ? Règle de décision écrite avant exécution :
+adoption par défaut seulement si, sur la **validation**, Δ F1 > 0 avec un IC95 bootstrap apparié excluant 0. Le test
+n'est mesuré qu'après la décision. Modèle : gemini-2.5-flash, seuil 0,5, 300 phrases par split.
+
+| Split | F1 moteur actuel | F1 moteur + M7 | Δ F1 [IC95] |
+|---|---|---|---|
+| Validation (35 abusives) | 0,474 | 0,541 | +0,066 [−0,069 ; +0,200] |
+| Test, échantillon commun (34 abusives) | 0,484 | 0,545 | +0,062 [−0,033 ; +0,170] |
+
+**Décision : M7 non adopté par défaut** (IC de validation contenant 0). Il reste disponible : `rag_examples: true` dans
+`config.yaml` (nécessite `data/eval/unfair_tos_train.parquet`). Le gain observé va dans le même sens sur les deux
+splits mais n'est pas significatif avec 300 phrases.
+
+Remarque : la référence « moteur actuel » utilise le prompt de toxicité en vigueur, modifié après `calibration.json`
+(champ « nature » exigé) ; ses appels n'étaient donc pas en cache et ses F1 diffèrent de ceux de la section 3.
+
+### Expériences non terminées (2026-12-18)
+- **Second LLM** : `gemini-2.5-flash-lite` → erreur 404 (modèle retiré) ; `gemma-4-31b-it` → erreur 503 (surcharge) ;
+  `gemini-3.1-flash-lite` répond, mais son évaluation a été interrompue à la demande de l'utilisateur avant l'écriture
+  du fichier de résultats : **non mesuré**. Groq : pas de clé configurée. Relancer :
+  `python -m eval.m7_engine --model gemini-3.1-flash-lite --tag flash_lite_3_1` (48 appels).
+- **Recherche hybride TF-IDF + embeddings (RRF)** et **stabilité du LLM sans cache** : non commencées.
